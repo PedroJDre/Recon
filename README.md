@@ -1,33 +1,67 @@
 # Recon
 
-A lightweight B2B prospecting tool: find companies and contacts, score them,
-draft outreach and track the pipeline.
-
 Group project, Software Management & Development, IE University.
 
-## Status
+## Theme
 
-Empty scaffold: the folders and files exist, and the code is still to be written.
+Recon is a B2B prospecting and revenue forecasting tool. A sales team uses it to
+find companies and contacts, score how well they fit, draft outreach and track
+each deal. Each deal has a monetary value, and Recon calculates the expected
+revenue from its stage in the pipeline.
+
+## Team
+
+| Member | Module | Shared job |
+|---|---|---|
+| Taha | `companies` | Database |
+| Pau | `contacts` | Frontend shell and dashboard |
+| Killian | `enrichment` and `users` | Code review |
+| Lucrezia | `outreach` | Containers and configuration, Cloud deployment |
+| Pedro | `pipeline` | Continuous integration |
+| Taymour | `sourcing` | Documentation and board |
 
 ## Modules
 
-Code for each module is in `src/recon/<module>/`, and its tests are in `tests/<module>/`.
+1. `companies` (#1): store, search and import companies.
+2. `contacts` (#2): people at those companies, including GDPR delete.
+3. `enrichment` (#3): score how well each lead fits the ideal customer profile.
+4. `outreach` (#4): email templates and personalised drafts. It does not send emails.
+5. `pipeline` (#5): deal values, stages, history, conversion rates and expected revenue.
+6. `sourcing` (#6): data sources, and a sync job that brings in company and contact data.
+7. `users` (#7): who uses the application, and which data belongs to whom.
 
-- `companies`: store, search and import companies.
-- `contacts`: people at those companies, including GDPR delete.
-- `enrichment`: score how well each lead fits the ideal customer profile.
-- `outreach`: email templates and personalised drafts.
-- `pipeline`: lead stages, history and conversion metrics.
-- `sourcing`: sync job that brings in data from a provider.
-- `users`: who uses the application, and which data belongs to whom.
+**Cross-module feature:** a dashboard that combines company count, reachable
+contacts, top fit scores, pipeline stages and expected revenue.
 
-Each module has `models.py`, `schemas.py`, `repository.py`, `service.py` and
-`api.py`. `sourcing` also has `sync.py` and `providers/`. API routes go under
-`/api/<module>`.
+## Structure
+
+The folders and files are in place, and the code is still to be written.
+
+Code for each module goes in `src/recon/<module>/`, and its tests go in
+`tests/<module>/`. Each module has `models.py`, `schemas.py`, `repository.py`,
+`service.py` and `api.py`. `sourcing` also has `sync.py` and `providers/`.
+
+## Conventions and team rules
+
+To be agreed for Milestone 2.
 
 ## AI disclosure
 
-Claude Code generated this empty folder structure and the first version of this
-README, based on the team's architecture document and the assignment brief. The `.gitignore` was copied
-from a course lab repository. Add later AI use here: the tool, what it was used
-for, and the prompts.
+Claude Code was used for project setup and planning. No application code has been
+written yet. It:
+
+- generated the empty folder structure, based on the team's architecture document
+  and the assignment brief;
+- proposed which member takes each module (the shared jobs come from the team's
+  previous README) and drafted each member's instructions and the Milestone 1 and
+  2 plan;
+- wrote this README and the module issues (#1 to #7).
+
+The `.gitignore` was copied from a course lab repository.
+
+Prompts, summarised: create an empty repository called Recon from the architecture
+document, invite the team and give each member clear instructions; follow the
+assignment brief; plan for the Milestone 1 and 2 deadline. After the theme was
+approved, Claude Code was asked to go ahead with the issues and this README.
+
+Add later AI use here: the tool, what it was used for, and the prompts.

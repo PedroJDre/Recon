@@ -35,7 +35,9 @@ contacts, top fit scores, pipeline stages and expected revenue.
 
 ## Structure
 
-The folders and files are in place, and the code is still to be written.
+The folders and files are in place. The base app only has a health check
+
+(`GET /api/health`), and the module code is still to be written.
 
 Code for each module goes in `src/recon/<module>/`, and its tests go in
 `tests/<module>/`. Each module has `models.py`, `schemas.py`, `repository.py`,
@@ -47,15 +49,20 @@ To be agreed for Milestone 2.
 
 ## AI disclosure
 
-Claude Code was used for project setup and planning. No application code has been
-written yet. It:
+Claude Code was used for project setup, planning and the code for the project
+base. Pedro added that code to the repository and ran the setup commands.
+Claude Code did not edit the project base files. It:
 
 - generated the empty folder structure, based on the team's architecture document
   and the assignment brief;
 - proposed which member takes each module (the shared jobs come from the team's
   previous README) and drafted each member's instructions and the Milestone 1 and
   2 plan;
-- wrote this README and the module issues (#1 to #7).
+- wrote the first version of this README and the module issues (#1 to #7);
+- proposed and tested `pyproject.toml`, `.python-version` and the code in
+  `src/recon/main.py` for the project base (#9), explained each step and
+  reviewed the results;
+- drafted the README updates for the project base, including this disclosure.
 
 The `.gitignore` was copied from a course lab repository.
 
@@ -63,5 +70,10 @@ Prompts, summarised: create an empty repository called Recon from the architectu
 document, invite the team and give each member clear instructions; follow the
 assignment brief; plan for the Milestone 1 and 2 deadline. After the theme was
 approved, Claude Code was asked to go ahead with the issues and this README.
+
+For the project base, the prompts asked Claude Code to guide Pedro one step at a
+time in simple Spanish, provide and explain the code without editing the files,
+and review each step before moving on. Pedro also asked for the full text of this
+disclosure to paste into the README.
 
 Add later AI use here: the tool, what it was used for, and the prompts.

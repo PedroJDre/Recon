@@ -49,7 +49,7 @@ def test_create_and_list_template():
 
 def test_unknown_placeholder_rejected():
     response = client.post("/api/outreach/", json={**GOOD, "body": "Hi {nickname}"})
-    assert response.status_code == 400
+    assert response.status_code == 422
 
 
 def test_duplicate_name_rejected():
@@ -59,5 +59,7 @@ def test_duplicate_name_rejected():
 
 
 def test_empty_fields_rejected():
-    response = client.post("/api/outreach/", json={"name": "", "subject": "x", "body": "y"})
+    response = client.post(
+        "/api/outreach/", json={"name": "", "subject": "x", "body": "y"}
+    )
     assert response.status_code == 422

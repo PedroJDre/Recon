@@ -45,7 +45,59 @@ Code for each module goes in `src/recon/<module>/`, and its tests go in
 
 ## Conventions and team rules
 
-To be agreed for Milestone 2.
+### Stack
+
+Python 3.14 with `uv`, FastAPI, Pydantic and SQLAlchemy 2. SQLite for local
+development, with the database URL moving to an environment variable in
+Milestone 3. pytest for tests and Ruff for linting. The frontend is plain HTML
+and JavaScript in `frontend/`, with one file per module.
+
+### Module structure
+
+Each module lives in `src/recon/<module>/` with the same five files:
+
+| File | Purpose |
+|---|---|
+| `models.py` | Database table |
+| `schemas.py` | API input and output, with validation |
+| `repository.py` | Database reads and writes |
+| `service.py` | Business rules and calculations |
+| `api.py` | Endpoints |
+
+Calls flow `api → service → repository → models`. A module only uses another
+module through its `service.py`. Tests go in `tests/<module>/`.
+
+### Naming and API
+
+- Tables are plural snake_case (`data_sources`), table classes end in `Row`
+  (`DataSourceRow`), and schemas are `New<Entity>` and `<Entity>Out`.
+- Routes live under `/api/<module>/`: `POST` creates, `GET` lists.
+- Status codes: `201` created, `404` not found, `409` duplicate, `422` invalid.
+
+### Data
+
+- Money is `Decimal` in Python and `Numeric(12, 2)` in the database, never
+  `float`. Amounts are in euros.
+- Dates are stored in UTC and returned in ISO 8601.
+- Tables that hold a user's data have a `user_id` foreign key to `users.id`.
+- Contacts are fictional (Faker, `@example.com`). Company data comes from
+  People Data Labs under CC BY 4.0.
+
+### Workflow
+
+- Every task is an issue on the project board, assigned to one person.
+- `main` is protected. Work on a short-lived branch (`feature/…`, `fix/…`,
+  `docs/…`) and pull `main` into it often.
+- Keep pull requests small, describe how to test them, and link the issue
+  (`Closes #6` or `Part of #6`).
+- Every pull request is approved by another member before merging. Merge with
+  a merge commit, then delete the branch.
+- Ruff and the tests must pass before merging.
+- Commit messages are short and in the imperative ("Add DataSource table").
+- Mention it in the group chat before editing shared files (`main.py`, `db.py`,
+  `pyproject.toml`).
+- AI tools are allowed, but every member must be able to explain the code they
+  submit. Record AI use in the section below.git add README.md
 
 ## AI disclosure
 

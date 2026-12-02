@@ -97,7 +97,7 @@ module through its `service.py`. Tests go in `tests/<module>/`.
 - Mention it in the group chat before editing shared files (`main.py`, `db.py`,
   `pyproject.toml`).
 - AI tools are allowed, but every member must be able to explain the code they
-  submit. Record AI use in the section below.git add README.md
+  submit. Record AI use in the section below.
 
 ## AI disclosure
 

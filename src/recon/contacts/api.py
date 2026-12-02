@@ -17,7 +17,7 @@ def create_contact(new: NewContact, session: SessionDep) -> ContactOut:
     try:
         return service.create_contact(session, new)
     except ValueError as error:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(error)) from None
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(error)) from None
 
 
 @router.get("/")

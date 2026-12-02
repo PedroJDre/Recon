@@ -17,7 +17,7 @@ def create_company(new: NewCompany, session: SessionDep) -> CompanyOut:
     try:
         return service.create_company(session, new)
     except ValueError as error:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(error)) from None
+        raise HTTPException(status.HTTP_409_CONFLICT, str(error)) from None
 
 
 @router.get("/")

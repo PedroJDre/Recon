@@ -1,6 +1,8 @@
 from typing import Annotated
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
+
 from recon.db import get_session
 from recon.enrichment import service
 from recon.enrichment.schemas import IcpRuleOut, NewIcpRule

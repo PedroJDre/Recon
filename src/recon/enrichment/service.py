@@ -1,4 +1,5 @@
 from sqlalchemy.orm import Session
+
 from recon.enrichment import repository
 from recon.enrichment.models import IcpRuleRow
 from recon.enrichment.schemas import NewIcpRule

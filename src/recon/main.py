@@ -2,8 +2,8 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from recon.db import create_tables
 from recon.companies.api import router as companies_router
+from recon.db import create_tables
 from recon.sourcing.api import router as sourcing_router
 
 

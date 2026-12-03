@@ -1,6 +1,19 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
-app = FastAPI(title="Recon")
+from recon.db import create_tables
+from recon.sourcing.api import router as sourcing_router
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    create_tables()
+    yield
+
+
+app = FastAPI(title="Recon", lifespan=lifespan)
+app.include_router(sourcing_router)
 
 
 @app.get("/api/health")

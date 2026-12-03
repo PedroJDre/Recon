@@ -35,13 +35,56 @@ contacts, top fit scores, pipeline stages and expected revenue.
 
 ## Structure
 
-The folders and files are in place. The base app only has a health check
-
-(`GET /api/health`), and the module code is still to be written.
+Recon uses a single FastAPI application with a separate router for each module
+and a shared SQLite database. The health check is available at `GET /api/health`.
 
 Code for each module goes in `src/recon/<module>/`, and its tests go in
 `tests/<module>/`. Each module has `models.py`, `schemas.py`, `repository.py`,
 `service.py` and `api.py`. `sourcing` also has `sync.py` and `providers/`.
+
+## Getting started
+
+### Requirements
+
+- Python 3.14
+- uv
+- Git
+
+### Installation
+
+Clone the repository and install the dependencies:
+
+```bash
+git clone https://github.com/PedroJDre/Recon.git
+cd Recon
+uv sync --locked
+```
+
+### Run the application
+
+```bash
+uv run fastapi dev src/recon/main.py
+```
+
+The SQLite database (`recon.db`) and the tables for the registered modules
+are created automatically on startup.
+
+- Swagger UI: http://127.0.0.1:8000/docs
+- Health check: http://127.0.0.1:8000/api/health
+
+Use Swagger UI to create and list records through the module endpoints.
+
+To stop the application, press `Ctrl+C`.
+
+### Code quality and tests
+
+Run the following checks before opening a pull request:
+
+```bash
+uv run ruff check
+uv run ruff format --check
+uv run pytest
+```
 
 ## Conventions and team rules
 

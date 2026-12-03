@@ -1,12 +1,20 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
-from recon.companies.api import router as companies_router
 from recon.db import create_tables
+from recon.companies.api import router as companies_router
+from recon.sourcing.api import router as sourcing_router
 
-app = FastAPI(title="Recon")
 
-create_tables()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    create_tables()
+    yield
 
+
+app = FastAPI(title="Recon", lifespan=lifespan)
+app.include_router(sourcing_router)
 app.include_router(companies_router)
 
 

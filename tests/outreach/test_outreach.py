@@ -105,10 +105,16 @@ def test_empty_fields_rejected():
 def test_create_and_list_draft():
     company_res = client.post(
         "/api/companies/",
-        json={"name": "Acme Corp", "country": "Spain", "industry": "Software"},
+        json={
+            "name": "Acme Corp",
+            "country": "Spain",
+            "industry": "Software",
+            "size_range": "51-200",
+        },
     )
     assert company_res.status_code == 201
     company_id = company_res.json()["id"]
+
 
     contact_res = client.post(
         "/api/contacts/",
@@ -120,7 +126,9 @@ def test_create_and_list_draft():
             "company_id": company_id,
         },
     )
-    assert contact_res.status_code == 201
+
+
+   assert contact_res.status_code == 201
     contact_id = contact_res.json()["id"]
 
     tmpl_res = client.post("/api/outreach/", json=GOOD)

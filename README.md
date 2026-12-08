@@ -172,3 +172,4 @@ and review each step before moving on. Pedro also asked for the full text of thi
 disclosure to paste into the README.
 
 Add later AI use here: the tool, what it was used for, and the prompts.
+- Gemini was used by Lucrezia to implement the `drafts` feature and unit/endpoint tests for `outreach`, configure `DATABASE_URL` via environment variables in `db.py`, and write `Dockerfile`, `docker-compose.yml`, and `.env.example`. Prompts asked for step-by-step guidance, Ruff/pytest verification, and container setup.

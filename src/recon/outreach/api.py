@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from recon.db import get_session
 from recon.outreach import service
-from recon.outreach.schemas import NewTemplate, TemplateOut
+from recon.outreach.schemas import DraftOut, NewDraft, NewTemplate, TemplateOut
 
 router = APIRouter(prefix="/api/outreach", tags=["outreach"])
 
@@ -25,3 +25,18 @@ def create_template(new: NewTemplate, session: SessionDep) -> TemplateOut:
 @router.get("/")
 def list_templates(session: SessionDep) -> list[TemplateOut]:
     return service.list_templates(session)
+
+
+@router.post("/drafts", status_code=status.HTTP_201_CREATED)
+def create_draft(new: NewDraft, session: SessionDep) -> DraftOut:
+    try:
+        return service.create_draft(session, new)
+    except service.OutreachNotFound as error:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(error)) from None
+    except service.TemplateError as error:
+        raise HTTPException(422, str(error)) from None
+
+
+@router.get("/drafts")
+def list_drafts(session: SessionDep) -> list[DraftOut]:
+    return service.list_drafts(session)

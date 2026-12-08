@@ -21,10 +21,32 @@ class NewTemplate(BaseModel):
 class TemplateOut(BaseModel):
     """What the API sends back (POST response and GET list)."""
 
-    model_config = ConfigDict(from_attributes=True)  # lets Pydantic read a database row
+    model_config = ConfigDict(from_attributes=True)
 
     id: int
     name: str
+    subject: str
+    body: str
+    created_at: datetime
+
+
+class NewDraft(BaseModel):
+    """What the user sends to generate a personalised draft (POST)."""
+
+    template_id: int = Field(gt=0, examples=[1])
+    contact_id: int = Field(gt=0, examples=[1])
+    sender_name: str = Field(min_length=1, max_length=100, examples=["Lucrezia"])
+
+
+class DraftOut(BaseModel):
+    """What the API sends back for a draft."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    template_id: int
+    contact_id: int
+    sender_name: str
     subject: str
     body: str
     created_at: datetime

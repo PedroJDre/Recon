@@ -8,10 +8,33 @@ from recon.users.schemas import NewUser
 def create_user(session: Session, new: NewUser) -> UserRow:
     if repository.find_user(session, new.email) is not None:
         raise ValueError(f"{new.email} is already registered")
-
-    user = UserRow(**new.model_dump())
-    return repository.add_user(session, user)
+    row = UserRow(name=new.name, email=new.email)
+    return repository.add_user(session, row)
 
 
 def list_users(session: Session) -> list[UserRow]:
     return repository.list_users(session)
+
+
+def get_user(session: Session, user_id: int) -> UserRow | None:
+    return repository.get_user(session, user_id)
+
+
+def update_user(session: Session, user_id: int, new: NewUser) -> UserRow | None:
+    row = repository.get_user(session, user_id)
+    if row is None:
+        return None
+    other = repository.find_user(session, new.email)
+    if other is not None and other.id != user_id:
+        raise ValueError(f"{new.email} is already registered")
+    row.name = new.name
+    row.email = new.email
+    return repository.save_user(session, row)
+
+
+def delete_user(session: Session, user_id: int) -> bool:
+    row = repository.get_user(session, user_id)
+    if row is None:
+        return False
+    repository.delete_user(session, row)
+    return True

@@ -13,3 +13,4 @@ class ContactRow(Base):
     last_name: Mapped[str] = mapped_column(String(100))
     email: Mapped[str | None] = mapped_column(String(200))
     job_title: Mapped[str] = mapped_column(String(100))
+    opted_out: Mapped[bool] = mapped_column(default=False)

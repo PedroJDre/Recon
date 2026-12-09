@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
 from recon.companies.api import router as companies_router
+from recon.companies.service import size_midpoint
 from recon.contacts.api import router as contacts_router
 from recon.db import Base, get_session
 
@@ -169,3 +170,63 @@ def test_delete_company_with_contacts_returns_409(client):
 
     assert response.status_code == 409
     assert client.get(f"/api/companies/{created['id']}").status_code == 200
+
+
+def test_summary_of_no_companies(client):
+    response = client.get("/api/companies/summary")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "total": 0,
+        "by_industry": {},
+        "by_country": {},
+        "average_size": None,
+    }
+
+
+def test_summary_counts_by_industry_and_country(client):
+    create(client, ACME)
+    create(client, GLOBEX)
+    create(client, {**ACME, "name": "Initech", "country": "France"})
+
+    response = client.get("/api/companies/summary")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["total"] == 3
+    assert body["by_industry"] == {"Software": 2, "Logistics": 1}
+    assert body["by_country"] == {"France": 2, "Spain": 1}
+
+
+def test_summary_average_size_uses_the_middle_of_each_range(client):
+    create(client, ACME)
+    create(client, GLOBEX)
+
+    response = client.get("/api/companies/summary")
+
+    assert response.json()["average_size"] == 78.0
+
+
+def test_summary_average_size_ignores_ranges_it_cannot_read(client):
+    create(client, ACME)
+    create(client, {**GLOBEX, "size_range": "unknown"})
+
+    response = client.get("/api/companies/summary")
+
+    assert response.json()["average_size"] == 30.5
+
+
+@pytest.mark.parametrize(
+    ("size_range", "expected"),
+    [
+        ("1-10", 5.5),
+        ("11-50", 30.5),
+        ("1,001-5,000", 3000.5),
+        ("10001+", 10001.0),
+        ("unknown", None),
+        ("", None),
+        ("10-", None),
+    ],
+)
+def test_size_midpoint(size_range, expected):
+    assert size_midpoint(size_range) == expected

@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from recon.db import get_session
 from recon.enrichment import service
-from recon.enrichment.schemas import IcpRuleOut, NewIcpRule
+from recon.enrichment.schemas import ContactScore, IcpRuleOut, NewIcpRule
 
 router = APIRouter(prefix="/api/enrichment", tags=["enrichment"])
 
@@ -48,3 +48,11 @@ def update_rule(rule_id: int, new: NewIcpRule, session: SessionDep) -> IcpRuleOu
 def delete_rule(rule_id: int, session: SessionDep) -> None:
     if not service.delete_rule(session, rule_id):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Rule not found")
+
+
+@router.get("/score/{contact_id}")
+def score_contact(contact_id: int, session: SessionDep) -> ContactScore:
+    result = service.score_contact(session, contact_id)
+    if result is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Contact not found")
+    return result

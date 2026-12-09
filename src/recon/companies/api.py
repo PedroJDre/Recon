@@ -23,3 +23,31 @@ def create_company(new: NewCompany, session: SessionDep) -> CompanyOut:
 @router.get("/")
 def list_companies(session: SessionDep) -> list[CompanyOut]:
     return service.list_companies(session)
+
+
+@router.get("/{company_id}")
+def get_company(company_id: int, session: SessionDep) -> CompanyOut:
+    try:
+        return service.get_company(session, company_id)
+    except LookupError as error:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(error)) from None
+
+
+@router.put("/{company_id}")
+def update_company(company_id: int, new: NewCompany, session: SessionDep) -> CompanyOut:
+    try:
+        return service.update_company(session, company_id, new)
+    except LookupError as error:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(error)) from None
+    except ValueError as error:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(error)) from None
+
+
+@router.delete("/{company_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_company(company_id: int, session: SessionDep) -> None:
+    try:
+        service.delete_company(session, company_id)
+    except LookupError as error:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(error)) from None
+    except ValueError as error:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(error)) from None

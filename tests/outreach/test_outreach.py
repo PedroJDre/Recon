@@ -115,7 +115,6 @@ def test_create_and_list_draft():
     assert company_res.status_code == 201
     company_id = company_res.json()["id"]
 
-
     contact_res = client.post(
         "/api/contacts/",
         json={
@@ -126,9 +125,7 @@ def test_create_and_list_draft():
             "company_id": company_id,
         },
     )
-
-
-   assert contact_res.status_code == 201
+    assert contact_res.status_code == 201
     contact_id = contact_res.json()["id"]
 
     tmpl_res = client.post("/api/outreach/", json=GOOD)
@@ -164,7 +161,7 @@ def test_draft_missing_contact_returns_404():
     tmpl_res = client.post("/api/outreach/", json=GOOD)
     template_id = tmpl_res.json()["id"]
 
-response = client.post(
+    response = client.post(
         "/api/outreach/drafts",
         json={
             "template_id": template_id,

@@ -1,7 +1,7 @@
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
@@ -10,6 +10,7 @@ from recon.contacts.api import router as contacts_router
 from recon.contacts.models import ContactRow
 from recon.db import Base, get_session
 from recon.pipeline.api import router as pipeline_router
+from recon.pipeline.models import StageChangeRow
 
 engine = create_engine(
     "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
@@ -111,3 +112,52 @@ def test_deleting_contact_deletes_its_deals(client):
         session.delete(session.get(ContactRow, 1))
         session.commit()
     assert client.get(f"/api/pipeline/{entry['id']}").status_code == 404
+
+
+def history(client, entry_id):
+    response = client.get(f"/api/pipeline/{entry_id}/history")
+    assert response.status_code == 200
+    return [(c["from_stage"], c["to_stage"]) for c in response.json()]
+
+
+def test_creating_an_entry_records_its_first_stage(client):
+    entry = create(client)
+    assert history(client, entry["id"]) == [(None, "new")]
+
+
+def test_changing_the_stage_is_recorded_in_order(client):
+    entry = create(client)
+    client.patch(f"/api/pipeline/{entry['id']}", json={"stage": "contacted"})
+    client.patch(f"/api/pipeline/{entry['id']}", json={"stage": "replied"})
+    assert history(client, entry["id"]) == [
+        (None, "new"),
+        ("new", "contacted"),
+        ("contacted", "replied"),
+    ]
+
+
+def test_same_stage_or_value_only_changes_are_not_recorded(client):
+    entry = create(client)
+    client.patch(f"/api/pipeline/{entry['id']}", json={"stage": "new"})
+    client.patch(f"/api/pipeline/{entry['id']}", json={"deal_value": "9000.00"})
+    assert history(client, entry["id"]) == [(None, "new")]
+
+
+def test_history_dates_are_in_utc(client):
+    entry = create(client)
+    response = client.get(f"/api/pipeline/{entry['id']}/history")
+    changed_at = response.json()[0]["changed_at"]
+    assert changed_at.endswith("Z") or changed_at.endswith("+00:00")
+
+
+def test_history_of_missing_entry_returns_404(client):
+    assert client.get("/api/pipeline/99/history").status_code == 404
+
+
+def test_deleting_an_entry_deletes_its_history(client):
+    entry = create(client)
+    client.patch(f"/api/pipeline/{entry['id']}", json={"stage": "contacted"})
+    client.delete(f"/api/pipeline/{entry['id']}")
+    with Session(engine) as session:
+        count = session.scalar(select(func.count()).select_from(StageChangeRow))
+    assert count == 0

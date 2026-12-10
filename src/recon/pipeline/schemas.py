@@ -38,3 +38,16 @@ class StageChangeOut(BaseModel):
     def assume_utc(cls, value: datetime) -> datetime:
         # SQLite returns dates without a time zone, and we store them in UTC.
         return value if value.tzinfo else value.replace(tzinfo=UTC)
+
+
+class StageSummary(BaseModel):
+    count: int
+    value: Decimal
+
+
+class PipelineMetrics(BaseModel):
+    total_deals: int
+    pipeline_value: Decimal
+    expected_revenue: Decimal
+    by_stage: dict[Stage, StageSummary]
+    conversion_rates: dict[str, float | None]

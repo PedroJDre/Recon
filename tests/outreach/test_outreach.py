@@ -164,7 +164,7 @@ def test_draft_missing_contact_returns_404():
     tmpl_res = client.post("/api/outreach/", json=GOOD)
     template_id = tmpl_res.json()["id"]
 
-    response = client.post(
+response = client.post(
         "/api/outreach/drafts",
         json={
             "template_id": template_id,

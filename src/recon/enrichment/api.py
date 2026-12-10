@@ -23,3 +23,28 @@ def create_rule(new: NewIcpRule, session: SessionDep) -> IcpRuleOut:
 @router.get("/")
 def list_rules(session: SessionDep) -> list[IcpRuleOut]:
     return service.list_rules(session)
+
+
+@router.get("/{rule_id}")
+def get_rule(rule_id: int, session: SessionDep) -> IcpRuleOut:
+    row = service.get_rule(session, rule_id)
+    if row is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Rule not found")
+    return row
+
+
+@router.put("/{rule_id}")
+def update_rule(rule_id: int, new: NewIcpRule, session: SessionDep) -> IcpRuleOut:
+    try:
+        row = service.update_rule(session, rule_id, new)
+    except ValueError as error:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(error)) from None
+    if row is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Rule not found")
+    return row
+
+
+@router.delete("/{rule_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_rule(rule_id: int, session: SessionDep) -> None:
+    if not service.delete_rule(session, rule_id):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Rule not found")

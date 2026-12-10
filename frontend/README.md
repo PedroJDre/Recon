@@ -50,12 +50,22 @@ No Node.js installation or frontend build step is required.
 
 ## Integration status
 
-The dashboard displays unavailable metrics explicitly
-until the corresponding API endpoints are integrated.
+The frontend is served directly by FastAPI at the application
+root, using same-origin API requests.
 
-Contact ownership, cross-module deletion and outreach
-eligibility require coordination with the other modules.
+Contacts CRUD, reachability, opt-out and cross-module cascade
+deletion are implemented. Deleting a contact also removes its
+associated pipeline entries, stage history and outreach drafts.
 
-Same-origin frontend serving has been validated locally
-with FastAPI and Docker Compose. The infrastructure
-changes are pending integration into the shared branch.
+New outreach drafts cannot be generated for opted-out contacts.
+Existing databases require an updated schema for cascade deletion.
+
+The dashboard displays unavailable metrics explicitly when
+the corresponding API endpoints are not available.
+
+The Docker image includes the frontend and has been validated
+locally. Image builds and publication to Azure Container Registry
+are working through GitHub Actions.
+
+Docker Compose, persistent database configuration, record ownership
+and the remaining module pages are pending team integration.

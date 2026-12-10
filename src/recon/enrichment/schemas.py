@@ -13,3 +13,9 @@ class IcpRuleOut(NewIcpRule):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+
+
+class ContactScore(BaseModel):
+    contact_id: int
+    score: int
+    reasons: list[str]

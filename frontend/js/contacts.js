@@ -298,7 +298,7 @@
   async function removeContact(contact) {
     if (saving || loading) return;
 
-    if (!confirm(`Permanently delete ${contact.full_name}?`)) {
+    if (!confirm(`Permanently delete ${contact.full_name}? Associated pipeline entries will also be deleted.`)) {
       return;
     }
 

@@ -16,3 +16,10 @@ class PipelineEntryOut(NewPipelineEntry):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+
+
+class PipelineEntryUpdate(BaseModel):
+    stage: Stage | None = None
+    deal_value: Decimal | None = Field(
+        default=None, ge=0, max_digits=12, decimal_places=2
+    )

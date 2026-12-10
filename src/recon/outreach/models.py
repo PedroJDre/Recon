@@ -34,7 +34,7 @@ class DraftRow(Base):
         Integer, ForeignKey("templates.id"), nullable=False
     )
     contact_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("contacts.id"), nullable=False
+        Integer, ForeignKey("contacts.id", ondelete="CASCADE"), nullable=False
     )
     sender_name: Mapped[str] = mapped_column(String(100), nullable=False)
     subject: Mapped[str] = mapped_column(String(200), nullable=False)

@@ -18,7 +18,10 @@ SessionDep = Annotated[Session, Depends(get_session)]
 
 @router.post("/", status_code=status.HTTP_201_CREATED)
 def create_entry(new: NewPipelineEntry, session: SessionDep) -> PipelineEntryOut:
-    return service.create_entry(session, new)
+    try:
+        return service.create_entry(session, new)
+    except LookupError as error:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(error)) from None
 
 
 @router.get("/")

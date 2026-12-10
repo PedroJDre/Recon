@@ -1,3 +1,4 @@
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from recon.pipeline import repository
@@ -7,7 +8,10 @@ from recon.pipeline.schemas import NewPipelineEntry, PipelineEntryUpdate
 
 def create_entry(session: Session, new: NewPipelineEntry) -> PipelineEntryRow:
     entry = PipelineEntryRow(**new.model_dump())
-    return repository.add_entry(session, entry)
+    try:
+        return repository.add_entry(session, entry)
+    except IntegrityError:
+        raise LookupError(f"there is no contact with id {new.contact_id}") from None
 
 
 def list_entries(session: Session) -> list[PipelineEntryRow]:

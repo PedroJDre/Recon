@@ -5,6 +5,9 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
+from recon.companies.api import router as companies_router
+from recon.contacts.api import router as contacts_router
+from recon.contacts.models import ContactRow
 from recon.db import Base, get_session
 from recon.pipeline.api import router as pipeline_router
 
@@ -19,9 +22,25 @@ def override_get_session():
 
 
 app = FastAPI()
+app.include_router(companies_router)
+app.include_router(contacts_router)
 app.include_router(pipeline_router)
 app.dependency_overrides[get_session] = override_get_session
 
+COMPANY = {
+    "name": "Acme",
+    "website": None,
+    "industry": "Software",
+    "country": "Spain",
+    "size_range": "11-50",
+}
+CONTACT = {
+    "company_id": 1,
+    "first_name": "Ana",
+    "last_name": "Ruiz",
+    "email": "ana@example.com",
+    "job_title": "CFO",
+}
 DEAL = {"contact_id": 1, "stage": "new", "deal_value": "2500.00"}
 
 
@@ -29,7 +48,10 @@ DEAL = {"contact_id": 1, "stage": "new", "deal_value": "2500.00"}
 def client():
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
-    return TestClient(app)
+    client = TestClient(app)
+    assert client.post("/api/companies/", json=COMPANY).status_code == 201
+    assert client.post("/api/contacts/", json=CONTACT).status_code == 201
+    return client
 
 
 def create(client):
@@ -76,3 +98,16 @@ def test_invalid_stage_or_value_returns_422(client):
     negative = {**DEAL, "deal_value": "-1"}
     assert client.post("/api/pipeline/", json=bad_stage).status_code == 422
     assert client.post("/api/pipeline/", json=negative).status_code == 422
+
+
+def test_unknown_contact_returns_404(client):
+    response = client.post("/api/pipeline/", json={**DEAL, "contact_id": 99})
+    assert response.status_code == 404
+
+
+def test_deleting_contact_deletes_its_deals(client):
+    entry = create(client)
+    with Session(engine) as session:
+        session.delete(session.get(ContactRow, 1))
+        session.commit()
+    assert client.get(f"/api/pipeline/{entry['id']}").status_code == 404

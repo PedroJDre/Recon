@@ -172,3 +172,34 @@ and review each step before moving on. Pedro also asked for the full text of thi
 disclosure to paste into the README.
 
 Add later AI use here: the tool, what it was used for, and the prompts.
+
+### Pau - Contacts and frontend
+
+ChatGPT was used as a development assistant for the Contacts
+module, the shared frontend shell and the dashboard.
+
+It assisted with:
+
+- Designing and implementing Contacts CRUD, reachability
+  calculations and opt-out handling.
+- Designing deletion safeguards for related records.
+- Writing isolated service and API tests.
+- Developing the frontend design system, navigation,
+  dark mode and command palette.
+- Integrating Apache ECharts and Tabulator.
+- Implementing dashboard visualisations, contact editing,
+  filtering, pagination and CSV export.
+- Reviewing pull requests and analysing module dependencies.
+- Diagnosing frontend styling and integration issues.
+- Preparing and testing a local Docker integration proposal.
+
+Prompts, summarised: provide step-by-step implementation
+guidance following the team's architecture and assignment
+requirements; explain the proposed code; improve the frontend;
+review terminal output and test results; diagnose errors;
+and preserve compatibility with the other modules.
+
+Pau applied the proposed changes locally, executed the
+commands, ran the tests and reviewed the resulting
+implementation. ChatGPT did not directly modify the local
+repository or publish changes to GitHub.

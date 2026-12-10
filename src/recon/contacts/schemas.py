@@ -15,3 +15,10 @@ class ContactOut(NewContact):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    opted_out: bool
+
+
+class ContactStats(BaseModel):
+    total_contacts: int
+    reachable_contacts: int
+    reachability_percentage: float

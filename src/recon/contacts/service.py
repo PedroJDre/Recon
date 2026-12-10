@@ -1,20 +1,85 @@
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from recon.companies import service as companies_service
 from recon.contacts import repository
 from recon.contacts.models import ContactRow
-from recon.contacts.schemas import NewContact
+from recon.contacts.schemas import ContactStats, NewContact
+
+
+def validate_company(session: Session, company_id: int) -> None:
+    companies = companies_service.list_companies(session)
+
+    if not any(company.id == company_id for company in companies):
+        raise ValueError(f"there is no company with id {company_id}")
 
 
 def create_contact(session: Session, new: NewContact) -> ContactRow:
-    companies = companies_service.list_companies(session)
-
-    if not any(company.id == new.company_id for company in companies):
-        raise ValueError(f"there is no company with id {new.company_id}")
-
+    validate_company(session, new.company_id)
     contact = ContactRow(**new.model_dump())
     return repository.add_contact(session, contact)
 
 
 def list_contacts(session: Session) -> list[ContactRow]:
     return repository.list_contacts(session)
+
+
+def get_contact(session: Session, contact_id: int) -> ContactRow:
+    contact = repository.get_contact(session, contact_id)
+
+    if contact is None:
+        raise ValueError(f"there is no contact with id {contact_id}")
+
+    return contact
+
+
+def update_contact(session: Session, contact_id: int, new: NewContact) -> ContactRow:
+    contact = get_contact(session, contact_id)
+    validate_company(session, new.company_id)
+
+    for field, value in new.model_dump().items():
+        setattr(contact, field, value)
+
+    return repository.update_contact(session, contact)
+
+
+def opt_out_contact(session: Session, contact_id: int) -> ContactRow:
+    contact = get_contact(session, contact_id)
+    contact.opted_out = True
+    return repository.update_contact(session, contact)
+
+
+def is_reachable(contact: ContactRow) -> bool:
+    return bool(contact.email and contact.email.strip()) and not contact.opted_out
+
+
+def contact_stats(session: Session, company_id: int | None = None) -> ContactStats:
+    contacts = repository.list_contacts(session)
+
+    if company_id is not None:
+        validate_company(session, company_id)
+        contacts = [contact for contact in contacts if contact.company_id == company_id]
+
+    total = len(contacts)
+    reachable = sum(1 for contact in contacts if is_reachable(contact))
+    percentage = round(reachable / total * 100, 2) if total else 0.0
+
+    return ContactStats(
+        total_contacts=total,
+        reachable_contacts=reachable,
+        reachability_percentage=percentage,
+    )
+
+
+class ContactInUseError(ValueError):
+    """The contact has related records and cannot be deleted."""
+
+
+def delete_contact(session: Session, contact_id: int) -> None:
+    contact = get_contact(session, contact_id)
+
+    try:
+        repository.delete_contact(session, contact)
+    except IntegrityError:
+        session.rollback()
+        raise ContactInUseError(f"contact {contact_id} has related records") from None

@@ -1,4 +1,5 @@
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from recon.pipeline.models import PipelineEntryRow
@@ -6,7 +7,11 @@ from recon.pipeline.models import PipelineEntryRow
 
 def add_entry(session: Session, entry: PipelineEntryRow) -> PipelineEntryRow:
     session.add(entry)
-    session.commit()
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback()
+        raise
     session.refresh(entry)
     return entry
 

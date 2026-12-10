@@ -14,3 +14,18 @@ def add_entry(session: Session, entry: PipelineEntryRow) -> PipelineEntryRow:
 def list_entries(session: Session) -> list[PipelineEntryRow]:
     query = select(PipelineEntryRow).order_by(PipelineEntryRow.id)
     return list(session.scalars(query))
+
+
+def get_entry(session: Session, entry_id: int) -> PipelineEntryRow | None:
+    return session.get(PipelineEntryRow, entry_id)
+
+
+def save_entry(session: Session, entry: PipelineEntryRow) -> PipelineEntryRow:
+    session.commit()
+    session.refresh(entry)
+    return entry
+
+
+def delete_entry(session: Session, entry: PipelineEntryRow) -> None:
+    session.delete(entry)
+    session.commit()

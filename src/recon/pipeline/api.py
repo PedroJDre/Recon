@@ -1,11 +1,15 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from recon.db import get_session
 from recon.pipeline import service
-from recon.pipeline.schemas import NewPipelineEntry, PipelineEntryOut
+from recon.pipeline.schemas import (
+    NewPipelineEntry,
+    PipelineEntryOut,
+    PipelineEntryUpdate,
+)
 
 router = APIRouter(prefix="/api/pipeline", tags=["pipeline"])
 
@@ -20,3 +24,29 @@ def create_entry(new: NewPipelineEntry, session: SessionDep) -> PipelineEntryOut
 @router.get("/")
 def list_entries(session: SessionDep) -> list[PipelineEntryOut]:
     return service.list_entries(session)
+
+
+@router.get("/{entry_id}")
+def get_entry(entry_id: int, session: SessionDep) -> PipelineEntryOut:
+    try:
+        return service.get_entry(session, entry_id)
+    except LookupError as error:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(error)) from None
+
+
+@router.patch("/{entry_id}")
+def update_entry(
+    entry_id: int, changes: PipelineEntryUpdate, session: SessionDep
+) -> PipelineEntryOut:
+    try:
+        return service.update_entry(session, entry_id, changes)
+    except LookupError as error:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(error)) from None
+
+
+@router.delete("/{entry_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_entry(entry_id: int, session: SessionDep) -> None:
+    try:
+        service.delete_entry(session, entry_id)
+    except LookupError as error:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(error)) from None

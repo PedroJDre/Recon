@@ -4,7 +4,7 @@
     return;
   }
 
-  const API = "http://127.0.0.1:8000/api/companies";
+  const API = "/api/companies";
   let editingId = null;
 
   function el(tag, text) {
@@ -157,12 +157,18 @@
 
   async function load() {
     try {
-      const [companies, data] = await Promise.all([
-        request("/"),
-        request("/summary"),
-      ]);
+      const companies = await request("/");
       renderTable(companies);
-      renderSummary(data);
+      showError("");
+
+      try {
+        const data = await request("/summary");
+        renderSummary(data);
+      } catch {
+        summary.replaceChildren(
+          el("p", "Market summary unavailable.")
+        );
+      }
     } catch (problem) {
       showError(problem.message);
     }

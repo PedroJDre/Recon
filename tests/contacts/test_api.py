@@ -150,13 +150,15 @@ def test_delete_contact_with_pipeline_entry(client, contact_data):
             "deal_value": "1000.00",
         },
     )
-
     assert response.status_code == 201
+    entry_id = response.json()["id"]
 
     response = client.delete(f"/api/contacts/{contact_id}")
 
-    assert response.status_code == 409
-    assert client.get(f"/api/contacts/{contact_id}").status_code == 200
+    assert response.status_code == 204
+    assert client.get(f"/api/contacts/{contact_id}").status_code == 404
+    assert client.get(f"/api/pipeline/{entry_id}").status_code == 404
+    assert client.get("/api/pipeline/").json() == []
 
 
 def test_delete_contact_with_outreach_draft(client, contact_data):

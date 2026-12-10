@@ -5,7 +5,6 @@ from recon.companies import service as companies_service
 from recon.contacts import repository
 from recon.contacts.models import ContactRow
 from recon.contacts.schemas import ContactStats, NewContact
-from recon.pipeline import service as pipeline_service
 
 
 def validate_company(session: Session, company_id: int) -> None:
@@ -78,11 +77,6 @@ class ContactInUseError(ValueError):
 
 def delete_contact(session: Session, contact_id: int) -> None:
     contact = get_contact(session, contact_id)
-
-    entries = pipeline_service.list_entries(session)
-
-    if any(entry.contact_id == contact_id for entry in entries):
-        raise ContactInUseError(f"contact {contact_id} has pipeline entries")
 
     try:
         repository.delete_contact(session, contact)

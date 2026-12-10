@@ -161,10 +161,7 @@ def test_delete_contact_with_pipeline_entry(client, contact_data):
     assert client.get("/api/pipeline/").json() == []
 
 
-def test_delete_contact_with_outreach_draft(client, contact_data):
-    contact = client.post("/api/contacts/", json=contact_data).json()
-    contact_id = contact["id"]
-
+def create_test_template(client):
     response = client.post(
         "/api/outreach/",
         json={
@@ -174,8 +171,10 @@ def test_delete_contact_with_outreach_draft(client, contact_data):
         },
     )
     assert response.status_code == 201
-    template_id = response.json()["id"]
+    return response.json()["id"]
 
+
+def create_test_draft(client, template_id, contact_id):
     response = client.post(
         "/api/outreach/drafts",
         json={
@@ -185,8 +184,76 @@ def test_delete_contact_with_outreach_draft(client, contact_data):
         },
     )
     assert response.status_code == 201
+    return response.json()["id"]
+
+
+def test_delete_contact_with_related_records(client, contact_data):
+    response = client.post("/api/contacts/", json=contact_data)
+    assert response.status_code == 201
+    contact_id = response.json()["id"]
+
+    response = client.post(
+        "/api/contacts/",
+        json={
+            **contact_data,
+            "first_name": "Bob",
+            "email": "bob@example.com",
+        },
+    )
+    assert response.status_code == 201
+    other_id = response.json()["id"]
+
+    template_id = create_test_template(client)
+
+    create_test_draft(client, template_id, contact_id)
+    other_draft_id = create_test_draft(client, template_id, other_id)
+
+    response = client.post(
+        "/api/pipeline/",
+        json={
+            "contact_id": contact_id,
+            "stage": "new",
+            "deal_value": "1000.00",
+        },
+    )
+    assert response.status_code == 201
+    entry_id = response.json()["id"]
 
     response = client.delete(f"/api/contacts/{contact_id}")
 
-    assert response.status_code == 409
-    assert client.get(f"/api/contacts/{contact_id}").status_code == 200
+    assert response.status_code == 204
+    assert client.get(f"/api/contacts/{contact_id}").status_code == 404
+    assert client.get(f"/api/pipeline/{entry_id}").status_code == 404
+    assert client.get("/api/pipeline/").json() == []
+
+    drafts = client.get("/api/outreach/drafts").json()
+    assert [draft["id"] for draft in drafts] == [other_draft_id]
+
+    templates = client.get("/api/outreach/").json()
+    assert [template["id"] for template in templates] == [template_id]
+
+    assert client.get(f"/api/contacts/{other_id}").status_code == 200
+
+
+def test_opted_out_contact_cannot_receive_new_drafts(client, contact_data):
+    response = client.post("/api/contacts/", json=contact_data)
+    assert response.status_code == 201
+    contact_id = response.json()["id"]
+
+    template_id = create_test_template(client)
+
+    response = client.patch(f"/api/contacts/{contact_id}/opt-out")
+    assert response.status_code == 200
+
+    response = client.post(
+        "/api/outreach/drafts",
+        json={
+            "template_id": template_id,
+            "contact_id": contact_id,
+            "sender_name": "Pau",
+        },
+    )
+
+    assert response.status_code == 422
+    assert "opted out" in response.json()["detail"]
+    assert client.get("/api/outreach/drafts").json() == []

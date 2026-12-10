@@ -94,6 +94,9 @@ def create_draft(db: Session, data: NewDraft) -> DraftRow:
     if contact is None:
         raise OutreachNotFound(f"Contact {data.contact_id} not found.")
 
+    if contact.opted_out:
+        raise TemplateError("This contact has opted out of outreach.")
+
     companies = companies_service.list_companies(db)
     company = next((co for co in companies if co.id == contact.company_id), None)
 

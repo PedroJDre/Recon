@@ -42,6 +42,11 @@ def add_stage_change(session: Session, change: StageChangeRow) -> None:
     session.add(change)
 
 
+def list_all_stage_changes(session: Session) -> list[StageChangeRow]:
+    query = select(StageChangeRow).order_by(StageChangeRow.id)
+    return list(session.scalars(query))
+
+
 def list_stage_changes(session: Session, entry_id: int) -> list[StageChangeRow]:
     query = (
         select(StageChangeRow)

@@ -2,17 +2,18 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from recon.pipeline.models import PipelineEntryRow
+from recon.pipeline.models import PipelineEntryRow, StageChangeRow
 
 
 def add_entry(session: Session, entry: PipelineEntryRow) -> PipelineEntryRow:
+    """Sends the new entry to the database so it gets an id, without committing.
+    save_entry commits it together with its first stage change."""
     session.add(entry)
     try:
-        session.commit()
+        session.flush()
     except IntegrityError:
         session.rollback()
         raise
-    session.refresh(entry)
     return entry
 
 
@@ -34,3 +35,17 @@ def save_entry(session: Session, entry: PipelineEntryRow) -> PipelineEntryRow:
 def delete_entry(session: Session, entry: PipelineEntryRow) -> None:
     session.delete(entry)
     session.commit()
+
+
+def add_stage_change(session: Session, change: StageChangeRow) -> None:
+    """Adds a stage change to the session. It is saved with the next commit."""
+    session.add(change)
+
+
+def list_stage_changes(session: Session, entry_id: int) -> list[StageChangeRow]:
+    query = (
+        select(StageChangeRow)
+        .where(StageChangeRow.entry_id == entry_id)
+        .order_by(StageChangeRow.id)
+    )
+    return list(session.scalars(query))

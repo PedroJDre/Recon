@@ -9,6 +9,7 @@ from recon.pipeline.schemas import (
     NewPipelineEntry,
     PipelineEntryOut,
     PipelineEntryUpdate,
+    StageChangeOut,
 )
 
 router = APIRouter(prefix="/api/pipeline", tags=["pipeline"])
@@ -51,5 +52,13 @@ def update_entry(
 def delete_entry(entry_id: int, session: SessionDep) -> None:
     try:
         service.delete_entry(session, entry_id)
+    except LookupError as error:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(error)) from None
+
+
+@router.get("/{entry_id}/history")
+def get_history(entry_id: int, session: SessionDep) -> list[StageChangeOut]:
+    try:
+        return service.get_history(session, entry_id)
     except LookupError as error:
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(error)) from None

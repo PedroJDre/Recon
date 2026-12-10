@@ -297,14 +297,31 @@ if (window.ReconCharts?.pipeline(container, chartData)) {
     }
   }
 
-  async function renderLeads(contacts, companies) {
+  async function renderExpectedRevenue(schema) {
+    const kpi = find("#kpi-expected");
+
+    kpi.textContent = "N/A";
+    kpi.title = "Pipeline metrics not available yet.";
+
+    if (!schema?.paths?.["/api/pipeline/metrics"]?.get) {
+      return;
+    }
+
+    try {
+      const metrics = await request("/api/pipeline/metrics");
+
+      kpi.textContent = formatMoney(toCents(metrics.expected_revenue));
+      kpi.title = "Probability-weighted revenue estimated by Pipeline.";
+    } catch (error) {
+      kpi.title = `Expected revenue unavailable: ${error.message}`;
+    }
+  }
+
+  async function renderLeads(contacts, companies, schema) {
     const container = find("#dashboard-leads");
 
     try {
-      // Check whether the enrichment score endpoint is integrated.
-      const schema = await request("/openapi.json");
-
-      if (!schema.paths["/api/enrichment/score/{contact_id}"]?.get) {
+      if (!schema?.paths?.["/api/enrichment/score/{contact_id}"]?.get) {
         emptyState(container, "Fit scores not available yet.");
         return;
       }
@@ -399,7 +416,13 @@ if (window.ReconCharts?.pipeline(container, chartData)) {
       renderReachability(stats);
       renderIndustries(companies);
 
-      await renderLeads(contacts, companies);
+      const schema = await request("/openapi.json")
+        .catch(() => null);
+
+      await Promise.all([
+        renderExpectedRevenue(schema),
+        renderLeads(contacts, companies, schema),
+      ]);
 
       setText("#dashboard-message", "");
       setText("#dashboard-updated",

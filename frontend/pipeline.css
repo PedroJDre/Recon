@@ -1,0 +1,100 @@
+/* Pipeline board: one column per stage, one card per deal. */
+
+.pipeline-rates {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pipeline-message:empty { display: none; }
+
+.pipeline-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  gap: 14px;
+  overflow-x: auto;
+}
+
+.pipeline-column {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  padding: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.pipeline-column.drop-target {
+  border-color: var(--primary);
+  background: var(--hover);
+}
+
+.pipeline-column-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pipeline-column-heading h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.pipeline-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pipeline-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  cursor: grab;
+}
+
+.pipeline-card.dragging { opacity: .5; }
+
+.pipeline-card-detail {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pipeline-value {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.pipeline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.pipeline-actions button {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.pipeline-history {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .pipeline-board { grid-template-columns: repeat(4, 240px); }
+}

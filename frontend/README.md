@@ -9,10 +9,12 @@ same-origin requests to the /api endpoints.
 - index.html: application shell and module navigation.
 - styles.css: shared design system and dashboard styles.
 - contacts.css: contact table, editing drawer and notifications.
+- pipeline.css: pipeline board columns and deal cards.
 - js/app.js: navigation, theme and command palette.
 - js/dashboard.js: cross-module dashboard and API integration.
 - js/charts.js: interactive chart rendering.
 - js/contacts.js: contact management and reachability.
+- js/pipeline.js: pipeline board (move deals between stages, history and metrics).
 - vendor/: locally bundled third-party dependencies.
 
 ## Third-party dependencies

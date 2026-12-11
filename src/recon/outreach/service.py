@@ -12,10 +12,15 @@ from recon.companies import service as companies_service
 from recon.contacts import service as contacts_service
 from recon.outreach import repository
 from recon.outreach.models import DraftRow, TemplateRow
-from recon.outreach.schemas import NewDraft, NewTemplate
+from recon.outreach.schemas import (
+    CompanyDraftCount,
+    NewDraft,
+    NewTemplate,
+    OutreachStats,
+    TemplateDraftCount,
+    UpdateTemplate,
+)
 
-# The only blanks a template may use. When we build drafts, these get filled
-# with real data from the contacts and companies modules.
 ALLOWED_PLACEHOLDERS = {
     "first_name",
     "last_name",
@@ -33,15 +38,16 @@ class TemplateNameTaken(TemplateError):
     """Raised when a template with the same name already exists."""
 
 
+class TemplateInUse(TemplateError):
+    """Raised when deleting a template that still has generated drafts."""
+
+
 class OutreachNotFound(LookupError):
     """Raised when a referenced template or contact does not exist."""
 
 
 def find_placeholders(text: str) -> set[str]:
-    """Return the names inside {curly braces}.
-
-    Example: 'Hi {first_name}' -> {'first_name'}
-    """
+    """Return the names inside {curly braces}."""
     try:
         return {
             field for _, field, _, _ in Formatter().parse(text) if field is not None
@@ -50,18 +56,24 @@ def find_placeholders(text: str) -> set[str]:
         raise TemplateError(f"Broken curly braces in template: {exc}") from exc
 
 
-def create_template(db: Session, data: NewTemplate) -> TemplateRow:
-    name = data.name.strip()
-    if not name:
-        raise TemplateError("Template name cannot be blank.")
-
-    used = find_placeholders(data.subject) | find_placeholders(data.body)
+def _validate_placeholders(subject: str, body: str) -> None:
+    if not subject.strip() or not body.strip():
+        raise TemplateError("Template subject and body cannot be blank.")
+    used = find_placeholders(subject) | find_placeholders(body)
     unknown = used - ALLOWED_PLACEHOLDERS
     if unknown:
         raise TemplateError(
             f"Unknown placeholders: {sorted(unknown)}. "
             f"Allowed: {sorted(ALLOWED_PLACEHOLDERS)}."
         )
+
+
+def create_template(db: Session, data: NewTemplate) -> TemplateRow:
+    name = data.name.strip()
+    if not name:
+        raise TemplateError("Template name cannot be blank.")
+
+    _validate_placeholders(data.subject, data.body)
 
     if repository.get_template_by_name(db, name):
         raise TemplateNameTaken(f"A template called '{name}' already exists.")
@@ -71,8 +83,50 @@ def create_template(db: Session, data: NewTemplate) -> TemplateRow:
     )
 
 
+def get_template(db: Session, template_id: int) -> TemplateRow:
+    template = repository.get_template_by_id(db, template_id)
+    if template is None:
+        raise OutreachNotFound(f"Template {template_id} not found.")
+    return template
+
+
 def list_templates(db: Session, skip: int = 0, limit: int = 100) -> list[TemplateRow]:
     return repository.list_templates(db, skip=skip, limit=limit)
+
+
+def update_template(db: Session, template_id: int, data: UpdateTemplate) -> TemplateRow:
+    template = get_template(db, template_id)
+
+    clean_name: str | None = None
+    if data.name is not None:
+        clean_name = data.name.strip()
+        if not clean_name:
+            raise TemplateError("Template name cannot be blank.")
+        existing = repository.get_template_by_name(db, clean_name)
+        if existing is not None and existing.id != template_id:
+            raise TemplateNameTaken(f"A template called '{clean_name}' already exists.")
+
+    new_subject = data.subject if data.subject is not None else template.subject
+    new_body = data.body if data.body is not None else template.body
+    _validate_placeholders(new_subject, new_body)
+
+    return repository.update_template(
+        db,
+        template,
+        name=clean_name,
+        subject=data.subject,
+        body=data.body,
+    )
+
+
+def delete_template(db: Session, template_id: int) -> None:
+    template = get_template(db, template_id)
+    draft_count = repository.count_drafts_for_template(db, template_id)
+    if draft_count > 0:
+        raise TemplateInUse(
+            f"Cannot delete template '{template.name}' ({draft_count} drafts exist)."
+        )
+    repository.delete_template(db, template)
 
 
 def render_text(text: str, values: dict[str, str]) -> str:
@@ -85,9 +139,7 @@ def create_draft(db: Session, data: NewDraft) -> DraftRow:
     if not sender:
         raise TemplateError("Sender name cannot be blank.")
 
-    template = repository.get_template_by_id(db, data.template_id)
-    if template is None:
-        raise OutreachNotFound(f"Template {data.template_id} not found.")
+    template = get_template(db, data.template_id)
 
     contacts = contacts_service.list_contacts(db)
     contact = next((c for c in contacts if c.id == data.contact_id), None)
@@ -123,5 +175,84 @@ def create_draft(db: Session, data: NewDraft) -> DraftRow:
     )
 
 
-def list_drafts(db: Session, skip: int = 0, limit: int = 100) -> list[DraftRow]:
-    return repository.list_drafts(db, skip=skip, limit=limit)
+def list_drafts(
+    db: Session,
+    skip: int = 0,
+    limit: int = 100,
+    contact_id: int | None = None,
+    company_id: int | None = None,
+) -> list[DraftRow]:
+    contact_ids = None
+
+    if company_id is not None:
+        contact_ids = {
+            contact.id
+            for contact in contacts_service.list_contacts(db)
+            if contact.company_id == company_id
+        }
+
+    if contact_id is not None:
+        contact_ids = (
+            {contact_id} if contact_ids is None else contact_ids & {contact_id}
+        )
+
+    return repository.list_drafts(db, skip=skip, limit=limit, contact_ids=contact_ids)
+
+
+def get_stats(db: Session) -> OutreachStats:
+    templates = repository.list_templates(db, limit=None)
+    drafts = repository.list_drafts(db, limit=None)
+    contacts = contacts_service.list_contacts(db)
+    companies = companies_service.list_companies(db)
+
+    contacts_by_id = {contact.id: contact for contact in contacts}
+
+    eligible = {
+        contact.id
+        for contact in contacts
+        if not contact.opted_out and (contact.email or "").strip()
+    }
+
+    by_template: dict[int, int] = {}
+    by_company: dict[int, int] = {}
+    unique_contacts: set[int] = set()
+
+    for draft in drafts:
+        unique_contacts.add(draft.contact_id)
+
+        by_template[draft.template_id] = by_template.get(draft.template_id, 0) + 1
+
+        contact = contacts_by_id.get(draft.contact_id)
+
+        if contact is not None:
+            company_id = contact.company_id
+            by_company[company_id] = by_company.get(company_id, 0) + 1
+
+    covered = eligible & unique_contacts
+
+    coverage = round(len(covered) / len(eligible) * 100, 2) if eligible else 0.0
+
+    return OutreachStats(
+        total_templates=len(templates),
+        total_drafts=len(drafts),
+        unique_contacts_reached=len(unique_contacts),
+        eligible_contacts=len(eligible),
+        contacts_with_drafts=len(covered),
+        coverage_percentage=coverage,
+        drafts_by_template=[
+            TemplateDraftCount(
+                template_id=template.id,
+                template_name=template.name,
+                draft_count=by_template.get(template.id, 0),
+            )
+            for template in templates
+        ],
+        drafts_by_company=[
+            CompanyDraftCount(
+                company_id=company.id,
+                company_name=company.name,
+                draft_count=by_company.get(company.id, 0),
+            )
+            for company in companies
+        ],
+    )

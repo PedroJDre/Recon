@@ -7,6 +7,7 @@
 
   let table = null;
   let companies = [];
+  let users = [];
   let editingId = null;
   let loading = false;
   let saving = false;
@@ -72,7 +73,7 @@
         <div class="contact-search">
           ${icon("search")}
           <input id="contacts-search"
-            placeholder="Search name, company, email..."
+            placeholder="Search name, company, email, owner..."
             aria-label="Search contacts">
         </div>
 
@@ -130,6 +131,10 @@
 
           <label>Job title
             <input name="job_title" maxlength="100" required>
+          </label>
+
+          <label>Owner (optional)
+            <select name="owner_id"></select>
           </label>
 
           <p id="contact-form-error" class="error" role="alert"></p>
@@ -225,11 +230,39 @@
     find("#contacts-add").disabled = companies.length === 0;
   }
 
+  function ownerName(id) {
+    if (id == null) return "Unassigned";
+    return users.find((user) => user.id === id)?.name
+      || `User ${id}`;
+  }
+
+  function fillOwners(contact) {
+    const select = form.elements.owner_id;
+
+    select.replaceChildren(new Option("Unassigned", ""));
+
+    for (const user of users) {
+      select.append(
+        new Option(`${user.name} (${user.email})`, user.id)
+      );
+    }
+
+    if (contact?.owner_id != null &&
+        !users.some((user) => user.id === contact.owner_id)) {
+      select.append(
+        new Option(ownerName(contact.owner_id), contact.owner_id)
+      );
+    }
+
+    select.value = contact?.owner_id ?? "";
+  }
+
   function openDrawer(contact = null) {
     if (saving || loading) return;
 
     editingId = contact?.id ?? null;
     form.reset();
+    fillOwners(contact);
 
     find("#contact-form-error").textContent = "";
 
@@ -381,6 +414,12 @@
           formatter: "plaintext",
         },
         {
+          title: "Owner",
+          field: "owner_name",
+          minWidth: 130,
+          formatter: "plaintext",
+        },
+        {
           title: "Status",
           field: "contact_status",
           minWidth: 115,
@@ -441,6 +480,7 @@
         row.company_name,
         row.email,
         row.job_title,
+        row.owner_name,
       ].join(" ").toLowerCase();
 
       return text.includes(query)
@@ -476,18 +516,21 @@
     find("#contacts-message").textContent = "Loading contacts...";
 
     try {
-      const [contacts, companyData] = await Promise.all([
+      const [contacts, companyData, userData] = await Promise.all([
         request("/contacts/"),
         request("/companies/"),
+        request("/users/"),
       ]);
 
       companies = companyData;
+      users = userData;
       fillCompanies();
 
       await table.setData(contacts.map((contact) => ({
         ...contact,
         full_name: `${contact.first_name} ${contact.last_name}`,
         company_name: companyName(contact.company_id),
+        owner_name: ownerName(contact.owner_id),
         contact_status: contactStatus(contact),
       })));
 
@@ -517,6 +560,7 @@
 
     const data = Object.fromEntries(new FormData(form));
     data.company_id = Number(data.company_id);
+    data.owner_id = data.owner_id === "" ? null : Number(data.owner_id);
     data.email = data.email.trim() || null;
 
     try {
@@ -553,6 +597,7 @@
       ["Company", "company_name"],
       ["Email", "email"],
       ["Job title", "job_title"],
+      ["Owner", "owner_name"],
       ["Status", "contact_status"],
     ];
 

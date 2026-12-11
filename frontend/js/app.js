@@ -77,11 +77,6 @@
   toolbar.className = "toolbar";
 
   toolbar.innerHTML = `
-    <button class="command-trigger" id="command-trigger">
-      ${icon("search")}
-      <span>Quick navigation</span>
-      <kbd>Ctrl K</kbd>
-    </button>
     <button class="icon-button" id="refresh-button"
       title="Refresh workspace" aria-label="Refresh workspace">
       ${icon("refresh")}
@@ -198,9 +193,6 @@
   palette.addEventListener("click", (event) => {
     if (event.target === palette) palette.close();
   });
-
-  document.getElementById("command-trigger")
-    .addEventListener("click", openPalette);
 
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey)

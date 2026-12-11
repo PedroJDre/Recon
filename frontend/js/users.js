@@ -15,6 +15,52 @@
     return element;
   }
 
+
+  function metric(label, description) {
+    const card = el("div");
+    card.className = "kpi-card";
+
+    const value = el("strong", "—");
+    card.append(
+      el("span", label),
+      value,
+      el("small", description)
+    );
+
+    return { card, value };
+  }
+
+  function panel(title, table, controls = []) {
+    const container = el("div");
+    container.className = "dashboard-panel";
+    container.style.minHeight = "0";
+    container.style.marginBottom = "18px";
+
+    const heading = el("div");
+    heading.className = "panel-heading";
+    heading.append(title, ...controls);
+
+    const wrapper = el("div");
+    wrapper.className = "table-wrap";
+    wrapper.append(table);
+
+    container.append(heading, wrapper);
+    return container;
+  }
+
+  function pageHeading(title, intro, category) {
+    const header = el("div");
+    header.className = "dashboard-heading";
+
+    const text = el("div");
+    const eyebrow = el("span", category);
+    eyebrow.className = "eyebrow";
+
+    text.append(eyebrow, title, intro);
+    header.append(text);
+    return header;
+  }
+
   function describeError(body, status) {
     if (body && typeof body.detail === "string") {
       return body.detail;
@@ -45,7 +91,7 @@
   }
 
   const title = el("h2", "Users");
-  const intro = el("p", "The people in the team who own records in Recon.");
+  const intro = el("p", "Manage team members registered in Recon.");
   const form = el("form");
   const nameInput = el("input");
   nameInput.name = "name";
@@ -64,11 +110,38 @@
   form.append(nameInput, emailInput, save, cancel);
 
   const error = el("p");
-  error.style.color = "crimson";
+  error.className = "error";
   const count = el("p");
   const table = el("table");
 
-  root.replaceChildren(title, intro, form, error, count, table);
+  const totalMetric = metric(
+    "Total users", "Registered team members"
+  );
+  const domainMetric = metric(
+    "Email domains", "Distinct email domains"
+  );
+
+  const stats = el("div");
+  stats.className = "stats-grid";
+  stats.append(totalMetric.card, domainMetric.card);
+
+  const domainList = el("ul");
+  const distribution = el("details");
+  distribution.style.marginBottom = "18px";
+  distribution.append(
+    el("summary", "Email domain distribution"),
+    domainList
+  );
+
+  root.replaceChildren(
+    pageHeading(title, intro, "TEAM MANAGEMENT"),
+    stats,
+    distribution,
+    form,
+    error,
+    count,
+    panel(el("h3", "Team directory"), table)
+  );
 
   function showError(message) {
     error.textContent = message;
@@ -134,12 +207,20 @@
 
   function renderSummary(data) {
     const domains = Object.entries(data.by_domain)
-      .map(([domain, total]) => domain + ": " + total)
-      .join(", ");
-    count.textContent =
-      data.total_users +
-      (data.total_users === 1 ? " user" : " users") +
-      (domains ? " (" + domains + ")" : "");
+      .sort((a, b) => b[1] - a[1]);
+
+    totalMetric.value.textContent = data.total_users;
+    domainMetric.value.textContent = domains.length;
+
+    domainList.replaceChildren(
+      ...domains.map(([domain, total]) =>
+        el("li", domain + ": " + total)
+      )
+    );
+
+    if (!domains.length) {
+      domainList.append(el("li", "No domains available."));
+    }
   }
 
   async function load() {
@@ -176,5 +257,9 @@
     showError("");
   });
 
-  load();
+  window.addEventListener("recon:navigate", (event) => {
+    if (event.detail.page === "users") load();
+  });
+
+  if (!root.hidden) load();
 })();

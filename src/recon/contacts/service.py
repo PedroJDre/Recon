@@ -7,6 +7,7 @@ from recon.companies import service as companies_service
 from recon.contacts import repository
 from recon.contacts.models import ContactRow
 from recon.contacts.schemas import ContactStats, NewContact
+from recon.users import service as users_service
 
 
 def validate_company(session: Session, company_id: int) -> None:
@@ -16,8 +17,14 @@ def validate_company(session: Session, company_id: int) -> None:
         raise ValueError(f"there is no company with id {company_id}")
 
 
+def validate_owner(session: Session, owner_id: int | None) -> None:
+    if owner_id is not None and users_service.get_user(session, owner_id) is None:
+        raise ValueError(f"there is no user with id {owner_id}")
+
+
 def create_contact(session: Session, new: NewContact) -> ContactRow:
     validate_company(session, new.company_id)
+    validate_owner(session, new.owner_id)
     contact = ContactRow(**new.model_dump())
     return repository.add_contact(session, contact)
 
@@ -38,6 +45,10 @@ def get_contact(session: Session, contact_id: int) -> ContactRow:
 def update_contact(session: Session, contact_id: int, new: NewContact) -> ContactRow:
     contact = get_contact(session, contact_id)
     validate_company(session, new.company_id)
+    validate_owner(session, new.owner_id)
+
+    if "owner_id" not in new.model_fields_set:
+        new.owner_id = contact.owner_id
 
     for field, value in new.model_dump().items():
         setattr(contact, field, value)

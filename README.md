@@ -203,3 +203,18 @@ Pau applied the proposed changes locally, executed the
 commands, ran the tests and reviewed the resulting
 implementation. ChatGPT did not directly modify the local
 repository or publish changes to GitHub.
+
+### Killian - Enrichment, users and code review
+
+Claude (Anthropic) was used as a development assistant for the
+enrichment and users modules and their frontend pages.
+
+It assisted with:
+
+- Double checking the ICP rule table, its CRUD endpoints and the 0 to 100, fit score with reasons.
+- Users CRUD and the users summary by email domain.
+- Drafting the enrichment and users pages in the shared frontend.
+- Everything frontend related.
+
+Prompts, summarised: Review terminal output and test results. Killian applied the changes and commands locally, ran the tests,
+committed and pushed.

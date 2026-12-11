@@ -198,7 +198,7 @@ and review each step before moving on. Pedro also asked for the full text of thi
 disclosure to paste into the README.
 
 Add later AI use here: the tool, what it was used for, and the prompts.
-<<<<<<< HEAD
+
 - Gemini was used by Lucrezia to implement the `drafts` feature and unit/endpoint tests for `outreach`, configure `DATABASE_URL` via environment variables in `db.py`, and write `Dockerfile`, `docker-compose.yml`, and `.env.example`. Prompts asked for step-by-step guidance, Ruff/pytest verification, and container setup.
 
 
@@ -233,6 +233,24 @@ commands, ran the tests and reviewed the resulting
 implementation. ChatGPT did not directly modify the local
 repository or publish changes to GitHub.
 
+### Killian - Enrichment, users and code review
+
+Claude (Anthropic) was used as a development assistant for the
+enrichment and users modules and their frontend pages.
+
+It assisted with:
+
+- Step by step walkthroughs to make sure it stays consistent with class content
+- Double checking the ICP rule table, its CRUD endpoints and the 0 to 100, fit score with reasons.
+- Back checking users CRUD and the users summary by email domain including helping me with fixing my syntax errors.
+- Had several errors with code functionality with some variables in the wrong place so Claude help me fix with the notation and ordering.
+- Drafting the enrichment and users pages in the shared frontend.
+- Everything frontend related.
+- Helped draft the text for the README and the PR description text
+
+Prompts, summarised: Review terminal output and test results. Killian applied the changes and commands locally, ran the tests,
+committed and pushed.
+
 ### Taymour - Sourcing, documentation and board
 
 Claude (Anthropic) was used for the sourcing module and the documentation.
@@ -259,3 +277,4 @@ make sure I understand the code well enough to explain it.
 I ran the application and the tests locally and reviewed the code before each
 pull request.
  main
+

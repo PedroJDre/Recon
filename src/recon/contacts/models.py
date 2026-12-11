@@ -14,7 +14,9 @@ class ContactRow(Base):
     email: Mapped[str | None] = mapped_column(String(200))
     job_title: Mapped[str] = mapped_column(String(100))
     opted_out: Mapped[bool] = mapped_column(default=False)
-    owner_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), default=None)
+    owner_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), default=None
+    )
 
 
 class ErasedContactRow(Base):

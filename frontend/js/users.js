@@ -132,9 +132,20 @@
     table.replaceChildren(head, ...rows);
   }
 
+  function renderSummary(data) {
+    const domains = Object.entries(data.by_domain)
+      .map(([domain, total]) => domain + ": " + total)
+      .join(", ");
+    count.textContent =
+      data.total_users +
+      (data.total_users === 1 ? " user" : " users") +
+      (domains ? " (" + domains + ")" : "");
+  }
+
   async function load() {
     try {
       renderTable(await request("/"));
+      renderSummary(await request("/summary"));
       showError("");
     } catch (problem) {
       showError(problem.message);

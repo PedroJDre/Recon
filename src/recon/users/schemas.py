@@ -12,3 +12,8 @@ class UserOut(NewUser):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+
+
+class UserSummary(BaseModel):
+    total_users: int
+    by_domain: dict[str, int]

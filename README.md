@@ -256,12 +256,24 @@ It assisted with:
 - Improving Docker reproducibility, Python version selection,
   dependency locking and persistent storage configuration.
 - Reviewing cross-module compatibility, ownership and GDPR safeguards.
+- Implementing contact ownership controls in the Contacts frontend.
+- Improving Companies, Enrichment and Users frontend usability.
+- Implementing email fingerprint-based suppression to prevent the
+  sourcing provider from reimporting erased contacts.
+- Extending Outreach with coverage calculations, company statistics,
+  contact and company filters, and regression tests.
+- Preparing a local Pipeline frontend prototype for integration testing.
+- Validating the combined modules using isolated SQLite databases,
+  Ruff, pytest and Docker Compose.
 
 Prompts, summarised: provide step-by-step implementation
 guidance following the team's architecture and assignment
 requirements; explain the proposed code; improve the frontend;
 review terminal output and test results; diagnose errors;
 and preserve compatibility with the other modules.
+Additional prompts requested GDPR regression tests, outreach coverage
+without double-counting contacts, draft filtering, safe pull request
+integration and reproducible container validation.
 
 Pau applied the proposed changes locally, executed the
 commands, ran the tests and reviewed the resulting

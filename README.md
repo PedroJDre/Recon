@@ -278,3 +278,20 @@ I ran the application and the tests locally and reviewed the code before each
 pull request.
  main
 
+
+### Lucrezia – Outreach, containers and configuration, cloud deployment
+
+Gemini (Google) was used as a development assistant for the outreach module, container setup, environment configuration, and cloud deployment.
+
+It assisted with:
+
+- Explaining Git, GitHub branches, pull requests, merge conflict resolution, and CI/CD workflows step by step.
+- Designing and implementing the outreach module: email templates, placeholder validation and rendering, outreach drafts CRUD, opt-out checks, and unit/API tests.
+- Configuring `DATABASE_URL` via environment variables and preparing `.env.example`.
+- Writing and configuring the multi-stage `Dockerfile` and `docker-compose.yml` (with volume persistence and healthcheck).
+- Setting up the Azure Container Registry (ACR) credentials and troubleshooting the GitHub Actions build and push workflow.
+- Reviewing pull requests, verifying test runs locally, and resolving merge conflicts with `main`.
+
+Prompts, summarised: explain each step simply, follow the team's repository conventions and module structure, review terminal output and test results, diagnose Docker/Azure/Git errors, and verify compatibility with the rest of the project before merging.
+
+Lucrezia applied the proposed changes locally, executed the commands, ran `pytest` and Docker checks locally, reviewed the resulting code, and published all commits and pull requests to GitHub. Gemini did not directly modify the local repository or publish changes to GitHub.

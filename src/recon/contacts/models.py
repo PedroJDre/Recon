@@ -13,3 +13,12 @@ class ContactRow(Base):
     last_name: Mapped[str] = mapped_column(String(100))
     email: Mapped[str | None] = mapped_column(String(200))
     job_title: Mapped[str] = mapped_column(String(100))
+    opted_out: Mapped[bool] = mapped_column(default=False)
+
+
+class ErasedContactRow(Base):
+    """Fingerprint retained to prevent unwanted contact reimports."""
+
+    __tablename__ = "erased_contacts"
+
+    email_hash: Mapped[str] = mapped_column(String(64), primary_key=True)

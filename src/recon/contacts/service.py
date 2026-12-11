@@ -47,12 +47,10 @@ def update_contact(session: Session, contact_id: int, new: NewContact) -> Contac
     validate_company(session, new.company_id)
     validate_owner(session, new.owner_id)
 
-    values = new.model_dump()
     if "owner_id" not in new.model_fields_set:
-        # An update that does not mention the owner keeps the current one.
-        values.pop("owner_id")
+        new.owner_id = contact.owner_id
 
-    for field, value in values.items():
+    for field, value in new.model_dump().items():
         setattr(contact, field, value)
 
     return repository.update_contact(session, contact)

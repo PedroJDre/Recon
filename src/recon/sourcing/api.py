@@ -23,3 +23,31 @@ def create_source(new: NewDataSource, session: SessionDep) -> DataSourceOut:
 @router.get("/")
 def list_sources(session: SessionDep) -> list[DataSourceOut]:
     return service.list_sources(session)
+
+
+@router.get("/{source_id}")
+def get_source(source_id: int, session: SessionDep) -> DataSourceOut:
+    try:
+        return service.get_source(session, source_id)
+    except LookupError as error:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(error)) from None
+
+
+@router.put("/{source_id}")
+def update_source(
+    source_id: int, new: NewDataSource, session: SessionDep
+) -> DataSourceOut:
+    try:
+        return service.update_source(session, source_id, new)
+    except LookupError as error:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(error)) from None
+    except ValueError as error:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(error)) from None
+
+
+@router.delete("/{source_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_source(source_id: int, session: SessionDep) -> None:
+    try:
+        service.delete_source(session, source_id)
+    except LookupError as error:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(error)) from None

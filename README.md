@@ -212,9 +212,11 @@ enrichment and users modules and their frontend pages.
 It assisted with:
 
 - Double checking the ICP rule table, its CRUD endpoints and the 0 to 100, fit score with reasons.
-- Users CRUD and the users summary by email domain.
+- Back checking users CRUD and the users summary by email domain including helping me with fixing my syntax errors.
+- Had several errors with code functionality with some variables in the wrong place so Claude help me fix with the notation and ordering.
 - Drafting the enrichment and users pages in the shared frontend.
 - Everything frontend related.
+- Helped draft the text for the README and the PR description text
 
 Prompts, summarised: Review terminal output and test results. Killian applied the changes and commands locally, ran the tests,
 committed and pushed.

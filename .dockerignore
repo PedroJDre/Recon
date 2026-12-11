@@ -1,0 +1,13 @@
+.git
+.venv
+.env
+.env.*
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3

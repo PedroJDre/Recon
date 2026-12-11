@@ -346,3 +346,28 @@ Lucrezia applied the proposed changes locally, executed the commands, ran `pytes
 ### Taha - Companies and database
 
 Claude (Anthropic) was used as a development assistant for the `companies` module, the shared database job and the companies page. It explained each step in simple terms and kept everything consistent with what we saw in class. It walked me through Git, branches, commits, pull requests and reviews, and through the module structure (`models.py`, `schemas.py`, `repository.py`, `service.py` and `api.py`) and how a request flows through it. It guided the companies endpoints (create, list, get, update and delete) with the status codes from the team conventions, helped me understand and check the market summary, drafted the companies page in the shared frontend, helped prepare the sample companies and the seed command, and helped me read terminal output, test results and errors. Prompts, summarised: explain each step simply, stay consistent with the class content, follow the team's conventions and structure, check my code and test results, and make sure I understand the code well enough to explain it. I applied the proposed changes locally, ran the commands, Ruff and the tests, and reviewed the result myself. Claude did not touch GitHub: I did all the committing, pushing, publishing, opening pull requests, replying to reviews, approving and merging myself.
+
+### Pedro - Pipeline, continuous integration and code review
+
+Claude Code (Anthropic) was used throughout the pipeline module.
+
+Pedro wrote the first pipeline code himself, with Claude Code guiding him one
+step at a time in simple Spanish: the PipelineEntry table (#21), get, update and
+delete (#42), and the link to contacts with cascade deletion (#44). Claude Code
+provided and explained the code, and fixed errors in #44; Pedro typed it, ran the
+tests and checked each step.
+
+Pedro made the design decisions: the four stages, deleting a contact's deals with
+the contact (GDPR) and the metrics to track. He reviewed the team's pull requests
+(#33 to #40, #46, #54) with Claude Code's help, kept the CI working and restored it
+when it was deleted from main (#41).
+
+When short on time, Pedro asked Claude Code to write the rest: stage history (#45),
+metrics with expected revenue and conversion rates (#47, #48) and the pipeline
+board page (#74), and to open the pull requests. Claude Code tested the page in a
+browser and explained every part to Pedro so he can review it and answer
+questions about it.
+
+Prompts, summarised: guide me step by step in simple Spanish and explain
+everything; review my work before the next step; fix my errors; then, write the
+remaining pipeline tasks and open each pull request.

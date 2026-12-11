@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,8 +28,8 @@ jobs:
           file: Dockerfile
           push: true
           tags: |
-            acrreconlucrezia.azurecr.io/recon-app:latest
             acrreconlucrezia.azurecr.io/recon-app:${{ github.sha }}
+            ${{ github.ref == 'refs/heads/main' && 'acrreconlucrezia.azurecr.io/recon-app:latest' || '' }}
 
       - name: Build and push frontend
         uses: docker/build-push-action@v5
@@ -35,5 +38,5 @@ jobs:
           file: frontend/Dockerfile
           push: true
           tags: |
-            acrreconlucrezia.azurecr.io/recon-web:latest
             acrreconlucrezia.azurecr.io/recon-web:${{ github.sha }}
+            ${{ github.ref == 'refs/heads/main' && 'acrreconlucrezia.azurecr.io/recon-web:latest' || '' }}

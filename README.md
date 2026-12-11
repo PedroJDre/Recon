@@ -112,28 +112,134 @@ docker compose up --build
 ```
 
 - Web application: http://localhost:8000
-- Swagger UI: http://localhost:8000/docs
-- Health check: http://localhost:8000/api/health
+- API documentation: http://localhost:8001/docs
+- API health: http://localhost:8001/api/health
+- Proxied health: http://localhost:8000/api/health
 
-The container uses Python 3.14 and locked dependencies.
-SQLite data persists in the named recon_data volume,
-separately from the bundled fixtures.
+Docker Compose runs two services:
 
-The default database URL is sqlite:///data/db/recon.db.
-If upgrading from the previous Compose configuration,
-update the old default DATABASE_URL in your .env file.
-Keep the same Compose project name to reuse its volume.
-Back up existing databases before upgrading.
+- `api`: FastAPI, Python 3.14 and locked dependencies.
+- `web`: nginx serving the frontend and proxying API requests.
 
-Existing databases may require schema migrations when
-new columns are introduced.
+nginx forwards `/api/` and `/openapi.json` to FastAPI.
+SQLite persists in the named `recon_data` volume.
 
-Set RECON_PORT in .env to change the published port.
-For local-only access, use RECON_PORT=127.0.0.1:8000.
+Set `RECON_PORT` and `API_PORT` in `.env` to change the
+published ports.
 
-Stop the application with docker compose down.
-Do not use docker compose down -v unless you intend
+Stop the application with `docker compose down`.
+Do not use `docker compose down -v` unless you intend
 to permanently delete the stored data.
+
+### Cloud architecture
+
+```mermaid
+flowchart TD
+    Browser -->|HTTPS| Web
+    Browser -->|Public API HTTPS| API
+    subgraph Azure["Azure Container Apps"]
+        Web["Web Container App - nginx"]
+        API["API Container App - FastAPI"]
+        Web -->|API reverse proxy| API
+        API --> DB[("Database")]
+    end
+    GitHub["GitHub Actions"] --> ACR["Azure Container Registry"]
+    ACR --> Web
+    ACR --> API
+```
+
+Azure Container Apps supports containerised services,
+HTTPS ingress and consumption-based scaling without
+managing virtual machines.
+
+### Azure deployment
+
+GitHub Actions builds two images:
+
+- `acrreconlucrezia.azurecr.io/recon-app:<commit-sha>`
+- `acrreconlucrezia.azurecr.io/recon-web:<commit-sha>`
+
+The workflow publishes `latest` tags only from main.
+Use commit-specific tags for reproducible deployments.
+
+Deployment procedure:
+
+1. Verify subscription, resource group and registry permissions.
+2. Build both images through GitHub Actions.
+3. Deploy the API with external HTTPS ingress and target port 8000.
+4. Configure DATABASE_URL for the selected database.
+5. Verify the public API /api/health endpoint.
+6. Deploy the web image with external HTTPS ingress and target port 80.
+7. Set API_UPSTREAM to the public API HTTPS origin without a trailing slash.
+8. Verify the frontend, proxied API, OpenAPI and dashboard.
+9. Record the deployed image tags and public URLs.
+
+Use managed identity for registry access where permissions
+are available. Otherwise, configure registry credentials
+securely in Azure. Never commit secrets.
+
+### Database and security
+
+Local SQLite persistence has been validated by recreating
+the containers and verifying that records remain available.
+
+Container-local storage in Azure is ephemeral. Cloud
+persistence must be configured and verified separately.
+
+The application currently has no authentication or tenant
+isolation. Public demonstrations must use fictional data only.
+
+### Azure resources and estimated costs
+
+Proposed initial configuration:
+
+| Component | Configuration |
+|---|---|
+| API | Consumption, 0.5 vCPU, 1 GiB RAM |
+| Web | Consumption, 0.25 vCPU, 0.5 GiB RAM |
+| Scaling | Maximum one replica per application initially |
+| Registry | Existing Azure Container Registry |
+| Database | Cloud persistence pending |
+
+The monthly subscription-level Container Apps free grant
+includes 180,000 vCPU-seconds, 360,000 GiB-seconds
+and two million HTTP requests.
+
+Illustrative workload: 20 active hours per month per application.
+
+- CPU: (0.5 + 0.25) x 20 x 3600 = 54,000 vCPU-seconds.
+- Memory: (1 + 0.5) x 20 x 3600 = 108,000 GiB-seconds.
+
+This illustrative active consumption is below the free grant
+if the remaining subscription allowance is sufficient.
+
+Idle charges, registry, persistent storage, logging and
+other Azure services are excluded.
+
+The final monthly estimate and budget alert must be
+verified against the actual deployed resources.
+
+References:
+
+- https://azure.microsoft.com/en-us/pricing/details/container-apps/
+- https://learn.microsoft.com/azure/container-apps/github-actions
+- https://learn.microsoft.com/azure/container-apps/storage-mounts
+
+### Deployment status
+
+Validated locally:
+
+- Two-container architecture.
+- nginx reverse proxy.
+- 122 passing tests and Ruff checks.
+- Cross-module integration and dashboard.
+- Database persistence after container recreation.
+
+Pending verification:
+
+- Public Azure deployment and URLs.
+- Cloud database persistence.
+- Actual resource costs and budget alert.
 
 ### Code quality and tests
 
@@ -371,3 +477,18 @@ questions about it.
 Prompts, summarised: guide me step by step in simple Spanish and explain
 everything; review my work before the next step; fix my errors; then, write the
 remaining pipeline tasks and open each pull request.
+
+
+### Pau - Milestone 4 infrastructure
+
+ChatGPT assisted with separating FastAPI and nginx,
+configuring Docker Compose, preserving same-origin API
+requests, preparing GitHub Actions for both images and
+drafting Azure deployment instructions.
+
+Prompts requested step-by-step implementation, integration
+and persistence validation, reproducible image tags, cost
+control and compatibility with other team members' work.
+
+Pau applied the changes locally and executed the validation
+commands. Cloud deployment must be verified separately.

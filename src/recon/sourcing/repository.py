@@ -11,6 +11,10 @@ def add_source(session: Session, source: DataSourceRow) -> DataSourceRow:
     return source
 
 
+def get_source(session: Session, source_id: int) -> DataSourceRow | None:
+    return session.get(DataSourceRow, source_id)
+
+
 def find_source_by_name(session: Session, name: str) -> DataSourceRow | None:
     query = select(DataSourceRow).where(DataSourceRow.name == name)
     return session.scalars(query).first()
@@ -19,3 +23,14 @@ def find_source_by_name(session: Session, name: str) -> DataSourceRow | None:
 def list_sources(session: Session) -> list[DataSourceRow]:
     query = select(DataSourceRow).order_by(DataSourceRow.id)
     return list(session.scalars(query))
+
+
+def save_source(session: Session, source: DataSourceRow) -> DataSourceRow:
+    session.commit()
+    session.refresh(source)
+    return source
+
+
+def delete_source(session: Session, source: DataSourceRow) -> None:
+    session.delete(source)
+    session.commit()

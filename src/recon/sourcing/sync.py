@@ -79,7 +79,7 @@ def sync_contacts(
             run.duplicates_skipped += 1
             continue
         email = values["email"].lower()
-        if email in known_emails:
+        if email in known_emails or contacts_service.is_erased(session, email):
             run.duplicates_skipped += 1
             continue
         values["email"] = email

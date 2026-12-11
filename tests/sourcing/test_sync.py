@@ -106,3 +106,36 @@ def test_provider_error_records_a_failed_run(client, monkeypatch):
     response = client.post("/api/sourcing/1/sync")
     assert response.status_code == 201
     assert response.json()["status"] == "failed"
+
+
+def test_sync_does_not_restore_erased_contacts(client):
+    source = client.post(
+        "/api/sourcing/",
+        json={"name": "GDPR regression source", "kind": "mock"},
+    )
+    assert source.status_code == 201
+    source_id = source.json()["id"]
+
+    response = client.post(f"/api/sourcing/{source_id}/sync")
+    assert response.status_code == 201
+    assert response.json()["status"] == "success"
+
+    contacts = client.get("/api/contacts/").json()
+    deleted = contacts[0]
+    email = deleted["email"].strip().lower()
+
+    response = client.delete(f"/api/contacts/{deleted['id']}")
+    assert response.status_code == 204
+
+    response = client.post(f"/api/sourcing/{source_id}/sync")
+    assert response.status_code == 201
+    assert response.json()["status"] == "success"
+    assert response.json()["contacts_added"] == 0
+
+    remaining = client.get("/api/contacts/").json()
+
+    assert len(remaining) == len(contacts) - 1
+    assert all(
+        (contact["email"] or "").strip().lower() != email
+        for contact in remaining
+    )

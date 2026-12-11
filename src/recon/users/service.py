@@ -38,3 +38,12 @@ def delete_user(session: Session, user_id: int) -> bool:
         return False
     repository.delete_user(session, row)
     return True
+
+
+def summarise_users(session: Session) -> dict:
+    by_domain = {}
+    users = repository.list_users(session)
+    for user in users:
+        domain = user.email.split("@")[-1].lower()
+        by_domain[domain] = by_domain.get(domain, 0) + 1
+    return {"total_users": len(users), "by_domain": by_domain}

@@ -9,6 +9,7 @@ from recon.pipeline.schemas import (
     NewPipelineEntry,
     PipelineEntryOut,
     PipelineEntryUpdate,
+    PipelineMetrics,
     StageChangeOut,
 )
 
@@ -28,6 +29,12 @@ def create_entry(new: NewPipelineEntry, session: SessionDep) -> PipelineEntryOut
 @router.get("/")
 def list_entries(session: SessionDep) -> list[PipelineEntryOut]:
     return service.list_entries(session)
+
+
+# Declared before /{entry_id}, or "metrics" would be read as an entry id.
+@router.get("/metrics")
+def pipeline_metrics(session: SessionDep) -> PipelineMetrics:
+    return service.pipeline_metrics(session)
 
 
 @router.get("/{entry_id}")

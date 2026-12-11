@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from recon.db import get_session
 from recon.users import service
-from recon.users.schemas import NewUser, UserOut
+from recon.users.schemas import NewUser, UserOut, UserSummary
 
 router = APIRouter(prefix="/api/users", tags=["users"])
 
@@ -23,6 +23,11 @@ def create_user(new: NewUser, session: SessionDep) -> UserOut:
 @router.get("/")
 def list_users(session: SessionDep) -> list[UserOut]:
     return service.list_users(session)
+
+
+@router.get("/summary")
+def summarise_users(session: SessionDep) -> UserSummary:
+    return service.summarise_users(session)
 
 
 @router.get("/{user_id}")

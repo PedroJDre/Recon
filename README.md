@@ -42,6 +42,32 @@ Code for each module goes in `src/recon/<module>/`, and its tests go in
 `tests/<module>/`. Each module has `models.py`, `schemas.py`, `repository.py`,
 `service.py` and `api.py`. `sourcing` also has `sync.py` and `providers/`.
 
+### Architecture
+
+```mermaid
+flowchart LR
+    UI["Web frontend"] -->|"HTTP /api/..."| API["FastAPI app<br/>main.py"]
+    API --> M
+    subgraph M["Modules"]
+        direction TB
+        sourcing -->|sync| companies
+        sourcing -->|sync| contacts
+        contacts --> companies
+        enrichment --> contacts
+        outreach --> contacts
+        pipeline -.->|contact_id| contacts
+        users
+    end
+    M --> DB[("SQLite database")]
+```
+
+The arrows between modules show the main calls to another module's `service.py`.
+The dotted arrow is a foreign key only. Every request follows the same path inside a
+module: `api.py` → `service.py` → `repository.py` → `models.py` → database.
+`sourcing` loads data through a provider (`providers/mock.py` reads the sample
+files in `data/fixtures/sourcing/`), and any real data provider can be added as
+another class with the same two methods.
+
 ## Getting started
 
 ### Requirements
@@ -173,6 +199,9 @@ disclosure to paste into the README.
 
 Add later AI use here: the tool, what it was used for, and the prompts.
 
+- Gemini was used by Lucrezia to implement the `drafts` feature and unit/endpoint tests for `outreach`, configure `DATABASE_URL` via environment variables in `db.py`, and write `Dockerfile`, `docker-compose.yml`, and `.env.example`. Prompts asked for step-by-step guidance, Ruff/pytest verification, and container setup.
+
+
 ### Pau - Contacts and frontend
 
 ChatGPT was used as a development assistant for the Contacts
@@ -211,6 +240,7 @@ enrichment and users modules and their frontend pages.
 
 It assisted with:
 
+- Step by step walkthroughs to make sure it stays consistent with class content
 - Double checking the ICP rule table, its CRUD endpoints and the 0 to 100, fit score with reasons.
 - Back checking users CRUD and the users summary by email domain including helping me with fixing my syntax errors.
 - Had several errors with code functionality with some variables in the wrong place so Claude help me fix with the notation and ordering.
@@ -220,3 +250,31 @@ It assisted with:
 
 Prompts, summarised: Review terminal output and test results. Killian applied the changes and commands locally, ran the tests,
 committed and pushed.
+
+### Taymour - Sourcing, documentation and board
+
+Claude (Anthropic) was used for the sourcing module and the documentation.
+
+It assisted with:
+
+- Explaining Git, GitHub, pull requests and reviews step by step.
+- Drafting the conventions and team rules in this README.
+- Writing the sourcing module: data source CRUD, the provider interface and the
+  mock provider, the sync and its run history, the sync stats, the tests and the
+  sourcing page.
+- Creating the fictional sample data in `data/fixtures/sourcing/`.
+- Testing other members' pull requests and preparing review comments.
+- Drafting this architecture diagram.
+
+For the sync and the sourcing page, Claude wrote the files directly in my local
+repository and committed them under my name; I pushed them and opened the pull
+requests. For the earlier parts I pasted the code myself.
+
+Prompts, summarised: explain each step simply, keep the code simple and in the
+same structure as the rest of the project, test everything before I commit, and
+make sure I understand the code well enough to explain it.
+
+I ran the application and the tests locally and reviewed the code before each
+pull request.
+ main
+

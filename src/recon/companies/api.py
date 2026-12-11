@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from recon.companies import service
-from recon.companies.schemas import CompanyOut, NewCompany
+from recon.companies.schemas import CompanyOut, MarketSummary, NewCompany
 from recon.db import get_session
 
 router = APIRouter(prefix="/api/companies", tags=["companies"])
@@ -23,6 +23,11 @@ def create_company(new: NewCompany, session: SessionDep) -> CompanyOut:
 @router.get("/")
 def list_companies(session: SessionDep) -> list[CompanyOut]:
     return service.list_companies(session)
+
+
+@router.get("/summary")
+def market_summary(session: SessionDep) -> MarketSummary:
+    return service.market_summary(session)
 
 
 @router.get("/{company_id}")

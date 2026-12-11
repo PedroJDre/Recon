@@ -15,3 +15,10 @@ class CompanyOut(NewCompany):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+
+
+class MarketSummary(BaseModel):
+    total: int
+    by_industry: dict[str, int]
+    by_country: dict[str, int]
+    average_size: float | None

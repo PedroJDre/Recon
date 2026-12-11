@@ -1,3 +1,5 @@
+from hashlib import sha256
+
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -71,6 +73,21 @@ def contact_stats(session: Session, company_id: int | None = None) -> ContactSta
     )
 
 
+def email_fingerprint(email: str | None) -> str | None:
+    normalized = (email or "").strip().lower()
+
+    if not normalized:
+        return None
+
+    return sha256(normalized.encode("utf-8")).hexdigest()
+
+
+def is_erased(session: Session, email: str | None) -> bool:
+    """Check whether an email belongs to a previously erased contact."""
+    fingerprint = email_fingerprint(email)
+    return fingerprint is not None and repository.is_erased(session, fingerprint)
+
+
 class ContactInUseError(ValueError):
     """The contact has related records and cannot be deleted."""
 
@@ -79,7 +96,7 @@ def delete_contact(session: Session, contact_id: int) -> None:
     contact = get_contact(session, contact_id)
 
     try:
-        repository.delete_contact(session, contact)
+        repository.delete_contact(session, contact, email_fingerprint(contact.email))
     except IntegrityError:
         session.rollback()
         raise ContactInUseError(f"contact {contact_id} has related records") from None

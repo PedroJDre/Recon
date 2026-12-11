@@ -18,8 +18,16 @@ class NewTemplate(BaseModel):
     )
 
 
+class UpdateTemplate(BaseModel):
+    """What the user sends to update a template (PATCH)."""
+
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    subject: str | None = Field(default=None, min_length=1, max_length=200)
+    body: str | None = Field(default=None, min_length=1)
+
+
 class TemplateOut(BaseModel):
-    """What the API sends back (POST response and GET list)."""
+    """What the API sends back (POST, GET, PATCH)."""
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -50,3 +58,20 @@ class DraftOut(BaseModel):
     subject: str
     body: str
     created_at: datetime
+
+
+class TemplateDraftCount(BaseModel):
+    """Draft count per template."""
+
+    template_id: int
+    template_name: str
+    draft_count: int
+
+
+class OutreachStats(BaseModel):
+    """Summary statistics for the outreach module."""
+
+    total_templates: int
+    total_drafts: int
+    unique_contacts_reached: int
+    drafts_by_template: list[TemplateDraftCount]

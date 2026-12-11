@@ -1,7 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from recon.contacts.models import ContactRow
+from recon.contacts.models import ContactRow, ErasedContactRow
 
 
 def add_contact(session: Session, contact: ContactRow) -> ContactRow:
@@ -26,6 +26,17 @@ def update_contact(session: Session, contact: ContactRow) -> ContactRow:
     return contact
 
 
-def delete_contact(session: Session, contact: ContactRow) -> None:
+def is_erased(session: Session, email_hash: str) -> bool:
+    return session.get(ErasedContactRow, email_hash) is not None
+
+
+def delete_contact(
+    session: Session,
+    contact: ContactRow,
+    email_hash: str | None = None,
+) -> None:
+    if email_hash is not None and not is_erased(session, email_hash):
+        session.add(ErasedContactRow(email_hash=email_hash))
+
     session.delete(contact)
     session.commit()

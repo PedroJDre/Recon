@@ -102,6 +102,39 @@ Use Swagger UI to create and list records through the module endpoints.
 
 To stop the application, press `Ctrl+C`.
 
+### Run with Docker Compose
+
+Docker with the Compose plugin is required.
+
+```bash
+test -e .env || cp .env.example .env
+docker compose up --build
+```
+
+- Web application: http://localhost:8000
+- Swagger UI: http://localhost:8000/docs
+- Health check: http://localhost:8000/api/health
+
+The container uses Python 3.14 and locked dependencies.
+SQLite data persists in the named recon_data volume,
+separately from the bundled fixtures.
+
+The default database URL is sqlite:///data/db/recon.db.
+If upgrading from the previous Compose configuration,
+update the old default DATABASE_URL in your .env file.
+Keep the same Compose project name to reuse its volume.
+Back up existing databases before upgrading.
+
+Existing databases may require schema migrations when
+new columns are introduced.
+
+Set RECON_PORT in .env to change the published port.
+For local-only access, use RECON_PORT=127.0.0.1:8000.
+
+Stop the application with docker compose down.
+Do not use docker compose down -v unless you intend
+to permanently delete the stored data.
+
 ### Code quality and tests
 
 Run the following checks before opening a pull request:
@@ -117,8 +150,7 @@ uv run pytest
 ### Stack
 
 Python 3.14 with `uv`, FastAPI, Pydantic and SQLAlchemy 2. SQLite for local
-development, with the database URL moving to an environment variable in
-Milestone 3. pytest for tests and Ruff for linting. The frontend is plain HTML
+development, with the database URL configured through an environment variable. pytest for tests and Ruff for linting. The frontend is plain HTML
 and JavaScript in `frontend/`, with one file per module.
 
 ### Module structure
@@ -221,6 +253,9 @@ It assisted with:
 - Reviewing pull requests and analysing module dependencies.
 - Diagnosing frontend styling and integration issues.
 - Preparing and testing a local Docker integration proposal.
+- Improving Docker reproducibility, Python version selection,
+  dependency locking and persistent storage configuration.
+- Reviewing cross-module compatibility, ownership and GDPR safeguards.
 
 Prompts, summarised: provide step-by-step implementation
 guidance following the team's architecture and assignment
@@ -276,7 +311,6 @@ make sure I understand the code well enough to explain it.
 
 I ran the application and the tests locally and reviewed the code before each
 pull request.
- main
 
 
 ### Lucrezia – Outreach, containers and configuration, cloud deployment

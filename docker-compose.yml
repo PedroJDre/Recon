@@ -2,19 +2,20 @@ services:
   recon:
     build: .
     ports:
-      - "8000:8000"
-    env_file:
-      - path: .env
-        required: false
+      - "${RECON_PORT:-8000}:8000"
     environment:
-      - DATABASE_URL=${DATABASE_URL:-sqlite:///data/recon.db}
+      DATABASE_URL: ${DATABASE_URL:-sqlite:///data/db/recon.db}
     volumes:
-      - recon_data:/app/data
+      - recon_data:/app/data/db
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
-      interval: 30s
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"
+      interval: 5s
       timeout: 5s
-      retries: 3
+      retries: 10
 
 volumes:
   recon_data:

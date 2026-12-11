@@ -1,17 +1,26 @@
-FROM python:3.12-slim
+FROM python:3.14-slim
+
+COPY --from=ghcr.io/astral-sh/uv:0.12.19 /uv /uvx /bin/
 
 WORKDIR /app
 
-RUN pip install --no-cache-dir uv
+ENV UV_PYTHON=/usr/local/bin/python
+ENV UV_PYTHON_DOWNLOADS=never
 
-COPY pyproject.toml uv.lock* README.md* ./
+
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --no-install-project
+
 COPY src ./src
-COPY data ./data
+COPY README.md ./
+RUN uv sync --locked --no-dev
+
 COPY frontend ./frontend
+COPY data ./data
 
-RUN uv sync --frozen --no-dev || uv sync --no-dev
+RUN mkdir -p /app/data/db
 
-ENV PYTHONPATH=/app/src
+ENV DATABASE_URL=sqlite:///data/db/recon.db
 
 EXPOSE 8000
 

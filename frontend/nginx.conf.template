@@ -1,0 +1,33 @@
+server {
+    listen 80;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    proxy_http_version 1.1;
+    proxy_set_header Host $proxy_host;
+    proxy_ssl_server_name on;
+    proxy_ssl_verify on;
+    proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+
+    location /api/ {
+        proxy_pass ${API_UPSTREAM};
+    }
+
+    location = /openapi.json {
+        proxy_pass ${API_UPSTREAM};
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location = /Dockerfile {
+        deny all;
+    }
+
+    location = /nginx.conf.template {
+        deny all;
+    }
+}

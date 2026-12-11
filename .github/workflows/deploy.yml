@@ -1,20 +1,39 @@
 name: Build and Push to ACR
+
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: docker/login-action@v3
         with:
           registry: acrreconlucrezia.azurecr.io
           username: ${{ secrets.ACR_USERNAME }}
           password: ${{ secrets.ACR_PASSWORD }}
-      - uses: docker/build-push-action@v5
+
+      - name: Build and push API
+        uses: docker/build-push-action@v5
         with:
           context: .
+          file: Dockerfile
           push: true
-          tags: acrreconlucrezia.azurecr.io/recon-app:latest
+          tags: |
+            acrreconlucrezia.azurecr.io/recon-app:latest
+            acrreconlucrezia.azurecr.io/recon-app:${{ github.sha }}
+
+      - name: Build and push frontend
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: frontend/Dockerfile
+          push: true
+          tags: |
+            acrreconlucrezia.azurecr.io/recon-web:latest
+            acrreconlucrezia.azurecr.io/recon-web:${{ github.sha }}

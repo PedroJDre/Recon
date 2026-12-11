@@ -1,7 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from recon.sourcing.models import DataSourceRow
+from recon.sourcing.models import DataSourceRow, SyncRunRow
 
 
 def add_source(session: Session, source: DataSourceRow) -> DataSourceRow:
@@ -34,3 +34,15 @@ def save_source(session: Session, source: DataSourceRow) -> DataSourceRow:
 def delete_source(session: Session, source: DataSourceRow) -> None:
     session.delete(source)
     session.commit()
+
+
+def add_run(session: Session, run: SyncRunRow) -> SyncRunRow:
+    session.add(run)
+    session.commit()
+    session.refresh(run)
+    return run
+
+
+def list_runs(session: Session) -> list[SyncRunRow]:
+    query = select(SyncRunRow).order_by(SyncRunRow.id.desc())
+    return list(session.scalars(query))

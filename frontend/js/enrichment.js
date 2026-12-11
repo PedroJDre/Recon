@@ -16,6 +16,52 @@
     return element;
   }
 
+
+  function metric(label, description) {
+    const card = el("div");
+    card.className = "kpi-card";
+
+    const value = el("strong", "—");
+    card.append(
+      el("span", label),
+      value,
+      el("small", description)
+    );
+
+    return { card, value };
+  }
+
+  function panel(title, table, controls = []) {
+    const container = el("div");
+    container.className = "dashboard-panel";
+    container.style.minHeight = "0";
+    container.style.marginBottom = "18px";
+
+    const heading = el("div");
+    heading.className = "panel-heading";
+    heading.append(title, ...controls);
+
+    const wrapper = el("div");
+    wrapper.className = "table-wrap";
+    wrapper.append(table);
+
+    container.append(heading, wrapper);
+    return container;
+  }
+
+  function pageHeading(title, intro, category) {
+    const header = el("div");
+    header.className = "dashboard-heading";
+
+    const text = el("div");
+    const eyebrow = el("span", category);
+    eyebrow.className = "eyebrow";
+
+    text.append(eyebrow, title, intro);
+    header.append(text);
+    return header;
+  }
+
   function describeError(body, status) {
     if (body && typeof body.detail === "string") {
       return body.detail;
@@ -81,7 +127,7 @@
   form.append(fieldSelect, valueInput, pointsInput, save, cancel);
 
   const error = el("p");
-  error.style.color = "crimson";
+  error.className = "error";
   const rulesTable = el("table");
 
   const scoresTitle = el("h3", "Contact fit scores");
@@ -89,16 +135,32 @@
   refresh.type = "button";
   const scoresTable = el("table");
 
+  const ruleMetric = metric(
+    "ICP rules", "Active scoring criteria"
+  );
+  const contactsMetric = metric(
+    "Contacts scored", "Contacts evaluated against rules"
+  );
+  const averageMetric = metric(
+    "Average fit score", "Mean score out of 100"
+  );
+
+  const stats = el("div");
+  stats.className = "stats-grid";
+
+  stats.append(
+    ruleMetric.card,
+    contactsMetric.card,
+    averageMetric.card
+  );
+
   root.replaceChildren(
-    title,
-    intro,
-    rulesTitle,
+    pageHeading(title, intro, "LEAD INTELLIGENCE"),
+    stats,
     form,
     error,
-    rulesTable,
-    scoresTitle,
-    refresh,
-    scoresTable
+    panel(rulesTitle, rulesTable),
+    panel(scoresTitle, scoresTable, [refresh])
   );
 
   function showError(message) {
@@ -139,6 +201,7 @@
   }
 
   function renderRules(rules) {
+    ruleMetric.value.textContent = rules.length;
     const head = el("tr");
     for (const label of ["Field", "Value", "Points", ""]) {
       head.append(el("th", label));
@@ -173,6 +236,16 @@
     }
     results.sort((a, b) => b.result.score - a.result.score);
 
+    contactsMetric.value.textContent = results.length;
+
+    const average = results.length
+      ? results.reduce((sum, item) => sum + item.result.score, 0)
+          / results.length
+      : null;
+
+    averageMetric.value.textContent =
+      average === null ? "N/A" : average.toFixed(1);
+
     const head = el("tr");
     for (const label of ["Contact", "Job title", "Fit score", "Reasons"]) {
       head.append(el("th", label));
@@ -182,7 +255,13 @@
       row.append(
         el("td", contact.first_name + " " + contact.last_name),
         el("td", contact.job_title),
-        el("td", result.score + " / 100"),
+        (() => {
+          const cell = el("td");
+          const score = el("span", result.score + " / 100");
+          score.className = "score-label";
+          cell.append(score);
+          return cell;
+        })(),
         el("td", result.reasons.length ? result.reasons.join(", ") : "No matching rules")
       );
       return row;
@@ -235,5 +314,9 @@
 
   refresh.addEventListener("click", load);
 
-  load();
+  window.addEventListener("recon:navigate", (event) => {
+    if (event.detail.page === "enrichment") load();
+  });
+
+  if (!root.hidden) load();
 })();

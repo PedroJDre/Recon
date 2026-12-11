@@ -22,7 +22,9 @@ def get_template_by_name(db: Session, name: str) -> TemplateRow | None:
     return db.scalar(select(TemplateRow).where(TemplateRow.name == name))
 
 
-def list_templates(db: Session, skip: int = 0, limit: int = 100) -> list[TemplateRow]:
+def list_templates(
+    db: Session, skip: int = 0, limit: int | None = 100
+) -> list[TemplateRow]:
     query = select(TemplateRow).order_by(TemplateRow.id).offset(skip).limit(limit)
     return list(db.scalars(query))
 
@@ -76,6 +78,16 @@ def create_draft(
     return draft
 
 
-def list_drafts(db: Session, skip: int = 0, limit: int = 100) -> list[DraftRow]:
-    query = select(DraftRow).order_by(DraftRow.id).offset(skip).limit(limit)
+def list_drafts(
+    db: Session,
+    skip: int = 0,
+    limit: int | None = 100,
+    contact_ids: set[int] | None = None,
+) -> list[DraftRow]:
+    query = select(DraftRow)
+
+    if contact_ids is not None:
+        query = query.where(DraftRow.contact_id.in_(contact_ids))
+
+    query = query.order_by(DraftRow.id).offset(skip).limit(limit)
     return list(db.scalars(query))

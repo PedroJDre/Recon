@@ -75,3 +75,95 @@ def test_template_full_crud_and_stats(client: TestClient) -> None:
 
     missing_res = client.get(f"/api/outreach/{template_id}")
     assert missing_res.status_code == 404
+
+
+def test_coverage_and_draft_filters(client):
+    def create(path, payload):
+        response = client.post(path, json=payload)
+        assert response.status_code == 201, response.text
+        return response.json()["id"]
+
+    stats = client.get("/api/outreach/stats").json()
+    assert stats["coverage_percentage"] == 0.0
+
+    def add_company(name):
+        return create(
+            "/api/companies/",
+            {
+                "name": name,
+                "industry": "Fintech",
+                "country": "Spain",
+                "size_range": "11-50",
+            },
+        )
+
+    company_a = add_company("Coverage A")
+    company_b = add_company("Coverage B")
+
+    def add_contact(company_id, name, email):
+        return create(
+            "/api/contacts/",
+            {
+                "company_id": company_id,
+                "first_name": name,
+                "last_name": "Test",
+                "job_title": "CEO",
+                "email": email,
+            },
+        )
+
+    contact_a = add_contact(company_a, "Alice", "alice@example.com")
+    contact_b = add_contact(company_b, "Bob", "bob@example.com")
+
+    add_contact(company_a, "NoEmail", None)
+
+    opted_out = add_contact(company_a, "OptOut", "optout@example.com")
+
+    response = client.patch(f"/api/contacts/{opted_out}/opt-out")
+    assert response.status_code == 200
+
+    template = create(
+        "/api/outreach/",
+        {
+            "name": "Coverage test",
+            "subject": "Hello {first_name}",
+            "body": "Hello from {sender_name}",
+        },
+    )
+
+    for _ in range(2):
+        create(
+            "/api/outreach/drafts",
+            {
+                "contact_id": contact_a,
+                "template_id": template,
+                "sender_name": "Test",
+            },
+        )
+
+    stats = client.get("/api/outreach/stats").json()
+
+    assert stats["eligible_contacts"] == 2
+    assert stats["contacts_with_drafts"] == 1
+    assert stats["total_drafts"] == 2
+    assert stats["coverage_percentage"] == 50.0
+
+    counts = {
+        row["company_id"]: row["draft_count"] for row in stats["drafts_by_company"]
+    }
+
+    assert counts[company_a] == 2
+    assert counts[company_b] == 0
+
+    for query, expected in [
+        (f"contact_id={contact_a}", 2),
+        (f"contact_id={contact_b}", 0),
+        (f"company_id={company_a}", 2),
+        (f"company_id={company_b}", 0),
+        (f"contact_id={contact_a}&company_id={company_b}", 0),
+    ]:
+        response = client.get("/api/outreach/drafts?" + query)
+        assert response.status_code == 200
+        assert len(response.json()) == expected
+
+    assert client.get("/api/outreach/drafts?contact_id=0").status_code == 422

@@ -57,3 +57,14 @@ def test_update_without_owner_keeps_the_owner(client):
     )
     assert response.json()["job_title"] == "CEO"
     assert response.json()["owner_id"] == owner_id
+
+
+def test_deleting_the_owner_keeps_the_contact(client):
+    owner_id = add_user(client)
+    created = client.post(
+        "/api/contacts/", json=contact(add_company(client), owner_id=owner_id)
+    ).json()
+    assert client.delete(f"/api/users/{owner_id}").status_code == 204
+    response = client.get(f"/api/contacts/{created['id']}")
+    assert response.status_code == 200
+    assert response.json()["owner_id"] is None

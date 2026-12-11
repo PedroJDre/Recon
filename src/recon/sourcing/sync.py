@@ -32,7 +32,9 @@ def run_sync(session: Session, source: DataSourceRow) -> SyncRunRow:
         provider = PROVIDERS[source.kind]()
         company_ids = sync_companies(session, provider, run)
         sync_contacts(session, provider, run, company_ids)
-    except KeyError, ValueError:
+    except Exception:
+        # Any problem with the provider or its data marks the run as failed.
+        session.rollback()
         run.status = "failed"
     return repository.add_run(session, run)
 
@@ -71,6 +73,11 @@ def sync_contacts(
     for row in provider.fetch_contacts():
         values = clean(row)
         company_id = company_ids[values.pop("company_name")]
+        if values["email"] is None:
+            # The email is how sync recognises a contact, so rows without one
+            # are skipped instead of being imported again on every sync.
+            run.duplicates_skipped += 1
+            continue
         email = values["email"].lower()
         if email in known_emails:
             run.duplicates_skipped += 1

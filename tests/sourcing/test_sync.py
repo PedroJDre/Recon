@@ -1,3 +1,6 @@
+from recon.sourcing import sync
+from recon.sourcing.providers.base import Provider
+
 MOCK = {"name": "Mock data", "kind": "mock"}
 
 
@@ -70,3 +73,36 @@ def test_deleting_a_source_deletes_its_runs(client):
     client.post("/api/sourcing/1/sync")
     client.delete("/api/sourcing/1")
     assert client.get("/api/sourcing/runs").json() == []
+
+
+class NoEmailProvider(Provider):
+    def fetch_companies(self):
+        company = {"name": "Test Co", "website": "", "industry": "Software"}
+        return [{**company, "country": "Spain", "size_range": "1-10"}]
+
+    def fetch_contacts(self):
+        person = {"company_name": "Test Co", "first_name": "Ana", "last_name": "Diaz"}
+        return [{**person, "email": "", "job_title": "CEO"}]
+
+
+class BrokenProvider(NoEmailProvider):
+    def fetch_contacts(self):
+        raise OSError("the provider is down")
+
+
+def test_contact_without_email_is_skipped(client, monkeypatch):
+    monkeypatch.setitem(sync.PROVIDERS, "test", NoEmailProvider)
+    client.post("/api/sourcing/", json={"name": "Test", "kind": "test"})
+    run = client.post("/api/sourcing/1/sync").json()
+    assert run["status"] == "success"
+    assert run["companies_added"] == 1
+    assert run["contacts_added"] == 0
+    assert run["duplicates_skipped"] == 1
+
+
+def test_provider_error_records_a_failed_run(client, monkeypatch):
+    monkeypatch.setitem(sync.PROVIDERS, "test", BrokenProvider)
+    client.post("/api/sourcing/", json={"name": "Test", "kind": "test"})
+    response = client.post("/api/sourcing/1/sync")
+    assert response.status_code == 201
+    assert response.json()["status"] == "failed"

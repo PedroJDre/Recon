@@ -136,6 +136,5 @@ def test_sync_does_not_restore_erased_contacts(client):
 
     assert len(remaining) == len(contacts) - 1
     assert all(
-        (contact["email"] or "").strip().lower() != email
-        for contact in remaining
+        (contact["email"] or "").strip().lower() != email for contact in remaining
     )

@@ -161,3 +161,65 @@ def test_deleting_an_entry_deletes_its_history(client):
     with Session(engine) as session:
         count = session.scalar(select(func.count()).select_from(StageChangeRow))
     assert count == 0
+
+
+def create_deal(client, stage, value):
+    response = client.post(
+        "/api/pipeline/", json={**DEAL, "stage": stage, "deal_value": value}
+    )
+    assert response.status_code == 201
+    return response.json()["id"]
+
+
+def move(client, entry_id, *stages):
+    for stage in stages:
+        client.patch(f"/api/pipeline/{entry_id}", json={"stage": stage})
+
+
+def metrics(client):
+    response = client.get("/api/pipeline/metrics")
+    assert response.status_code == 200
+    return response.json()
+
+
+def test_metrics_with_no_deals(client):
+    body = metrics(client)
+    assert body["total_deals"] == 0
+    assert body["pipeline_value"] == "0.00"
+    assert body["expected_revenue"] == "0.00"
+    assert set(body["conversion_rates"].values()) == {None}
+
+
+def test_metrics_expected_revenue_uses_the_stage_probability(client):
+    create_deal(client, "new", "1000.00")  # 10% -> 100
+    create_deal(client, "contacted", "2000.00")  # 20% -> 400
+    create_deal(client, "meeting", "500.00")  # 60% -> 300
+    body = metrics(client)
+    assert body["total_deals"] == 3
+    assert body["pipeline_value"] == "3500.00"
+    assert body["expected_revenue"] == "800.00"
+    assert body["by_stage"]["contacted"] == {"count": 1, "value": "2000.00"}
+    assert body["by_stage"]["replied"] == {"count": 0, "value": "0.00"}
+
+
+def test_metrics_conversion_rates_follow_the_history(client):
+    create_deal(client, "new", "100.00")
+    move(client, create_deal(client, "new", "100.00"), "contacted")
+    move(client, create_deal(client, "new", "100.00"), "contacted", "replied")
+    move(
+        client, create_deal(client, "new", "100.00"), "contacted", "replied", "meeting"
+    )
+    rates = metrics(client)["conversion_rates"]
+    assert rates == {
+        "new_to_contacted": 75.0,
+        "contacted_to_replied": 66.7,
+        "replied_to_meeting": 50.0,
+    }
+
+
+def test_skipped_stages_count_as_passed(client):
+    create_deal(client, "replied", "100.00")
+    rates = metrics(client)["conversion_rates"]
+    assert rates["new_to_contacted"] == 100.0
+    assert rates["contacted_to_replied"] == 100.0
+    assert rates["replied_to_meeting"] == 0.0

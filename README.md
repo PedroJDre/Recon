@@ -199,6 +199,9 @@ disclosure to paste into the README.
 
 Add later AI use here: the tool, what it was used for, and the prompts.
 
+- Gemini was used by Lucrezia to implement the `drafts` feature and unit/endpoint tests for `outreach`, configure `DATABASE_URL` via environment variables in `db.py`, and write `Dockerfile`, `docker-compose.yml`, and `.env.example`. Prompts asked for step-by-step guidance, Ruff/pytest verification, and container setup.
+
+
 ### Pau - Contacts and frontend
 
 ChatGPT was used as a development assistant for the Contacts
@@ -230,6 +233,24 @@ commands, ran the tests and reviewed the resulting
 implementation. ChatGPT did not directly modify the local
 repository or publish changes to GitHub.
 
+### Killian - Enrichment, users and code review
+
+Claude (Anthropic) was used as a development assistant for the
+enrichment and users modules and their frontend pages.
+
+It assisted with:
+
+- Step by step walkthroughs to make sure it stays consistent with class content
+- Double checking the ICP rule table, its CRUD endpoints and the 0 to 100, fit score with reasons.
+- Back checking users CRUD and the users summary by email domain including helping me with fixing my syntax errors.
+- Had several errors with code functionality with some variables in the wrong place so Claude help me fix with the notation and ordering.
+- Drafting the enrichment and users pages in the shared frontend.
+- Everything frontend related.
+- Helped draft the text for the README and the PR description text
+
+Prompts, summarised: Review terminal output and test results. Killian applied the changes and commands locally, ran the tests,
+committed and pushed.
+
 ### Taymour - Sourcing, documentation and board
 
 Claude (Anthropic) was used for the sourcing module and the documentation.
@@ -255,3 +276,27 @@ make sure I understand the code well enough to explain it.
 
 I ran the application and the tests locally and reviewed the code before each
 pull request.
+ main
+
+
+### Lucrezia – Outreach, containers and configuration, cloud deployment
+
+Gemini (Google) was used as a development assistant for the outreach module, container setup, environment configuration, and cloud deployment.
+
+It assisted with:
+
+- Explaining Git, GitHub branches, pull requests, merge conflict resolution, and CI/CD workflows step by step.
+- Designing and implementing the outreach module: email templates, placeholder validation and rendering, outreach drafts CRUD, opt-out checks, and unit/API tests.
+- Configuring `DATABASE_URL` via environment variables and preparing `.env.example`.
+- Writing and configuring the multi-stage `Dockerfile` and `docker-compose.yml` (with volume persistence and healthcheck).
+- Setting up the Azure Container Registry (ACR) credentials and troubleshooting the GitHub Actions build and push workflow.
+- Reviewing pull requests, verifying test runs locally, and resolving merge conflicts with `main`.
+
+Prompts, summarised: explain each step simply, follow the team's repository conventions and module structure, review terminal output and test results, diagnose Docker/Azure/Git errors, and verify compatibility with the rest of the project before merging.
+
+Lucrezia applied the proposed changes locally, executed the commands, ran `pytest` and Docker checks locally, reviewed the resulting code, and published all commits and pull requests to GitHub. Gemini did not directly modify the local repository or publish changes to GitHub.
+
+
+### Taha - Companies and database
+
+Claude (Anthropic) was used as a development assistant for the `companies` module, the shared database job and the companies page. It explained each step in simple terms and kept everything consistent with what we saw in class. It walked me through Git, branches, commits, pull requests and reviews, and through the module structure (`models.py`, `schemas.py`, `repository.py`, `service.py` and `api.py`) and how a request flows through it. It guided the companies endpoints (create, list, get, update and delete) with the status codes from the team conventions, helped me understand and check the market summary, drafted the companies page in the shared frontend, helped prepare the sample companies and the seed command, and helped me read terminal output, test results and errors. Prompts, summarised: explain each step simply, stay consistent with the class content, follow the team's conventions and structure, check my code and test results, and make sure I understand the code well enough to explain it. I applied the proposed changes locally, ran the commands, Ruff and the tests, and reviewed the result myself. Claude did not touch GitHub: I did all the committing, pushing, publishing, opening pull requests, replying to reviews, approving and merging myself.

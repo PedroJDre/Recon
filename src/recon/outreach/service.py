@@ -13,6 +13,7 @@ from recon.contacts import service as contacts_service
 from recon.outreach import repository
 from recon.outreach.models import DraftRow, TemplateRow
 from recon.outreach.schemas import (
+    CompanyDraftCount,
     NewDraft,
     NewTemplate,
     OutreachStats,
@@ -56,6 +57,8 @@ def find_placeholders(text: str) -> set[str]:
 
 
 def _validate_placeholders(subject: str, body: str) -> None:
+    if not subject.strip() or not body.strip():
+        raise TemplateError("Template subject and body cannot be blank.")
     used = find_placeholders(subject) | find_placeholders(body)
     unknown = used - ALLOWED_PLACEHOLDERS
     if unknown:
@@ -172,34 +175,84 @@ def create_draft(db: Session, data: NewDraft) -> DraftRow:
     )
 
 
-def list_drafts(db: Session, skip: int = 0, limit: int = 100) -> list[DraftRow]:
-    return repository.list_drafts(db, skip=skip, limit=limit)
+def list_drafts(
+    db: Session,
+    skip: int = 0,
+    limit: int = 100,
+    contact_id: int | None = None,
+    company_id: int | None = None,
+) -> list[DraftRow]:
+    contact_ids = None
+
+    if company_id is not None:
+        contact_ids = {
+            contact.id
+            for contact in contacts_service.list_contacts(db)
+            if contact.company_id == company_id
+        }
+
+    if contact_id is not None:
+        contact_ids = (
+            {contact_id} if contact_ids is None else contact_ids & {contact_id}
+        )
+
+    return repository.list_drafts(db, skip=skip, limit=limit, contact_ids=contact_ids)
 
 
 def get_stats(db: Session) -> OutreachStats:
-    templates = repository.list_templates(db, skip=0, limit=1000)
-    drafts = repository.list_drafts(db, skip=0, limit=10000)
+    templates = repository.list_templates(db, limit=None)
+    drafts = repository.list_drafts(db, limit=None)
+    contacts = contacts_service.list_contacts(db)
+    companies = companies_service.list_companies(db)
 
-    counts_by_template_id: dict[int, int] = {}
+    contacts_by_id = {contact.id: contact for contact in contacts}
+
+    eligible = {
+        contact.id
+        for contact in contacts
+        if not contact.opted_out and (contact.email or "").strip()
+    }
+
+    by_template: dict[int, int] = {}
+    by_company: dict[int, int] = {}
     unique_contacts: set[int] = set()
+
     for draft in drafts:
-        counts_by_template_id[draft.template_id] = (
-            counts_by_template_id.get(draft.template_id, 0) + 1
-        )
         unique_contacts.add(draft.contact_id)
 
-    breakdown = [
-        TemplateDraftCount(
-            template_id=t.id,
-            template_name=t.name,
-            draft_count=counts_by_template_id.get(t.id, 0),
-        )
-        for t in templates
-    ]
+        by_template[draft.template_id] = by_template.get(draft.template_id, 0) + 1
+
+        contact = contacts_by_id.get(draft.contact_id)
+
+        if contact is not None:
+            company_id = contact.company_id
+            by_company[company_id] = by_company.get(company_id, 0) + 1
+
+    covered = eligible & unique_contacts
+
+    coverage = round(len(covered) / len(eligible) * 100, 2) if eligible else 0.0
 
     return OutreachStats(
         total_templates=len(templates),
         total_drafts=len(drafts),
         unique_contacts_reached=len(unique_contacts),
-        drafts_by_template=breakdown,
+        eligible_contacts=len(eligible),
+        contacts_with_drafts=len(covered),
+        coverage_percentage=coverage,
+        drafts_by_template=[
+            TemplateDraftCount(
+                template_id=template.id,
+                template_name=template.name,
+                draft_count=by_template.get(template.id, 0),
+            )
+            for template in templates
+        ],
+        drafts_by_company=[
+            CompanyDraftCount(
+                company_id=company.id,
+                company_name=company.name,
+                draft_count=by_company.get(company.id, 0),
+            )
+            for company in companies
+        ],
     )

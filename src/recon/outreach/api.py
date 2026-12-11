@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
 from recon.db import get_session
@@ -50,8 +50,12 @@ def create_draft(new: NewDraft, session: SessionDep) -> DraftOut:
 
 
 @router.get("/drafts")
-def list_drafts(session: SessionDep) -> list[DraftOut]:
-    return service.list_drafts(session)
+def list_drafts(
+    session: SessionDep,
+    contact_id: Annotated[int | None, Query(gt=0)] = None,
+    company_id: Annotated[int | None, Query(gt=0)] = None,
+) -> list[DraftOut]:
+    return service.list_drafts(session, contact_id=contact_id, company_id=company_id)
 
 
 @router.get("/{template_id}")

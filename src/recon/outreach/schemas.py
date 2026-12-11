@@ -68,6 +68,12 @@ class TemplateDraftCount(BaseModel):
     draft_count: int
 
 
+class CompanyDraftCount(BaseModel):
+    company_id: int
+    company_name: str
+    draft_count: int
+
+
 class OutreachStats(BaseModel):
     """Summary statistics for the outreach module."""
 
@@ -75,3 +81,7 @@ class OutreachStats(BaseModel):
     total_drafts: int
     unique_contacts_reached: int
     drafts_by_template: list[TemplateDraftCount]
+    eligible_contacts: int
+    contacts_with_drafts: int
+    coverage_percentage: float
+    drafts_by_company: list[CompanyDraftCount]

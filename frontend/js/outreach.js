@@ -60,6 +60,8 @@
   const statsHeading = el("h3", "Outreach statistics");
   const statsSummary = el("p", "Loading statistics...");
   const statsTable = el("table");
+  const companyStatsHeading = el("h3", "Drafts by company");
+  const companyStatsTable = el("table");
 
   // Template CRUD section
   const templatesHeading = el("h3", "Email templates");
@@ -126,6 +128,44 @@
 
   const draftsListHeading = el("h3", "Generated drafts");
   const draftsTable = el("table");
+  const draftFilters = el("div");
+  draftFilters.className = "filters";
+
+  const contactFilter = el("select");
+  contactFilter.setAttribute("aria-label", "Filter by contact");
+
+  const companyFilter = el("select");
+  companyFilter.setAttribute("aria-label", "Filter by company");
+
+  draftFilters.append(contactFilter, companyFilter);
+
+  function draftsUrl() {
+    const params = new URLSearchParams();
+
+    if (contactFilter.value) {
+      params.set("contact_id", contactFilter.value);
+    }
+
+    if (companyFilter.value) {
+      params.set("company_id", companyFilter.value);
+    }
+
+    const query = params.toString();
+    return API + "/drafts" + (query ? "?" + query : "");
+  }
+
+  function fillFilter(select, items, label, name) {
+    const selected = select.value;
+
+    select.replaceChildren(new Option(label, ""));
+
+    for (const item of items) {
+      select.append(new Option(name(item), item.id));
+    }
+
+    select.value = selected;
+    if (select.selectedIndex === -1) select.value = "";
+  }
 
   root.replaceChildren(
     title,
@@ -134,6 +174,8 @@
     statsHeading,
     statsSummary,
     statsTable,
+    companyStatsHeading,
+    companyStatsTable,
     templatesHeading,
     templateHint,
     templateForm,
@@ -141,6 +183,7 @@
     draftsHeading,
     draftForm,
     draftsListHeading,
+    draftFilters,
     draftsTable
   );
 
@@ -183,8 +226,12 @@
       stats.total_templates +
       " | Drafts: " +
       stats.total_drafts +
-      " | Unique contacts reached: " +
-      stats.unique_contacts_reached;
+      " | Contacts with drafts: " +
+      stats.unique_contacts_reached +
+      " | Coverage: " +
+      stats.coverage_percentage.toFixed(2) + "% (" +
+      stats.contacts_with_drafts + "/" +
+      stats.eligible_contacts + " reachable contacts)";
 
     const head = el("tr");
     for (const label of ["Template", "Drafts generated"]) {
@@ -196,6 +243,22 @@
       return row;
     });
     statsTable.replaceChildren(head, ...rows);
+
+    const companyHead = el("tr");
+    companyHead.append(
+      el("th", "Company"), el("th", "Drafts generated")
+    );
+
+    const companyRows = stats.drafts_by_company.map((item) => {
+      const row = el("tr");
+      row.append(
+        el("td", item.company_name),
+        el("td", String(item.draft_count))
+      );
+      return row;
+    });
+
+    companyStatsTable.replaceChildren(companyHead, ...companyRows);
   }
 
   function renderTemplates(templates) {
@@ -340,20 +403,34 @@
 
   async function loadAll() {
     try {
-      const [stats, templates, drafts, contacts] = await Promise.all([
+      const [stats, templates, drafts, contacts, companies] = await Promise.all([
         requestUrl(API + "/stats"),
         requestUrl(API + "/"),
-        requestUrl(API + "/drafts"),
-        requestUrl("/api/contacts/").catch(() => []),
+        requestUrl(draftsUrl()),
+        requestUrl("/api/contacts/"),
+        requestUrl("/api/companies/"),
       ]);
       renderStats(stats);
       renderTemplates(templates);
       renderDrafts(drafts);
       renderContactsDropdown(contacts);
+
+      fillFilter(
+        contactFilter, contacts, "All contacts",
+        (contact) => contact.first_name + " " + contact.last_name
+      );
+
+      fillFilter(
+        companyFilter, companies, "All companies",
+        (company) => company.name
+      );
     } catch (problem) {
       showError(problem.message);
     }
   }
+
+  contactFilter.addEventListener("change", loadAll);
+  companyFilter.addEventListener("change", loadAll);
 
   window.addEventListener("hashchange", () => {
     if (window.location.hash === "#outreach") {

@@ -15,7 +15,7 @@
 
   const money = new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "USD",
+    currency: "EUR",
   });
 
   // Data loaded from the API. Contact and company names are looked up by id.

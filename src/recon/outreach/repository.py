@@ -78,6 +78,13 @@ def create_draft(
     return draft
 
 
+def add_drafts(db: Session, drafts: list[DraftRow]) -> list[DraftRow]:
+    """Add many drafts without committing: the caller decides when to save."""
+    db.add_all(drafts)
+    db.flush()
+    return drafts
+
+
 def list_drafts(
     db: Session,
     skip: int = 0,

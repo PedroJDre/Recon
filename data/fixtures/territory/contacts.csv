@@ -1,0 +1,690 @@
+company_name,first_name,last_name,email,job_title,opted_out
+Northwind Analytics,Lena,Weber,,Operations Director,no
+Northwind Analytics,Camila,Mendez,camila.mendez@northwind-analytics.example.com,CTO,no
+Bluepeak Logistics,Chloe,Vega,,Marketing Director,no
+Bluepeak Logistics,Minji,Park,minji.park@bluepeak-logistics.example.com,Operations Director,no
+Bluepeak Logistics,Giulia,Conti,giulia.conti@bluepeak-logistics.example.com,Head of Marketing,no
+Cobalt Payments,Zara,Rossi,,Operations Director,no
+Greenfield Energy,Leila,Nowak,leila.nowak@greenfield-energy.example.com,HR Director,no
+Greenfield Energy,Amara,Mensah,amara.mensah@greenfield-energy.example.com,Operations Director,no
+Harbor Health,Chloe,Almeida,chloe.almeida@harbor-health.example.com,CTO,no
+Ironwood Manufacturing,Jonas,Mensah,jonas.mensah@ironwood-manufacturing.example.com,CFO,no
+Ironwood Manufacturing,Lucia,Silva,lucia.silva@ironwood-manufacturing.example.com,Head of Sales,no
+Juniper Retail,Luis,Rojas,,Head of Sales,no
+Kestrel Cloud,Giulia,Navarro,giulia.navarro@kestrel-cloud.example.com,IT Director,no
+Lumen Education,Valeria,Mensah,valeria.mensah@lumen-education.example.com,CFO,no
+Meridian Insurance,Ingrid,Mensah,,Operations Director,no
+Meridian Insurance,Erik,Murphy,,CFO,no
+Nimbus Robotics,Valeria,Murphy,valeria.murphy@nimbus-robotics.example.com,IT Director,no
+Nimbus Robotics,Yuki,Schmidt,yuki.schmidt@nimbus-robotics.example.com,HR Director,no
+Nimbus Robotics,Bruno,Vega,,HR Director,no
+Orchard Foods,Elena,Schmidt,elena.schmidt@orchard-foods.example.com,Operations Director,no
+Orchard Foods,Noah,Silva,noah.silva@orchard-foods.example.com,Marketing Director,no
+Orchard Foods,Diego,Almeida,diego.almeida@orchard-foods.example.com,CTO,no
+Pinecrest Consulting,Liam,Park,liam.park@pinecrest-consulting.example.com,Procurement Manager,no
+Quartz Media,Ana,Rao,ana.rao@quartz-media.example.com,Operations Director,no
+Redwood Capital,Ingrid,Okafor,ingrid.okafor@redwood-capital.example.com,VP of Sales,no
+Redwood Capital,Liam,Almeida,,CFO,no
+Sable Travel,Amara,Castro,amara.castro@sable-travel.example.com,CTO,no
+Sable Travel,Chloe,Hassan,chloe.hassan@sable-travel.example.com,CEO,no
+Tidewater Shipping,Amara,Carter,amara.carter@tidewater-shipping.example.com,IT Director,no
+Umbra Security,Nina,Almeida,nina.almeida@umbra-security.example.com,CTO,no
+Umbra Security,Omar,Park,omar.park@umbra-security.example.com,Head of Sales,no
+Umbra Security,Olivia,Smith,,VP of Sales,no
+Verdant Farms,Aoife,Diaz,aoife.diaz@verdant-farms.example.com,HR Director,no
+Willow Telecom,Noah,Mendez,noah.mendez@willow-telecom.example.com,CTO,no
+Willow Telecom,Noah,Bianchi,noah.bianchi@willow-telecom.example.com,VP of Sales,no
+Willow Telecom,Thiago,Murphy,thiago.murphy@willow-telecom.example.com,HR Director,no
+Cedar Advisory,Sean,Rao,sean.rao@cedar-advisory.example.com,HR Director,no
+Cedar Advisory,Clara,Weber,clara.weber@cedar-advisory.example.com,Operations Director,no
+Larch Advisory,Felix,Walsh,felix.walsh@larch-advisory.example.com,Operations Director,no
+Larch Advisory,Liam,Carter,liam.carter@larch-advisory.example.com,Operations Director,no
+Larch Advisory,Leila,Navarro,leila.navarro@larch-advisory.example.com,CFO,no
+Arbor Media,Sean,Patel,sean.patel@arbor-media.example.com,Head of Sales,no
+Arbor Media,Chloe,Conti,chloe.conti@arbor-media.example.com,HR Director,no
+Arbor Media,Amara,Navarro,amara.navarro@arbor-media.example.com,Head of Marketing,no
+Wren Mutual,Omar,Almeida,omar.almeida@wren-mutual.example.com,Operations Director,no
+Flint Cloud,Aoife,Pereira,aoife.pereira@flint-cloud.example.com,Marketing Director,no
+Flint Cloud,Zara,Mendez,,Marketing Director,no
+Flint Cloud,Erik,Rao,erik.rao@flint-cloud.example.com,Operations Director,no
+Coral Travel,Emma,Gomez,emma.gomez@coral-travel.example.com,Head of Sales,no
+Coral Travel,Marta,Pereira,marta.pereira@coral-travel.example.com,Head of Marketing,no
+Coral Travel,Arjun,Keller,,VP of Sales,no
+Copper Foods,Thiago,Rao,thiago.rao@copper-foods.example.com,CFO,no
+Basalt Systems,Amara,Bernard,amara.bernard@basalt-systems.example.com,Marketing Director,no
+Granite Logistics,Haruto,Silva,haruto.silva@granite-logistics.example.com,Operations Director,no
+Granite Logistics,Chloe,Tanaka,chloe.tanaka@granite-logistics.example.com,CTO,no
+Granite Logistics,Mateo,Carter,mateo.carter@granite-logistics.example.com,Marketing Director,no
+Topaz Travel,Nina,Silva,nina.silva@topaz-travel.example.com,Operations Director,no
+Coral Labs,Yuki,Tanaka,yuki.tanaka@coral-labs.example.com,CTO,no
+Coral Labs,Pablo,Navarro,pablo.navarro@coral-labs.example.com,Operations Director,no
+Coral Labs,Lucia,Silva,lucia.silva@coral-labs.example.com,HR Director,no
+Umber Cloud,Erik,Demir,erik.demir@umber-cloud.example.com,Operations Director,yes
+Osprey Studios,Thiago,Hughes,thiago.hughes@osprey-studios.example.com,Operations Director,no
+Osprey Studios,Marco,Costa,marco.costa@osprey-studios.example.com,Procurement Manager,no
+Maple Labs,Chloe,Keller,chloe.keller@maple-labs.example.com,Procurement Manager,no
+Maple Labs,Diego,Rao,diego.rao@maple-labs.example.com,IT Director,no
+Maple Labs,Leila,Dubois,leila.dubois@maple-labs.example.com,CTO,no
+Umber Media,Amara,Dubois,amara.dubois@umber-media.example.com,CTO,no
+Umber Media,Liam,Sato,liam.sato@umber-media.example.com,CEO,no
+Arbor Systems,Erik,Pereira,erik.pereira@arbor-systems.example.com,CTO,no
+Petrel Health,Pablo,Dubois,pablo.dubois@petrel-health.example.com,Operations Director,no
+Petrel Health,Giulia,Pereira,giulia.pereira@petrel-health.example.com,VP of Sales,yes
+Teal Cloud,Chloe,Rossi,chloe.rossi@teal-cloud.example.com,CFO,no
+Teal Cloud,Noah,Weber,noah.weber@teal-cloud.example.com,Operations Director,no
+Vela Networks,Marta,Navarro,marta.navarro@vela-networks.example.com,HR Director,no
+Vela Studios,Valeria,Gomez,valeria.gomez@vela-studios.example.com,Head of Marketing,no
+Vela Studios,Omar,Nowak,omar.nowak@vela-studios.example.com,CFO,no
+Garnet Hotels,Ana,Tanaka,ana.tanaka@garnet-hotels.example.com,CTO,no
+Garnet Hotels,Marta,Conti,marta.conti@garnet-hotels.example.com,CFO,yes
+Alder Academy,Camila,Murphy,camila.murphy@alder-academy.example.com,Operations Director,no
+Alder Academy,Jonas,Kim,jonas.kim@alder-academy.example.com,Operations Director,no
+Copper Cloud,Elena,Silva,elena.silva@copper-cloud.example.com,Procurement Manager,no
+Copper Cloud,Camila,Okafor,camila.okafor@copper-cloud.example.com,HR Director,no
+Onyx Robotics,Kwame,Okafor,kwame.okafor@onyx-robotics.example.com,CFO,no
+Mosaic Data,Amara,Visser,amara.visser@mosaic-data.example.com,VP of Sales,no
+Flint Components,Haruto,Schmidt,haruto.schmidt@flint-components.example.com,HR Director,no
+Halcyon Clinics,Pablo,Bianchi,pablo.bianchi@halcyon-clinics.example.com,Operations Director,no
+Halcyon Clinics,Thiago,Ruiz,,Operations Director,no
+Halcyon Clinics,Minji,Walsh,minji.walsh@halcyon-clinics.example.com,Head of Sales,no
+Raven Telecom,Sean,Park,sean.park@raven-telecom.example.com,VP of Sales,no
+Raven Academy,Olivia,Weber,olivia.weber@raven-academy.example.com,Head of Marketing,yes
+Raven Academy,Noah,Martin,noah.martin@raven-academy.example.com,IT Director,no
+Raven Academy,Ana,Silva,ana.silva@raven-academy.example.com,Procurement Manager,no
+Vela Goods,Aoife,Navarro,aoife.navarro@vela-goods.example.com,HR Director,no
+Opal Foods,Arjun,Diaz,arjun.diaz@opal-foods.example.com,Procurement Manager,no
+Opal Foods,Mateo,Rao,mateo.rao@opal-foods.example.com,Operations Director,yes
+Opal Foods,Valeria,Mendez,valeria.mendez@opal-foods.example.com,IT Director,no
+Lantern Labs,Valeria,Sato,valeria.sato@lantern-labs.example.com,Head of Marketing,no
+Lantern Labs,Pablo,Okafor,pablo.okafor@lantern-labs.example.com,HR Director,no
+Lantern Labs,Bruno,Almeida,bruno.almeida@lantern-labs.example.com,Operations Director,no
+Basalt Labs,Omar,Lindqvist,omar.lindqvist@basalt-labs.example.com,Operations Director,no
+Basalt Labs,Aoife,Mendez,aoife.mendez@basalt-labs.example.com,Procurement Manager,no
+Beacon Consulting,Leila,Mendez,,Procurement Manager,no
+Beacon Consulting,Mateo,Rossi,mateo.rossi@beacon-consulting.example.com,CFO,no
+Beacon Consulting,Kwame,Schmidt,kwame.schmidt@beacon-consulting.example.com,Head of Marketing,no
+Linden Studios,Haruto,Bianchi,haruto.bianchi@linden-studios.example.com,IT Director,no
+Linden Studios,Aoife,Bianchi,aoife.bianchi@linden-studios.example.com,Head of Marketing,no
+Cinder Studios,Arjun,Tanaka,arjun.tanaka@cinder-studios.example.com,Marketing Director,yes
+Cinder Studios,Aoife,Martin,,Procurement Manager,no
+Brightwater Cloud,Nina,Almeida,nina.almeida@brightwater-cloud.example.com,Marketing Director,no
+Brightwater Retail,Lena,Silva,lena.silva@brightwater-retail.example.com,CFO,no
+Brightwater Retail,Diego,Costa,diego.costa@brightwater-retail.example.com,Operations Director,yes
+Brightwater Retail,Diego,Silva,diego.silva@brightwater-retail.example.com,HR Director,no
+Delta Logistics,Camila,Weber,camila.weber@delta-logistics.example.com,CFO,no
+Hazel Media,Lucia,Keller,lucia.keller@hazel-media.example.com,Marketing Director,no
+Hazel Media,Jonas,Almeida,jonas.almeida@hazel-media.example.com,IT Director,no
+Ridgeway Systems,Elena,Murphy,elena.murphy@ridgeway-systems.example.com,Operations Director,no
+Ridgeway Systems,Giulia,Walsh,giulia.walsh@ridgeway-systems.example.com,IT Director,no
+Lyra Data,Erik,Okafor,erik.okafor@lyra-data.example.com,CFO,no
+Lyra Data,Liam,Navarro,liam.navarro@lyra-data.example.com,Marketing Director,no
+Fathom Consulting,Pablo,Hughes,pablo.hughes@fathom-consulting.example.com,CEO,no
+Fathom Consulting,Lena,Park,lena.park@fathom-consulting.example.com,CFO,no
+Linden Telecom,Marco,Rojas,marco.rojas@linden-telecom.example.com,Marketing Director,no
+Linden Telecom,Sean,Rojas,sean.rojas@linden-telecom.example.com,HR Director,no
+Halcyon Labs,Nina,Diaz,nina.diaz@halcyon-labs.example.com,Head of Marketing,no
+Halcyon Labs,Sofia,Tanaka,sofia.tanaka@halcyon-labs.example.com,Operations Director,no
+Basalt Manufacturing,Camila,Dubois,camila.dubois@basalt-manufacturing.example.com,Marketing Director,yes
+Basalt Manufacturing,Hugo,Patel,hugo.patel@basalt-manufacturing.example.com,VP of Sales,no
+Basalt Manufacturing,Camila,Keller,camila.keller@basalt-manufacturing.example.com,CTO,no
+Tamarind Data,Sean,Castro,sean.castro@tamarind-data.example.com,CEO,no
+Tamarind Data,Yuki,Navarro,yuki.navarro@tamarind-data.example.com,HR Director,yes
+Tamarind Data,Lena,Dubois,lena.dubois@tamarind-data.example.com,Head of Marketing,no
+Larch Foods,Yuki,Hassan,yuki.hassan@larch-foods.example.com,HR Director,no
+Lotus Foods,Lucia,Rossi,lucia.rossi@lotus-foods.example.com,CFO,no
+Lotus Foods,Lucia,Okafor,lucia.okafor@lotus-foods.example.com,IT Director,no
+Quill Telecom,Minji,Murphy,minji.murphy@quill-telecom.example.com,Head of Marketing,no
+Quill Telecom,Mateo,Smith,mateo.smith@quill-telecom.example.com,CTO,no
+Fern Consulting,Jonas,Nowak,,HR Director,no
+Fern Consulting,Camila,Bianchi,camila.bianchi@fern-consulting.example.com,HR Director,no
+Anchor Foods,Valeria,Sato,valeria.sato@anchor-foods.example.com,Marketing Director,no
+Citrus Cloud,Priya,Mendez,priya.mendez@citrus-cloud.example.com,CFO,no
+Citrus Cloud,Erik,Schmidt,erik.schmidt@citrus-cloud.example.com,CTO,no
+Citrus Cloud,Ana,Rossi,ana.rossi@citrus-cloud.example.com,IT Director,no
+Quill Cloud,Hugo,Nowak,hugo.nowak@quill-cloud.example.com,HR Director,no
+Quill Cloud,Zara,Visser,zara.visser@quill-cloud.example.com,Procurement Manager,no
+Oakline Components,Liam,Dubois,liam.dubois@oakline-components.example.com,VP of Sales,no
+Wren Insurance,Noah,Visser,noah.visser@wren-insurance.example.com,Procurement Manager,no
+Wren Insurance,Noah,Rojas,noah.rojas@wren-insurance.example.com,Operations Director,no
+Keystone Media,Ingrid,Dubois,ingrid.dubois@keystone-media.example.com,HR Director,no
+Keystone Media,Sofia,Bianchi,sofia.bianchi@keystone-media.example.com,CFO,no
+Keystone Media,Felix,Okafor,felix.okafor@keystone-media.example.com,IT Director,no
+Osprey Cloud,Diego,Mendez,diego.mendez@osprey-cloud.example.com,CTO,no
+Osprey Cloud,Noah,Castro,noah.castro@osprey-cloud.example.com,Head of Marketing,no
+Osprey Cloud,Ingrid,Mendez,ingrid.mendez@osprey-cloud.example.com,IT Director,no
+Zephyr Manufacturing,Nina,Navarro,nina.navarro@zephyr-manufacturing.example.com,VP of Sales,no
+Zephyr Manufacturing,Ana,Smith,ana.smith@zephyr-manufacturing.example.com,VP of Sales,no
+Beacon Insurance,Thiago,Conti,thiago.conti@beacon-insurance.example.com,HR Director,yes
+Raven Consulting,Diego,Mendez,diego.mendez@raven-consulting.example.com,Head of Sales,no
+Raven Consulting,Jonas,Diaz,jonas.diaz@raven-consulting.example.com,Marketing Director,no
+Raven Consulting,Pablo,Castro,pablo.castro@raven-consulting.example.com,CTO,yes
+Pebble Systems,Sofia,Navarro,sofia.navarro@pebble-systems.example.com,CFO,no
+Delta Mutual,Ingrid,Almeida,ingrid.almeida@delta-mutual.example.com,Procurement Manager,no
+Delta Mutual,Marco,Visser,marco.visser@delta-mutual.example.com,HR Director,no
+Delta Mutual,Leila,Bianchi,leila.bianchi@delta-mutual.example.com,Procurement Manager,no
+Marlin Components,Haruto,Weber,haruto.weber@marlin-components.example.com,Marketing Director,no
+Marlin Components,Pablo,Conti,pablo.conti@marlin-components.example.com,VP of Sales,no
+Silverline Labs,Marco,Hughes,marco.hughes@silverline-labs.example.com,Head of Sales,no
+Silverline Labs,Felix,Murphy,felix.murphy@silverline-labs.example.com,Head of Marketing,no
+Silverline Labs,Marco,Diaz,marco.diaz@silverline-labs.example.com,Head of Marketing,no
+Silverline Power,Erik,Carter,,Operations Director,no
+Beacon Travel,Zara,Mensah,zara.mensah@beacon-travel.example.com,Head of Marketing,no
+Beacon Travel,Felix,Patel,felix.patel@beacon-travel.example.com,Procurement Manager,no
+Beacon Travel,Mateo,Tanaka,mateo.tanaka@beacon-travel.example.com,Operations Director,no
+Halcyon Academy,Luis,Lindqvist,luis.lindqvist@halcyon-academy.example.com,Head of Marketing,yes
+Halcyon Academy,Giulia,Schmidt,giulia.schmidt@halcyon-academy.example.com,CTO,yes
+Halcyon Academy,Aoife,Diaz,aoife.diaz@halcyon-academy.example.com,Marketing Director,no
+Orchid Logistics,Valeria,Visser,valeria.visser@orchid-logistics.example.com,IT Director,no
+Orchid Logistics,Haruto,Gomez,haruto.gomez@orchid-logistics.example.com,CTO,no
+Alder Data,Nina,Tanaka,nina.tanaka@alder-data.example.com,HR Director,no
+Oakline Consulting,Camila,Weber,camila.weber@oakline-consulting.example.com,CFO,no
+Oakline Consulting,Pablo,Rojas,pablo.rojas@oakline-consulting.example.com,CEO,no
+Oakline Consulting,Priya,Silva,,Head of Sales,no
+Coral Foods,Ingrid,Navarro,ingrid.navarro@coral-foods.example.com,CEO,no
+Lotus Systems,Omar,Rojas,omar.rojas@lotus-systems.example.com,Procurement Manager,no
+Lotus Systems,Nina,Bianchi,nina.bianchi@lotus-systems.example.com,Operations Director,yes
+Umber Robotics,Ingrid,Rossi,ingrid.rossi@umber-robotics.example.com,VP of Sales,no
+Umber Robotics,Thiago,Carter,,VP of Sales,no
+Arbor Data,Lucia,Mensah,lucia.mensah@arbor-data.example.com,VP of Sales,no
+Arbor Data,Minji,Silva,minji.silva@arbor-data.example.com,IT Director,no
+Arbor Data,Emma,Kim,emma.kim@arbor-data.example.com,CEO,no
+Foxglove Labs,Erik,Carter,erik.carter@foxglove-labs.example.com,CTO,no
+Foxglove Labs,Omar,Walsh,omar.walsh@foxglove-labs.example.com,Head of Marketing,no
+Foxglove Labs,Ingrid,Ruiz,,IT Director,no
+Saffron Travel,Priya,Hassan,priya.hassan@saffron-travel.example.com,Procurement Manager,no
+Beacon Data,Arjun,Demir,arjun.demir@beacon-data.example.com,Head of Marketing,no
+Beacon Data,Kwame,Castro,kwame.castro@beacon-data.example.com,Operations Director,no
+Beacon Data,Ingrid,Okafor,ingrid.okafor@beacon-data.example.com,CFO,no
+Lotus Learning,Amara,Hughes,amara.hughes@lotus-learning.example.com,CFO,no
+Citrus Data,Marco,Mensah,marco.mensah@citrus-data.example.com,CTO,no
+Citrus Data,Haruto,Dubois,haruto.dubois@citrus-data.example.com,CEO,no
+Citrus Data,Hugo,Diaz,hugo.diaz@citrus-data.example.com,Marketing Director,no
+Pilot Ledger,Luis,Silva,,HR Director,no
+Opal Medical,Felix,Okafor,felix.okafor@opal-medical.example.com,VP of Sales,no
+Opal Medical,Pablo,Castro,pablo.castro@opal-medical.example.com,IT Director,no
+Opal Medical,Clara,Hassan,clara.hassan@opal-medical.example.com,CFO,yes
+Quill Components,Felix,Conti,felix.conti@quill-components.example.com,Head of Marketing,no
+Fathom Manufacturing,Nina,Rojas,,Operations Director,no
+Fathom Manufacturing,Marco,Patel,marco.patel@fathom-manufacturing.example.com,HR Director,no
+Maple Advisory,Olivia,Costa,olivia.costa@maple-advisory.example.com,VP of Sales,yes
+Maple Advisory,Clara,Keller,clara.keller@maple-advisory.example.com,CEO,no
+Magnolia Kitchens,Marta,Pereira,marta.pereira@magnolia-kitchens.example.com,Head of Marketing,no
+Sierra Foods,Jonas,Diaz,jonas.diaz@sierra-foods.example.com,VP of Sales,no
+Larch Hotels,Noah,Okafor,noah.okafor@larch-hotels.example.com,IT Director,no
+Larch Hotels,Liam,Mendez,liam.mendez@larch-hotels.example.com,Head of Sales,no
+Marlin Data,Bruno,Kim,bruno.kim@marlin-data.example.com,CFO,no
+Marlin Data,Bruno,Ruiz,bruno.ruiz@marlin-data.example.com,Procurement Manager,no
+Marlin Data,Lena,Dubois,lena.dubois@marlin-data.example.com,CFO,yes
+Linden Hotels,Valeria,Visser,valeria.visser@linden-hotels.example.com,Operations Director,no
+Linden Hotels,Emma,Lindqvist,emma.lindqvist@linden-hotels.example.com,Marketing Director,no
+Opal Learning,Ingrid,Navarro,ingrid.navarro@opal-learning.example.com,VP of Sales,no
+Indigo Data,Liam,Lindqvist,liam.lindqvist@indigo-data.example.com,HR Director,no
+Indigo Data,Felix,Hassan,,Marketing Director,no
+Pilot Payments,Leila,Lindqvist,leila.lindqvist@pilot-payments.example.com,Head of Sales,no
+Pilot Payments,Mateo,Okafor,mateo.okafor@pilot-payments.example.com,HR Director,no
+Sparrow Telecom,Priya,Kim,priya.kim@sparrow-telecom.example.com,Head of Marketing,no
+Teal Insurance,Lucia,Conti,lucia.conti@teal-insurance.example.com,CFO,no
+Aster Cargo,Mateo,Rojas,mateo.rojas@aster-cargo.example.com,VP of Sales,no
+Aster Cargo,Giulia,Dubois,giulia.dubois@aster-cargo.example.com,CTO,no
+Aster Cargo,Omar,Vega,omar.vega@aster-cargo.example.com,CEO,no
+Linden Components,Ingrid,Visser,ingrid.visser@linden-components.example.com,CTO,no
+Linden Components,Kwame,Hassan,kwame.hassan@linden-components.example.com,CTO,no
+Solstice Solar,Nina,Weber,nina.weber@solstice-solar.example.com,Marketing Director,no
+Solstice Solar,Leila,Visser,leila.visser@solstice-solar.example.com,CTO,yes
+Teal Data,Olivia,Murphy,olivia.murphy@teal-data.example.com,Head of Marketing,no
+Teal Data,Diego,Bernard,diego.bernard@teal-data.example.com,Head of Sales,no
+Teal Data,Jonas,Navarro,jonas.navarro@teal-data.example.com,Operations Director,no
+Hazel Cargo,Erik,Ruiz,erik.ruiz@hazel-cargo.example.com,Head of Marketing,no
+Prairie Networks,Omar,Park,omar.park@prairie-networks.example.com,Marketing Director,no
+Prairie Networks,Liam,Navarro,liam.navarro@prairie-networks.example.com,HR Director,no
+Prairie Networks,Thiago,Park,thiago.park@prairie-networks.example.com,Head of Sales,no
+Quill Advisory,Mateo,Hughes,mateo.hughes@quill-advisory.example.com,CTO,no
+Quill Advisory,Priya,Castro,priya.castro@quill-advisory.example.com,HR Director,no
+Quill Advisory,Bruno,Visser,bruno.visser@quill-advisory.example.com,IT Director,no
+Mosaic Mutual,Aoife,Silva,aoife.silva@mosaic-mutual.example.com,VP of Sales,no
+Mosaic Mutual,Ana,Costa,ana.costa@mosaic-mutual.example.com,Marketing Director,no
+Mosaic Mutual,Yuki,Sato,yuki.sato@mosaic-mutual.example.com,Head of Sales,no
+Keystone Networks,Priya,Sato,priya.sato@keystone-networks.example.com,Head of Sales,no
+Magnolia Cloud,Arjun,Mendez,arjun.mendez@magnolia-cloud.example.com,Head of Sales,no
+Magnolia Cloud,Liam,Bianchi,liam.bianchi@magnolia-cloud.example.com,CFO,no
+Quill Data,Noah,Carter,noah.carter@quill-data.example.com,Head of Sales,no
+Quill Data,Kwame,Sato,kwame.sato@quill-data.example.com,CTO,no
+Quill Data,Clara,Hughes,clara.hughes@quill-data.example.com,CEO,no
+Silverline Academy,Amara,Conti,amara.conti@silverline-academy.example.com,IT Director,no
+Silverline Academy,Clara,Dubois,clara.dubois@silverline-academy.example.com,Marketing Director,no
+Silverline Academy,Emma,Castro,,Procurement Manager,no
+Ivory Ledger,Elena,Okafor,elena.okafor@ivory-ledger.example.com,CFO,no
+Solstice Data,Thiago,Brooks,,HR Director,no
+Solstice Data,Aoife,Mendez,aoife.mendez@solstice-data.example.com,Marketing Director,no
+Helio Data,Ana,Hassan,ana.hassan@helio-data.example.com,Head of Sales,no
+Pearl Medical,Leila,Walsh,,Head of Marketing,no
+Pearl Medical,Erik,Murphy,erik.murphy@pearl-medical.example.com,Head of Marketing,no
+Nova Cloud,Kwame,Visser,kwame.visser@nova-cloud.example.com,Operations Director,no
+Nova Cloud,Noah,Bernard,noah.bernard@nova-cloud.example.com,Marketing Director,no
+Nova Cloud,Pablo,Castro,pablo.castro@nova-cloud.example.com,Head of Marketing,no
+Brightwater Labs,Emma,Navarro,emma.navarro@brightwater-labs.example.com,Marketing Director,no
+Brightwater Labs,Luis,Mensah,luis.mensah@brightwater-labs.example.com,CTO,no
+Keystone Labs,Hugo,Mendez,hugo.mendez@keystone-labs.example.com,Head of Marketing,no
+Keystone Labs,Ingrid,Patel,ingrid.patel@keystone-labs.example.com,Operations Director,no
+Keystone Labs,Sofia,Hassan,sofia.hassan@keystone-labs.example.com,IT Director,no
+Birch Cloud,Omar,Castro,omar.castro@birch-cloud.example.com,CEO,no
+Osprey Travel,Chloe,Murphy,chloe.murphy@osprey-travel.example.com,CFO,no
+Osprey Labs,Nina,Ruiz,nina.ruiz@osprey-labs.example.com,Procurement Manager,no
+Osprey Labs,Clara,Smith,clara.smith@osprey-labs.example.com,CTO,no
+Osprey Labs,Felix,Gomez,felix.gomez@osprey-labs.example.com,Head of Sales,no
+Onyx Cloud,Felix,Silva,felix.silva@onyx-cloud.example.com,Marketing Director,no
+Onyx Cloud,Kwame,Hughes,kwame.hughes@onyx-cloud.example.com,VP of Sales,no
+Zephyr Advisory,Clara,Mensah,clara.mensah@zephyr-advisory.example.com,Marketing Director,no
+Zephyr Advisory,Omar,Silva,omar.silva@zephyr-advisory.example.com,CFO,no
+Zephyr Advisory,Jonas,Park,jonas.park@zephyr-advisory.example.com,Procurement Manager,no
+Sparrow Systems,Noah,Murphy,noah.murphy@sparrow-systems.example.com,CTO,no
+Sparrow Systems,Camila,Martin,camila.martin@sparrow-systems.example.com,Procurement Manager,no
+Ivory Payments,Aoife,Bernard,aoife.bernard@ivory-payments.example.com,VP of Sales,no
+Copper Freight,Mateo,Weber,mateo.weber@copper-freight.example.com,Head of Marketing,yes
+Copper Freight,Luis,Pereira,luis.pereira@copper-freight.example.com,Procurement Manager,no
+Ridgeway Cloud,Yuki,Kim,yuki.kim@ridgeway-cloud.example.com,Head of Sales,no
+Ridgeway Cloud,Ana,Park,ana.park@ridgeway-cloud.example.com,Head of Sales,no
+Ridgeway Cloud,Noah,Patel,noah.patel@ridgeway-cloud.example.com,Marketing Director,no
+Zephyr Labs,Ingrid,Castro,ingrid.castro@zephyr-labs.example.com,Head of Sales,no
+Zephyr Labs,Felix,Tanaka,felix.tanaka@zephyr-labs.example.com,Marketing Director,no
+Osprey Academy,Thiago,Murphy,thiago.murphy@osprey-academy.example.com,HR Director,no
+Anchor Payments,Arjun,Dubois,,IT Director,no
+Anchor Payments,Lucia,Demir,lucia.demir@anchor-payments.example.com,VP of Sales,no
+Copper Health,Yuki,Patel,yuki.patel@copper-health.example.com,VP of Sales,no
+Copper Health,Ana,Rojas,ana.rojas@copper-health.example.com,IT Director,no
+Granite Advisory,Lena,Hassan,lena.hassan@granite-advisory.example.com,VP of Sales,no
+Granite Advisory,Felix,Brooks,felix.brooks@granite-advisory.example.com,Procurement Manager,no
+Granite Advisory,Sofia,Murphy,,Head of Marketing,no
+Nova Labs,Pablo,Schmidt,,CFO,no
+Nova Labs,Minji,Rojas,minji.rojas@nova-labs.example.com,Head of Marketing,no
+Nova Labs,Kwame,Keller,kwame.keller@nova-labs.example.com,CFO,no
+Onyx Networks,Elena,Weber,elena.weber@onyx-networks.example.com,CEO,no
+Onyx Networks,Pablo,Kim,,VP of Sales,no
+Onyx Networks,Hugo,Hughes,hugo.hughes@onyx-networks.example.com,Head of Marketing,no
+Jade Systems,Emma,Visser,emma.visser@jade-systems.example.com,IT Director,yes
+Jade Labs,Yuki,Costa,yuki.costa@jade-labs.example.com,CTO,no
+Jade Labs,Yuki,Kim,yuki.kim@jade-labs.example.com,CEO,no
+Jade Labs,Omar,Ruiz,omar.ruiz@jade-labs.example.com,CEO,no
+Orchid Cloud,Arjun,Bianchi,arjun.bianchi@orchid-cloud.example.com,VP of Sales,no
+Orchid Cloud,Jonas,Martin,jonas.martin@orchid-cloud.example.com,Procurement Manager,yes
+Wren Kitchens,Sean,Murphy,,Procurement Manager,no
+Wren Kitchens,Aoife,Dubois,aoife.dubois@wren-kitchens.example.com,CTO,no
+Pearl Kitchens,Valeria,Bianchi,,Head of Marketing,no
+Pearl Kitchens,Lena,Bianchi,lena.bianchi@pearl-kitchens.example.com,Operations Director,no
+Pearl Kitchens,Mateo,Murphy,mateo.murphy@pearl-kitchens.example.com,CEO,no
+Orchid Travel,Marta,Demir,marta.demir@orchid-travel.example.com,IT Director,no
+Jade Energy,Lucia,Vega,lucia.vega@jade-energy.example.com,Head of Sales,no
+Jade Energy,Camila,Castro,camila.castro@jade-energy.example.com,Head of Sales,yes
+Pebble Labs,Olivia,Patel,olivia.patel@pebble-labs.example.com,CTO,no
+Pebble Labs,Marco,Bernard,marco.bernard@pebble-labs.example.com,HR Director,no
+Pebble Labs,Marco,Castro,marco.castro@pebble-labs.example.com,CEO,no
+Osprey Systems,Chloe,Mendez,,Operations Director,no
+Granite Data,Marco,Tanaka,marco.tanaka@granite-data.example.com,Procurement Manager,yes
+Granite Data,Felix,Almeida,felix.almeida@granite-data.example.com,CFO,yes
+Jade Freight,Kwame,Lindqvist,,Operations Director,no
+Jade Freight,Elena,Hughes,elena.hughes@jade-freight.example.com,Head of Marketing,no
+Copper Learning,Ana,Silva,ana.silva@copper-learning.example.com,IT Director,no
+Copper Learning,Kwame,Murphy,,VP of Sales,no
+Copper Learning,Luis,Smith,luis.smith@copper-learning.example.com,VP of Sales,no
+Helio Foods,Clara,Castro,,IT Director,no
+Helio Foods,Marta,Gomez,marta.gomez@helio-foods.example.com,Marketing Director,no
+Helio Foods,Haruto,Diaz,haruto.diaz@helio-foods.example.com,CTO,no
+Onyx Systems,Priya,Walsh,priya.walsh@onyx-systems.example.com,Head of Sales,no
+Onyx Systems,Camila,Visser,camila.visser@onyx-systems.example.com,Marketing Director,no
+Onyx Systems,Ana,Martin,ana.martin@onyx-systems.example.com,Head of Marketing,no
+Umber Ledger,Pablo,Bernard,pablo.bernard@umber-ledger.example.com,Marketing Director,no
+Umber Ledger,Leila,Kim,leila.kim@umber-ledger.example.com,HR Director,no
+Arbor Labs,Marco,Diaz,marco.diaz@arbor-labs.example.com,CTO,no
+Arbor Labs,Clara,Gomez,clara.gomez@arbor-labs.example.com,HR Director,no
+Arbor Labs,Giulia,Conti,giulia.conti@arbor-labs.example.com,Marketing Director,no
+Lantern Cloud,Noah,Walsh,noah.walsh@lantern-cloud.example.com,Head of Marketing,no
+Lantern Cloud,Chloe,Brooks,chloe.brooks@lantern-cloud.example.com,CFO,no
+Lantern Cloud,Erik,Smith,erik.smith@lantern-cloud.example.com,IT Director,no
+Lantern Academy,Yuki,Pereira,yuki.pereira@lantern-academy.example.com,Operations Director,no
+Lantern Academy,Jonas,Sato,jonas.sato@lantern-academy.example.com,Procurement Manager,no
+Sparrow Cloud,Valeria,Schmidt,valeria.schmidt@sparrow-cloud.example.com,IT Director,no
+Sparrow Cloud,Marta,Visser,,HR Director,no
+Sparrow Cloud,Ingrid,Navarro,ingrid.navarro@sparrow-cloud.example.com,Head of Marketing,no
+Copper Systems,Aoife,Pereira,aoife.pereira@copper-systems.example.com,Marketing Director,no
+Copper Systems,Giulia,Park,giulia.park@copper-systems.example.com,CTO,no
+Aurora Power,Camila,Walsh,camila.walsh@aurora-power.example.com,CEO,no
+Quill Solar,Thiago,Visser,thiago.visser@quill-solar.example.com,Marketing Director,no
+Quill Solar,Sofia,Sato,sofia.sato@quill-solar.example.com,IT Director,no
+Garnet Systems,Minji,Weber,minji.weber@garnet-systems.example.com,CEO,no
+Garnet Systems,Leila,Diaz,leila.diaz@garnet-systems.example.com,Procurement Manager,no
+Beacon Studios,Zara,Tanaka,zara.tanaka@beacon-studios.example.com,VP of Sales,no
+Anchor Manufacturing,Zara,Navarro,,CFO,no
+Maple Energy,Diego,Martin,diego.martin@maple-energy.example.com,HR Director,no
+Maple Energy,Chloe,Carter,chloe.carter@maple-energy.example.com,HR Director,no
+Granite Hotels,Leila,Rojas,,Operations Director,no
+Granite Hotels,Ana,Vega,ana.vega@granite-hotels.example.com,CTO,no
+Granite Hotels,Chloe,Demir,chloe.demir@granite-hotels.example.com,IT Director,no
+Petrel Kitchens,Lucia,Patel,lucia.patel@petrel-kitchens.example.com,Operations Director,no
+Petrel Kitchens,Jonas,Visser,jonas.visser@petrel-kitchens.example.com,CTO,no
+Petrel Kitchens,Camila,Schmidt,camila.schmidt@petrel-kitchens.example.com,Head of Sales,no
+Vertex Cloud,Zara,Almeida,zara.almeida@vertex-cloud.example.com,Head of Sales,no
+Vertex Cloud,Leila,Brooks,leila.brooks@vertex-cloud.example.com,CEO,no
+Vertex Cloud,Liam,Costa,liam.costa@vertex-cloud.example.com,Procurement Manager,no
+Keystone Travel,Lena,Conti,lena.conti@keystone-travel.example.com,CFO,no
+Keystone Travel,Leila,Hughes,leila.hughes@keystone-travel.example.com,CTO,no
+Vela Foods,Chloe,Visser,chloe.visser@vela-foods.example.com,Operations Director,no
+Indigo Media,Arjun,Walsh,arjun.walsh@indigo-media.example.com,Operations Director,no
+Indigo Media,Noah,Sato,noah.sato@indigo-media.example.com,Procurement Manager,no
+Petrel Components,Minji,Visser,minji.visser@petrel-components.example.com,HR Director,no
+Petrel Components,Hugo,Smith,hugo.smith@petrel-components.example.com,CTO,no
+Umber Networks,Minji,Keller,minji.keller@umber-networks.example.com,Head of Marketing,no
+Umber Networks,Thiago,Brooks,thiago.brooks@umber-networks.example.com,Operations Director,no
+Petrel Insurance,Arjun,Rojas,arjun.rojas@petrel-insurance.example.com,Operations Director,no
+Anchor Data,Valeria,Mensah,valeria.mensah@anchor-data.example.com,Head of Marketing,no
+Anchor Data,Clara,Silva,clara.silva@anchor-data.example.com,CEO,no
+Citrus Academy,Nina,Patel,nina.patel@citrus-academy.example.com,IT Director,no
+Citrus Academy,Leila,Kim,leila.kim@citrus-academy.example.com,CTO,no
+Citrus Academy,Sean,Martin,sean.martin@citrus-academy.example.com,HR Director,no
+Delta Data,Emma,Tanaka,emma.tanaka@delta-data.example.com,IT Director,no
+Quill Consulting,Thiago,Murphy,thiago.murphy@quill-consulting.example.com,Operations Director,no
+Quill Consulting,Zara,Demir,zara.demir@quill-consulting.example.com,CEO,no
+Pearl Data,Chloe,Bianchi,chloe.bianchi@pearl-data.example.com,HR Director,no
+Cinder Data,Hugo,Keller,hugo.keller@cinder-data.example.com,Operations Director,no
+Cinder Data,Giulia,Hughes,giulia.hughes@cinder-data.example.com,Marketing Director,no
+Cinder Data,Ingrid,Keller,ingrid.keller@cinder-data.example.com,CEO,no
+Zephyr Systems,Liam,Bianchi,liam.bianchi@zephyr-systems.example.com,IT Director,no
+Zephyr Systems,Arjun,Bianchi,arjun.bianchi@zephyr-systems.example.com,CFO,no
+Granite Telecom,Camila,Bernard,camila.bernard@granite-telecom.example.com,CTO,no
+Maple Networks,Clara,Park,clara.park@maple-networks.example.com,CFO,no
+Maple Networks,Lucia,Keller,lucia.keller@maple-networks.example.com,HR Director,no
+Maple Networks,Mateo,Martin,mateo.martin@maple-networks.example.com,HR Director,yes
+Orchid Networks,Lucia,Nowak,lucia.nowak@orchid-networks.example.com,Marketing Director,no
+Orchid Networks,Camila,Ruiz,camila.ruiz@orchid-networks.example.com,Operations Director,no
+Orchid Networks,Pablo,Gomez,pablo.gomez@orchid-networks.example.com,CEO,no
+Fathom Academy,Leila,Ruiz,leila.ruiz@fathom-academy.example.com,CFO,no
+Aster Systems,Lena,Okafor,lena.okafor@aster-systems.example.com,IT Director,no
+Aster Systems,Erik,Weber,erik.weber@aster-systems.example.com,CTO,no
+Solstice Foods,Ingrid,Kim,ingrid.kim@solstice-foods.example.com,Marketing Director,no
+Solstice Foods,Ingrid,Hughes,ingrid.hughes@solstice-foods.example.com,HR Director,no
+Marlin Health,Arjun,Park,arjun.park@marlin-health.example.com,Procurement Manager,no
+Halcyon Advisory,Clara,Castro,clara.castro@halcyon-advisory.example.com,VP of Sales,no
+Larch Systems,Priya,Castro,priya.castro@larch-systems.example.com,Head of Marketing,no
+Larch Systems,Chloe,Rossi,chloe.rossi@larch-systems.example.com,HR Director,no
+Oakline Systems,Jonas,Navarro,jonas.navarro@oakline-systems.example.com,CTO,no
+Linden Academy,Sofia,Park,sofia.park@linden-academy.example.com,CFO,no
+Linden Academy,Minji,Martin,minji.martin@linden-academy.example.com,HR Director,no
+Linden Academy,Jonas,Almeida,jonas.almeida@linden-academy.example.com,Marketing Director,no
+Beacon Cloud,Giulia,Keller,giulia.keller@beacon-cloud.example.com,Procurement Manager,no
+Beacon Cloud,Mateo,Costa,mateo.costa@beacon-cloud.example.com,Marketing Director,no
+Beacon Cloud,Camila,Hassan,camila.hassan@beacon-cloud.example.com,Procurement Manager,no
+Aster Learning,Emma,Dubois,emma.dubois@aster-learning.example.com,CFO,no
+Aster Learning,Hugo,Rojas,hugo.rojas@aster-learning.example.com,IT Director,no
+Aster Learning,Giulia,Martin,giulia.martin@aster-learning.example.com,Procurement Manager,no
+Vela Hotels,Priya,Diaz,,CFO,no
+Vela Hotels,Arjun,Carter,,CTO,no
+Zephyr Foods,Marco,Martin,marco.martin@zephyr-foods.example.com,VP of Sales,no
+Zephyr Foods,Leila,Costa,leila.costa@zephyr-foods.example.com,IT Director,no
+Fathom Systems,Yuki,Walsh,yuki.walsh@fathom-systems.example.com,IT Director,no
+Fathom Systems,Giulia,Brooks,,CTO,no
+Fathom Systems,Haruto,Martin,haruto.martin@fathom-systems.example.com,Head of Marketing,yes
+Summit Payments,Thiago,Conti,thiago.conti@summit-payments.example.com,Marketing Director,no
+Summit Payments,Bruno,Pereira,bruno.pereira@summit-payments.example.com,Head of Marketing,no
+Summit Payments,Pablo,Costa,pablo.costa@summit-payments.example.com,CFO,no
+Lyra Travel,Lucia,Rossi,lucia.rossi@lyra-travel.example.com,Head of Marketing,no
+Lyra Travel,Ingrid,Mensah,,Head of Sales,no
+Lyra Travel,Giulia,Visser,giulia.visser@lyra-travel.example.com,VP of Sales,no
+Halcyon Systems,Hugo,Castro,hugo.castro@halcyon-systems.example.com,Marketing Director,no
+Halcyon Systems,Chloe,Dubois,chloe.dubois@halcyon-systems.example.com,CEO,no
+Halcyon Systems,Marco,Mensah,marco.mensah@halcyon-systems.example.com,Marketing Director,no
+Garnet Learning,Giulia,Hassan,giulia.hassan@garnet-learning.example.com,IT Director,no
+Garnet Learning,Mateo,Lindqvist,mateo.lindqvist@garnet-learning.example.com,Head of Marketing,no
+Sierra Cloud,Amara,Weber,amara.weber@sierra-cloud.example.com,Procurement Manager,no
+Helio Freight,Lucia,Ruiz,lucia.ruiz@helio-freight.example.com,HR Director,no
+Helio Freight,Yuki,Pereira,yuki.pereira@helio-freight.example.com,Head of Marketing,no
+Helio Freight,Lucia,Almeida,lucia.almeida@helio-freight.example.com,Head of Sales,no
+Brightwater Academy,Camila,Patel,,IT Director,no
+Brightwater Academy,Clara,Castro,clara.castro@brightwater-academy.example.com,Procurement Manager,no
+Vertex Kitchens,Diego,Smith,diego.smith@vertex-kitchens.example.com,Marketing Director,no
+Vertex Kitchens,Priya,Pereira,priya.pereira@vertex-kitchens.example.com,Head of Sales,no
+Vertex Kitchens,Aoife,Hughes,aoife.hughes@vertex-kitchens.example.com,VP of Sales,no
+Granite Labs,Omar,Sato,omar.sato@granite-labs.example.com,VP of Sales,no
+Granite Labs,Nina,Bianchi,,Operations Director,no
+Citrus Payments,Amara,Gomez,amara.gomez@citrus-payments.example.com,VP of Sales,no
+Citrus Payments,Leila,Bianchi,leila.bianchi@citrus-payments.example.com,HR Director,no
+Copper Solar,Aoife,Gomez,aoife.gomez@copper-solar.example.com,Marketing Director,no
+Lyra Cloud,Liam,Bianchi,liam.bianchi@lyra-cloud.example.com,CTO,no
+Lyra Cloud,Emma,Lindqvist,emma.lindqvist@lyra-cloud.example.com,CEO,no
+Lyra Cloud,Mateo,Vega,mateo.vega@lyra-cloud.example.com,Operations Director,no
+Amber Payments,Liam,Rao,liam.rao@amber-payments.example.com,Head of Sales,no
+Oakline Media,Emma,Silva,emma.silva@oakline-media.example.com,Procurement Manager,no
+Oakline Media,Giulia,Nowak,giulia.nowak@oakline-media.example.com,Head of Marketing,no
+Summit Media,Marta,Okafor,marta.okafor@summit-media.example.com,VP of Sales,no
+Summit Media,Erik,Pereira,erik.pereira@summit-media.example.com,Marketing Director,yes
+Summit Media,Marco,Hughes,marco.hughes@summit-media.example.com,CTO,no
+Aster Labs,Sofia,Gomez,sofia.gomez@aster-labs.example.com,Head of Sales,no
+Keystone Mutual,Omar,Lindqvist,omar.lindqvist@keystone-mutual.example.com,CFO,no
+Anchor Networks,Chloe,Carter,chloe.carter@anchor-networks.example.com,HR Director,no
+Anchor Networks,Pablo,Murphy,pablo.murphy@anchor-networks.example.com,CTO,no
+Cedar Logistics,Emma,Sato,emma.sato@cedar-logistics.example.com,Operations Director,no
+Cedar Logistics,Bruno,Martin,bruno.martin@cedar-logistics.example.com,IT Director,no
+Ivory Logistics,Sofia,Diaz,sofia.diaz@ivory-logistics.example.com,Marketing Director,no
+Lantern Systems,Luis,Almeida,luis.almeida@lantern-systems.example.com,IT Director,no
+Lantern Systems,Jonas,Weber,jonas.weber@lantern-systems.example.com,IT Director,no
+Vela Logistics,Minji,Ruiz,minji.ruiz@vela-logistics.example.com,CTO,no
+Vela Logistics,Sean,Castro,sean.castro@vela-logistics.example.com,Head of Marketing,no
+Nova Mutual,Kwame,Schmidt,kwame.schmidt@nova-mutual.example.com,HR Director,yes
+Nova Mutual,Hugo,Ruiz,hugo.ruiz@nova-mutual.example.com,IT Director,no
+Amber Foods,Sofia,Gomez,sofia.gomez@amber-foods.example.com,Procurement Manager,no
+Amber Foods,Erik,Okafor,erik.okafor@amber-foods.example.com,Procurement Manager,no
+Aster Clinics,Camila,Dubois,camila.dubois@aster-clinics.example.com,IT Director,no
+Aster Clinics,Kwame,Silva,kwame.silva@aster-clinics.example.com,Head of Marketing,yes
+Larch Medical,Omar,Almeida,omar.almeida@larch-medical.example.com,VP of Sales,no
+Larch Medical,Jonas,Costa,jonas.costa@larch-medical.example.com,Operations Director,no
+Magnolia Foods,Marta,Patel,,Head of Sales,no
+Vertex Travel,Yuki,Kim,yuki.kim@vertex-travel.example.com,Procurement Manager,no
+Vertex Travel,Sean,Walsh,sean.walsh@vertex-travel.example.com,Procurement Manager,no
+Orchid Clinics,Aoife,Hughes,aoife.hughes@orchid-clinics.example.com,Procurement Manager,no
+Orchid Clinics,Giulia,Smith,giulia.smith@orchid-clinics.example.com,Head of Sales,yes
+Orchid Clinics,Marta,Pereira,marta.pereira@orchid-clinics.example.com,CTO,yes
+Pebble Advisory,Kwame,Almeida,kwame.almeida@pebble-advisory.example.com,Marketing Director,no
+Pebble Advisory,Hugo,Hassan,hugo.hassan@pebble-advisory.example.com,Head of Sales,no
+Larch Energy,Olivia,Bianchi,olivia.bianchi@larch-energy.example.com,VP of Sales,no
+Delta Systems,Diego,Mendez,diego.mendez@delta-systems.example.com,Head of Marketing,no
+Delta Systems,Sofia,Gomez,sofia.gomez@delta-systems.example.com,CFO,no
+Lantern Ledger,Emma,Brooks,emma.brooks@lantern-ledger.example.com,VP of Sales,no
+Lantern Ledger,Olivia,Carter,olivia.carter@lantern-ledger.example.com,Procurement Manager,no
+Lantern Ledger,Haruto,Navarro,haruto.navarro@lantern-ledger.example.com,HR Director,no
+Topaz Data,Zara,Ruiz,zara.ruiz@topaz-data.example.com,Head of Marketing,no
+Topaz Data,Erik,Pereira,erik.pereira@topaz-data.example.com,Procurement Manager,no
+Topaz Data,Olivia,Diaz,olivia.diaz@topaz-data.example.com,VP of Sales,no
+Raven Health,Amara,Vega,amara.vega@raven-health.example.com,IT Director,no
+Vela Data,Ana,Rao,ana.rao@vela-data.example.com,CFO,no
+Vela Data,Giulia,Carter,giulia.carter@vela-data.example.com,Operations Director,no
+Vela Data,Ana,Silva,ana.silva@vela-data.example.com,Head of Marketing,no
+Hazel Cloud,Aoife,Vega,aoife.vega@hazel-cloud.example.com,CFO,no
+Marlin Learning,Emma,Bianchi,emma.bianchi@marlin-learning.example.com,HR Director,yes
+Marlin Learning,Thiago,Smith,thiago.smith@marlin-learning.example.com,Operations Director,no
+Basalt Cloud,Sofia,Bernard,,VP of Sales,no
+Prairie Academy,Mateo,Weber,mateo.weber@prairie-academy.example.com,CTO,no
+Prairie Academy,Sean,Pereira,sean.pereira@prairie-academy.example.com,CTO,no
+Prairie Academy,Priya,Bernard,priya.bernard@prairie-academy.example.com,IT Director,no
+Prairie Studios,Giulia,Park,giulia.park@prairie-studios.example.com,Procurement Manager,no
+Prairie Studios,Erik,Weber,erik.weber@prairie-studios.example.com,Head of Marketing,no
+Prairie Studios,Kwame,Costa,kwame.costa@prairie-studios.example.com,CTO,no
+Beacon Labs,Sofia,Smith,sofia.smith@beacon-labs.example.com,CTO,no
+Beacon Labs,Erik,Silva,erik.silva@beacon-labs.example.com,Operations Director,no
+Osprey Solar,Arjun,Visser,arjun.visser@osprey-solar.example.com,CTO,no
+Osprey Solar,Emma,Rao,emma.rao@osprey-solar.example.com,CFO,no
+Ivory Cloud,Kwame,Smith,kwame.smith@ivory-cloud.example.com,Marketing Director,no
+Ivory Cloud,Thiago,Tanaka,thiago.tanaka@ivory-cloud.example.com,Operations Director,no
+Ivory Cloud,Valeria,Ruiz,,VP of Sales,no
+Pebble Studios,Hugo,Mensah,hugo.mensah@pebble-studios.example.com,Head of Marketing,no
+Halcyon Networks,Valeria,Kim,valeria.kim@halcyon-networks.example.com,VP of Sales,no
+Halcyon Networks,Sofia,Okafor,sofia.okafor@halcyon-networks.example.com,VP of Sales,no
+Topaz Mutual,Mateo,Navarro,mateo.navarro@topaz-mutual.example.com,VP of Sales,no
+Raven Studios,Leila,Tanaka,leila.tanaka@raven-studios.example.com,VP of Sales,no
+Raven Studios,Pablo,Rossi,,IT Director,no
+Magnolia Goods,Camila,Mensah,camila.mensah@magnolia-goods.example.com,Head of Marketing,no
+Magnolia Goods,Sean,Conti,sean.conti@magnolia-goods.example.com,Marketing Director,no
+Magnolia Goods,Amara,Vega,amara.vega@magnolia-goods.example.com,Head of Sales,no
+Brightwater Cargo,Ingrid,Nowak,ingrid.nowak@brightwater-cargo.example.com,Operations Director,yes
+Indigo Telecom,Giulia,Conti,giulia.conti@indigo-telecom.example.com,IT Director,no
+Indigo Telecom,Diego,Diaz,diego.diaz@indigo-telecom.example.com,Operations Director,no
+Quill Labs,Pablo,Keller,pablo.keller@quill-labs.example.com,Marketing Director,no
+Quill Labs,Marta,Ruiz,marta.ruiz@quill-labs.example.com,Head of Marketing,yes
+Copper Manufacturing,Giulia,Martin,giulia.martin@copper-manufacturing.example.com,VP of Sales,no
+Copper Manufacturing,Noah,Keller,noah.keller@copper-manufacturing.example.com,HR Director,no
+Pearl Mutual,Liam,Bernard,,VP of Sales,no
+Pearl Mutual,Aoife,Rossi,,Head of Sales,no
+Pearl Mutual,Arjun,Almeida,,IT Director,no
+Flint Health,Olivia,Smith,olivia.smith@flint-health.example.com,Operations Director,no
+Linden Learning,Giulia,Castro,giulia.castro@linden-learning.example.com,Marketing Director,no
+Linden Consulting,Lena,Keller,lena.keller@linden-consulting.example.com,HR Director,no
+Linden Consulting,Sean,Tanaka,sean.tanaka@linden-consulting.example.com,Head of Marketing,no
+Linden Consulting,Thiago,Rojas,thiago.rojas@linden-consulting.example.com,Procurement Manager,no
+Wren Advisory,Lucia,Mensah,,Head of Marketing,no
+Wren Advisory,Lucia,Weber,lucia.weber@wren-advisory.example.com,Head of Marketing,no
+Larch Media,Emma,Smith,emma.smith@larch-media.example.com,Procurement Manager,no
+Larch Media,Minji,Sato,minji.sato@larch-media.example.com,HR Director,no
+Orchid Components,Thiago,Rao,thiago.rao@orchid-components.example.com,VP of Sales,no
+Orchid Components,Diego,Rojas,,CTO,no
+Orchid Components,Noah,Schmidt,noah.schmidt@orchid-components.example.com,CFO,no
+Umber Labs,Chloe,Vega,chloe.vega@umber-labs.example.com,Head of Marketing,yes
+Umber Labs,Marco,Navarro,,VP of Sales,no
+Cinder Labs,Omar,Rossi,omar.rossi@cinder-labs.example.com,Head of Sales,yes
+Cinder Labs,Thiago,Diaz,thiago.diaz@cinder-labs.example.com,Head of Sales,no
+Keystone Advisory,Luis,Park,,Head of Marketing,no
+Keystone Advisory,Arjun,Pereira,arjun.pereira@keystone-advisory.example.com,Marketing Director,no
+Keystone Advisory,Hugo,Bernard,hugo.bernard@keystone-advisory.example.com,CFO,no
+Helio Labs,Felix,Brooks,felix.brooks@helio-labs.example.com,Head of Sales,no
+Helio Labs,Jonas,Kim,jonas.kim@helio-labs.example.com,Head of Marketing,no
+Helio Labs,Marta,Diaz,marta.diaz@helio-labs.example.com,IT Director,no
+Onyx Studios,Noah,Smith,noah.smith@onyx-studios.example.com,Head of Sales,no
+Lyra Components,Marta,Sato,marta.sato@lyra-components.example.com,Head of Sales,no
+Lyra Components,Jonas,Kim,jonas.kim@lyra-components.example.com,Marketing Director,no
+Lyra Components,Emma,Schmidt,emma.schmidt@lyra-components.example.com,Head of Marketing,no
+Cedar Cloud,Erik,Sato,erik.sato@cedar-cloud.example.com,VP of Sales,no
+Lyra Media,Luis,Costa,luis.costa@lyra-media.example.com,IT Director,yes
+Lyra Media,Minji,Kim,,CTO,no
+Delta Medical,Zara,Vega,zara.vega@delta-medical.example.com,Operations Director,no
+Delta Medical,Noah,Keller,noah.keller@delta-medical.example.com,IT Director,no
+Delta Medical,Yuki,Diaz,yuki.diaz@delta-medical.example.com,CFO,no
+Ridgeway Telecom,Felix,Mensah,felix.mensah@ridgeway-telecom.example.com,Operations Director,no
+Ridgeway Telecom,Marta,Murphy,marta.murphy@ridgeway-telecom.example.com,IT Director,no
+Ridgeway Telecom,Ingrid,Visser,ingrid.visser@ridgeway-telecom.example.com,Head of Sales,no
+Crescent Market,Noah,Mendez,noah.mendez@crescent-market.example.com,IT Director,no
+Saffron Studios,Felix,Bernard,felix.bernard@saffron-studios.example.com,HR Director,no
+Saffron Studios,Elena,Vega,elena.vega@saffron-studios.example.com,Head of Sales,no
+Saffron Studios,Marco,Ruiz,marco.ruiz@saffron-studios.example.com,Procurement Manager,no
+Magnolia Health,Liam,Keller,liam.keller@magnolia-health.example.com,Head of Marketing,no
+Magnolia Health,Aoife,Sato,,Procurement Manager,no
+Brightwater Systems,Thiago,Mendez,thiago.mendez@brightwater-systems.example.com,Head of Sales,no
+Brightwater Systems,Diego,Mensah,diego.mensah@brightwater-systems.example.com,VP of Sales,no
+Wren Power,Giulia,Rao,giulia.rao@wren-power.example.com,Marketing Director,no
+Indigo Solar,Haruto,Demir,haruto.demir@indigo-solar.example.com,CEO,no
+Indigo Solar,Noah,Schmidt,noah.schmidt@indigo-solar.example.com,HR Director,no
+Indigo Solar,Hugo,Castro,hugo.castro@indigo-solar.example.com,CTO,no
+Delta Manufacturing,Nina,Lindqvist,nina.lindqvist@delta-manufacturing.example.com,Marketing Director,no
+Cinder Components,Hugo,Demir,hugo.demir@cinder-components.example.com,CEO,no
+Cinder Components,Emma,Castro,emma.castro@cinder-components.example.com,Operations Director,no
+Cinder Components,Lena,Bernard,lena.bernard@cinder-components.example.com,CFO,no
+Delta Foods,Sean,Gomez,sean.gomez@delta-foods.example.com,Head of Marketing,no
+Delta Foods,Kwame,Hassan,kwame.hassan@delta-foods.example.com,CTO,no
+Delta Foods,Priya,Rao,priya.rao@delta-foods.example.com,Head of Sales,no
+Basalt Goods,Hugo,Smith,hugo.smith@basalt-goods.example.com,CEO,no
+Basalt Goods,Erik,Bianchi,erik.bianchi@basalt-goods.example.com,VP of Sales,no
+Clearview Telecom,Marta,Navarro,marta.navarro@clearview-telecom.example.com,Head of Sales,no
+Clearview Telecom,Marco,Tanaka,marco.tanaka@clearview-telecom.example.com,VP of Sales,no
+Alder Power,Amara,Visser,amara.visser@alder-power.example.com,CFO,no
+Raven Medical,Nina,Costa,nina.costa@raven-medical.example.com,IT Director,no
+Raven Medical,Clara,Hughes,clara.hughes@raven-medical.example.com,Operations Director,no
+Raven Medical,Ana,Park,ana.park@raven-medical.example.com,Head of Marketing,no
+Hazel Market,Leila,Vega,leila.vega@hazel-market.example.com,Procurement Manager,no
+Hazel Market,Camila,Visser,camila.visser@hazel-market.example.com,VP of Sales,no
+Hazel Market,Hugo,Costa,hugo.costa@hazel-market.example.com,IT Director,no
+Umber Telecom,Ingrid,Brooks,ingrid.brooks@umber-telecom.example.com,CFO,no
+Umber Telecom,Sofia,Gomez,sofia.gomez@umber-telecom.example.com,CEO,no
+Umber Telecom,Camila,Rojas,camila.rojas@umber-telecom.example.com,IT Director,no
+Aster Cloud,Omar,Martin,omar.martin@aster-cloud.example.com,Marketing Director,no
+Alder Hotels,Zara,Mendez,zara.mendez@alder-hotels.example.com,CFO,no
+Alder Hotels,Omar,Nowak,omar.nowak@alder-hotels.example.com,Procurement Manager,no
+Alder Hotels,Sofia,Murphy,sofia.murphy@alder-hotels.example.com,Procurement Manager,no
+Orchid Consulting,Clara,Schmidt,clara.schmidt@orchid-consulting.example.com,IT Director,yes
+Orchid Consulting,Nina,Almeida,nina.almeida@orchid-consulting.example.com,Head of Marketing,no
+Fern Labs,Bruno,Patel,bruno.patel@fern-labs.example.com,VP of Sales,no
+Fern Labs,Kwame,Rojas,kwame.rojas@fern-labs.example.com,Operations Director,no
+Aurora Networks,Minji,Visser,minji.visser@aurora-networks.example.com,CEO,no
+Aurora Networks,Erik,Hughes,erik.hughes@aurora-networks.example.com,Operations Director,no
+Aurora Networks,Giulia,Silva,giulia.silva@aurora-networks.example.com,CEO,no
+Sparrow Robotics,Emma,Walsh,emma.walsh@sparrow-robotics.example.com,Procurement Manager,no
+Sparrow Robotics,Noah,Mensah,noah.mensah@sparrow-robotics.example.com,Procurement Manager,no
+Sparrow Robotics,Marta,Vega,marta.vega@sparrow-robotics.example.com,IT Director,no
+Umber Mutual,Zara,Visser,,IT Director,no
+Umber Mutual,Liam,Castro,liam.castro@umber-mutual.example.com,CTO,no
+Birch Cargo,Elena,Mensah,elena.mensah@birch-cargo.example.com,Procurement Manager,no
+Birch Cargo,Haruto,Diaz,haruto.diaz@birch-cargo.example.com,Procurement Manager,no
+Birch Cargo,Haruto,Nowak,haruto.nowak@birch-cargo.example.com,Marketing Director,no
+Lyra Networks,Nina,Silva,nina.silva@lyra-networks.example.com,CTO,no
+Summit Data,Sofia,Carter,sofia.carter@summit-data.example.com,HR Director,no
+Arbor Foods,Aoife,Demir,,IT Director,no
+Crescent Telecom,Ana,Pereira,ana.pereira@crescent-telecom.example.com,Operations Director,no
+Opal Clinics,Leila,Keller,,Head of Marketing,no
+Opal Clinics,Noah,Castro,noah.castro@opal-clinics.example.com,CEO,no
+Alder Insurance,Giulia,Castro,giulia.castro@alder-insurance.example.com,HR Director,no
+Alder Insurance,Luis,Rossi,luis.rossi@alder-insurance.example.com,CTO,no
+Alder Insurance,Hugo,Dubois,hugo.dubois@alder-insurance.example.com,Head of Sales,no
+Arbor Robotics,Emma,Okafor,emma.okafor@arbor-robotics.example.com,Procurement Manager,no
+Arbor Robotics,Liam,Costa,liam.costa@arbor-robotics.example.com,CEO,no
+Arbor Robotics,Camila,Mensah,camila.mensah@arbor-robotics.example.com,Marketing Director,no
+Zephyr Data,Clara,Okafor,clara.okafor@zephyr-data.example.com,Procurement Manager,no
+Zephyr Data,Zara,Gomez,zara.gomez@zephyr-data.example.com,Procurement Manager,no
+Vertex Data,Aoife,Lindqvist,aoife.lindqvist@vertex-data.example.com,Operations Director,no
+Vertex Data,Marta,Hughes,marta.hughes@vertex-data.example.com,HR Director,no
+Vertex Data,Aoife,Park,aoife.park@vertex-data.example.com,CTO,no
+Pebble Robotics,Zara,Visser,zara.visser@pebble-robotics.example.com,VP of Sales,no
+Orchid Labs,Olivia,Brooks,olivia.brooks@orchid-labs.example.com,VP of Sales,no
+Orchid Labs,Nina,Smith,nina.smith@orchid-labs.example.com,CEO,no
+Ember Labs,Elena,Hassan,elena.hassan@ember-labs.example.com,CFO,no
+Ember Labs,Valeria,Mendez,valeria.mendez@ember-labs.example.com,VP of Sales,no
+Ember Labs,Sofia,Silva,sofia.silva@ember-labs.example.com,Head of Marketing,no
+Zephyr Capital,Chloe,Patel,chloe.patel@zephyr-capital.example.com,Head of Marketing,no
+Zephyr Capital,Ana,Lindqvist,ana.lindqvist@zephyr-capital.example.com,CTO,no
+Prairie Energy,Noah,Bianchi,noah.bianchi@prairie-energy.example.com,CFO,no
+Prairie Energy,Pablo,Park,pablo.park@prairie-energy.example.com,Procurement Manager,no
+Prairie Energy,Ana,Mensah,ana.mensah@prairie-energy.example.com,Marketing Director,no
+Ridgeway Foods,Priya,Sato,priya.sato@ridgeway-foods.example.com,CTO,no
+Ridgeway Foods,Kwame,Sato,kwame.sato@ridgeway-foods.example.com,Procurement Manager,no
+Ridgeway Foods,Minji,Sato,minji.sato@ridgeway-foods.example.com,IT Director,yes
+Magnolia Advisory,Ingrid,Brooks,ingrid.brooks@magnolia-advisory.example.com,Marketing Director,no
+Anchor Health,Haruto,Hassan,haruto.hassan@anchor-health.example.com,Marketing Director,no
+Anchor Health,Elena,Conti,elena.conti@anchor-health.example.com,Marketing Director,yes
+Anchor Health,Bruno,Tanaka,bruno.tanaka@anchor-health.example.com,Operations Director,no
+Sierra Labs,Sofia,Hassan,sofia.hassan@sierra-labs.example.com,CTO,no
+Sierra Labs,Thiago,Brooks,thiago.brooks@sierra-labs.example.com,CTO,no
+Sierra Labs,Zara,Walsh,zara.walsh@sierra-labs.example.com,IT Director,no
+Maple Health,Nina,Tanaka,,Procurement Manager,no
+Citrus Solar,Camila,Conti,camila.conti@citrus-solar.example.com,VP of Sales,no
+Citrus Solar,Kwame,Patel,kwame.patel@citrus-solar.example.com,CTO,no
+Citrus Solar,Marco,Costa,marco.costa@citrus-solar.example.com,Marketing Director,no
+Aster Data,Arjun,Carter,arjun.carter@aster-data.example.com,Procurement Manager,no
+Thistle Data,Liam,Costa,liam.costa@thistle-data.example.com,CEO,no
+Thistle Data,Chloe,Tanaka,chloe.tanaka@thistle-data.example.com,Marketing Director,no
+Thistle Data,Marta,Bernard,marta.bernard@thistle-data.example.com,Operations Director,no
+Citrus Learning,Ana,Silva,ana.silva@citrus-learning.example.com,VP of Sales,no
+Citrus Learning,Clara,Hassan,clara.hassan@citrus-learning.example.com,Head of Sales,no
+Citrus Learning,Ana,Murphy,ana.murphy@citrus-learning.example.com,CFO,no
+Vela Insurance,Olivia,Schmidt,olivia.schmidt@vela-insurance.example.com,CTO,yes
+Sparrow Advisory,Aoife,Martin,aoife.martin@sparrow-advisory.example.com,HR Director,no
+Sparrow Advisory,Lucia,Sato,lucia.sato@sparrow-advisory.example.com,CEO,no
+Sparrow Advisory,Bruno,Hughes,bruno.hughes@sparrow-advisory.example.com,Head of Sales,yes
+Umber Hotels,Bruno,Lindqvist,bruno.lindqvist@umber-hotels.example.com,Operations Director,no
+Pilot Power,Marta,Dubois,marta.dubois@pilot-power.example.com,Procurement Manager,no
+Pilot Power,Clara,Murphy,clara.murphy@pilot-power.example.com,IT Director,no
+Pilot Power,Ingrid,Vega,ingrid.vega@pilot-power.example.com,IT Director,no
+Aster Market,Lucia,Sato,lucia.sato@aster-market.example.com,CEO,no
+Basalt Studios,Arjun,Diaz,arjun.diaz@basalt-studios.example.com,CFO,no
+Basalt Studios,Clara,Martin,clara.martin@basalt-studios.example.com,VP of Sales,no
+Basalt Studios,Marco,Kim,marco.kim@basalt-studios.example.com,IT Director,no
+Summit Consulting,Jonas,Park,jonas.park@summit-consulting.example.com,IT Director,no
+Zephyr Retail,Jonas,Rojas,,CEO,no
+Fathom Market,Noah,Keller,noah.keller@fathom-market.example.com,Head of Marketing,no
+Fathom Market,Sofia,Mensah,sofia.mensah@fathom-market.example.com,CFO,no
+Summit Labs,Mateo,Kim,,CFO,no
+Clearview Medical,Sean,Murphy,sean.murphy@clearview-medical.example.com,Marketing Director,yes
+Clearview Medical,Arjun,Okafor,arjun.okafor@clearview-medical.example.com,CEO,no
+Clearview Medical,Valeria,Demir,valeria.demir@clearview-medical.example.com,CTO,no

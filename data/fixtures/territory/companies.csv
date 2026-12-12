@@ -1,0 +1,356 @@
+name,website,industry,country,size_range,country_code,region_code,region,city,latitude,longitude
+Northwind Analytics,https://northwind-analytics.example.com,Software,Spain,11-50,ESP,ESP-5809,Barcelona,Barcelona,41.37565,2.16114
+Bluepeak Logistics,https://bluepeak-logistics.example.com,Logistics,France,201-500,FRA,FRA-5338,Rhône,Lyon,45.74297,4.82302
+Cobalt Payments,https://cobalt-payments.example.com,Fintech,United Kingdom,51-200,GBR,GBR-greater-london,Greater London,London,51.51109,-0.11555
+Greenfield Energy,https://greenfield-energy.example.com,Energy,Germany,501-1000,DEU,DEU-1591,Bavaria,Munich,48.15430,11.58329
+Harbor Health,https://harbor-health.example.com,Healthcare,Spain,51-200,ESP,ESP-5849,Valencia,Valencia,39.45354,-0.39080
+Ironwood Manufacturing,https://ironwood-manufacturing.example.com,Manufacturing,Germany,1001-5000,DEU,DEU-1591,Bavaria,Munich,48.13078,11.55069
+Juniper Retail,https://juniper-retail.example.com,Retail,Italy,201-500,ITA,ITA-5450,Milan,Milan,45.47150,9.20167
+Kestrel Cloud,https://kestrel-cloud.example.com,Software,Netherlands,51-200,NLD,NLD-3485,South Holland,Rotterdam,51.91798,4.46420
+Lumen Education,https://lumen-education.example.com,Education,Portugal,11-50,PRT,PRT-754,Porto,Porto,41.17100,-8.61199
+Meridian Insurance,https://meridian-insurance.example.com,Insurance,France,1001-5000,FRA,FRA-5333,Paris,Paris,48.85284,2.35022
+Nimbus Robotics,https://nimbus-robotics.example.com,Manufacturing,Spain,11-50,ESP,ESP-5833,Madrid,Alcobendas,40.53720,-3.61833
+Orchard Foods,https://orchard-foods.example.com,Food and Beverage,Italy,201-500,ITA,ITA-5422,Rome,Rome,41.90868,12.49362
+Pinecrest Consulting,https://pinecrest-consulting.example.com,Consulting,United Kingdom,1-10,GBR,GBR-greater-london,Greater London,London,51.51250,-0.10548
+Quartz Media,https://quartz-media.example.com,Media,Spain,51-200,ESP,ESP-5833,Madrid,Alcobendas,40.55188,-3.64924
+Redwood Capital,https://redwood-capital.example.com,Fintech,Switzerland,11-50,CHE,CHE-176,Zürich,Zurich,47.37820,8.52769
+Sable Travel,https://sable-travel.example.com,Travel,Portugal,51-200,PRT,PRT-746,Lisbon,Lisbon,38.72846,-9.16495
+Tidewater Shipping,https://tidewater-shipping.example.com,Logistics,Netherlands,1001-5000,NLD,NLD-3485,South Holland,Rotterdam,51.90938,4.45670
+Umbra Security,https://umbra-security.example.com,Software,Germany,51-200,DEU,DEU-1578,Hamburg,Hamburg,53.56692,9.98605
+Verdant Farms,,Agriculture,Spain,1-10,ESP,ESP-5834,Málaga,Málaga,36.73517,-4.44004
+Willow Telecom,https://willow-telecom.example.com,Telecommunications,Italy,5001-10000,ITA,ITA-5450,Milan,Milan,45.47366,9.16868
+Sunrise Software,https://sunrise-software.example.com,Software,Spain,51-200,ESP,ESP-5809,Barcelona,Barcelona,41.40622,2.17766
+Atlas Logistics,https://atlas-logistics.example.com,Logistics,France,201-500,FRA,FRA-5338,Rhône,Lyon,45.75366,4.84224
+Blue Bank,https://blue-bank.example.com,Fintech,United Kingdom,501-1000,GBR,GBR-north-west,North West,Manchester,53.49626,-2.25707
+Green Power,https://green-power.example.com,Energy,Germany,201-500,DEU,DEU-1574,Hesse,Frankfurt,50.09922,8.68783
+City Clinic,https://city-clinic.example.com,Healthcare,Spain,51-200,ESP,ESP-5834,Málaga,Málaga,36.71073,-4.45137
+Steel Works,https://steel-works.example.com,Manufacturing,Germany,1001-5000,DEU,DEU-1574,Hesse,Frankfurt,50.12298,8.69804
+Happy Shop,https://happy-shop.example.com,Retail,Italy,201-500,ITA,ITA-5422,Rome,Rome,41.91467,12.50187
+Cloud Nine,https://cloud-nine.example.com,Software,Netherlands,11-50,NLD,NLD-3486,North Holland,Amsterdam,52.36723,4.87205
+Smart School,https://smart-school.example.com,Education,Portugal,11-50,PRT,PRT-746,Lisbon,Lisbon,38.73207,-9.14142
+Safe Insurance,https://safe-insurance.example.com,Insurance,France,1001-5000,FRA,FRA-5298,Haute-Garonne,Toulouse,43.59201,1.45845
+Robo Lab,https://robo-lab.example.com,Manufacturing,Spain,11-50,ESP,ESP-5834,Málaga,Málaga,36.72810,-4.44508
+Fresh Foods,https://fresh-foods.example.com,Food and Beverage,Italy,201-500,ITA,ITA-5450,Milan,Milan,45.47033,9.17967
+Bright Consulting,https://bright-consulting.example.com,Consulting,United Kingdom,1-10,GBR,GBR-north-west,North West,Manchester,53.48059,-2.22000
+Pixel Media,https://pixel-media.example.com,Media,Spain,51-200,ESP,ESP-5834,Málaga,Málaga,36.74007,-4.42554
+Gold Capital,https://gold-capital.example.com,Fintech,Switzerland,11-50,CHE,CHE-176,Zürich,Zurich,47.36969,8.55658
+Fly Travel,https://fly-travel.example.com,Travel,Portugal,51-200,PRT,PRT-754,Porto,Porto,41.17660,-8.62754
+Ocean Shipping,https://ocean-shipping.example.com,Logistics,Netherlands,1001-5000,NLD,NLD-3486,North Holland,Amsterdam,52.35841,4.90625
+Shield Security,https://shield-security.example.com,Software,Germany,51-200,DEU,DEU-1591,Bavaria,Munich,48.12280,11.57899
+Farm Fresh,,Agriculture,Spain,1-10,ESP,ESP-5833,Madrid,Getafe,40.32026,-3.74080
+Wave Telecom,https://wave-telecom.example.com,Telecommunications,Italy,5001-10000,ITA,ITA-5434,Turin,Turin,45.06703,7.70020
+Cedar Advisory,https://cedar-advisory.example.com,Consulting,Spain,201-500,ESP,ESP-5833,Madrid,Madrid,40.42101,-3.70512
+Larch Advisory,https://larch-advisory.example.com,Consulting,Spain,11-50,ESP,ESP-5833,Madrid,Madrid,40.43025,-3.71297
+Arbor Media,https://arbor-media.example.com,Media,Spain,5001-10000,ESP,ESP-5833,Madrid,Madrid,40.42612,-3.70811
+Wren Mutual,https://wren-mutual.example.com,Insurance,Spain,51-200,ESP,ESP-5833,Madrid,Madrid,40.42562,-3.71222
+Flint Cloud,https://flint-cloud.example.com,Software,Spain,51-200,ESP,ESP-5833,Madrid,Madrid,40.42492,-3.67197
+Coral Travel,https://coral-travel.example.com,Travel,Spain,201-500,ESP,ESP-5833,Madrid,Madrid,40.41182,-3.70049
+Copper Foods,https://copper-foods.example.com,Food and Beverage,Spain,1001-5000,ESP,ESP-5833,Madrid,Madrid,40.41999,-3.69919
+Basalt Systems,https://basalt-systems.example.com,Software,Spain,1001-5000,ESP,ESP-5833,Madrid,Madrid,40.42373,-3.68819
+Granite Logistics,https://granite-logistics.example.com,Logistics,Spain,10001+,ESP,ESP-5833,Madrid,Madrid,40.41020,-3.71217
+Topaz Travel,https://topaz-travel.example.com,Travel,Spain,51-200,ESP,ESP-5833,Madrid,Madrid,40.42527,-3.72057
+Coral Labs,https://coral-labs.example.com,Software,Spain,11-50,ESP,ESP-5833,Madrid,Madrid,40.43297,-3.71566
+Umber Cloud,https://umber-cloud.example.com,Software,Spain,201-500,ESP,ESP-5833,Madrid,Madrid,40.43385,-3.67296
+Osprey Studios,https://osprey-studios.example.com,Media,Spain,51-200,ESP,ESP-5833,Madrid,Madrid,40.40929,-3.70355
+Maple Labs,https://maple-labs.example.com,Software,Spain,5001-10000,ESP,ESP-5833,Madrid,Madrid,40.43482,-3.67736
+Umber Media,https://umber-media.example.com,Media,Spain,1001-5000,ESP,ESP-5833,Madrid,Madrid,40.42260,-3.67973
+Arbor Systems,https://arbor-systems.example.com,Software,Spain,11-50,ESP,ESP-5833,Madrid,Madrid,40.43961,-3.69139
+Petrel Health,https://petrel-health.example.com,Healthcare,Spain,51-200,ESP,ESP-5833,Madrid,Madrid,40.43594,-3.70355
+Teal Cloud,https://teal-cloud.example.com,Software,Spain,1001-5000,ESP,ESP-5833,Madrid,Madrid,40.40862,-3.70659
+Vela Networks,https://vela-networks.example.com,Telecommunications,Spain,51-200,ESP,ESP-5833,Madrid,Madrid,40.42044,-3.71065
+Vela Studios,https://vela-studios.example.com,Media,Spain,11-50,ESP,ESP-5833,Madrid,Madrid,40.42506,-3.71721
+Garnet Hotels,https://garnet-hotels.example.com,Travel,Spain,1-10,ESP,ESP-5809,Barcelona,Barcelona,41.41285,2.15783
+Alder Academy,https://alder-academy.example.com,Education,Spain,11-50,ESP,ESP-5809,Barcelona,Barcelona,41.39748,2.14090
+Copper Cloud,https://copper-cloud.example.com,Software,Spain,501-1000,ESP,ESP-5809,Barcelona,Barcelona,41.39956,2.13687
+Onyx Robotics,https://onyx-robotics.example.com,Manufacturing,Spain,201-500,ESP,ESP-5809,Barcelona,Barcelona,41.38454,2.16460
+Mosaic Data,https://mosaic-data.example.com,Software,Spain,5001-10000,ESP,ESP-5809,Barcelona,Barcelona,41.40942,2.17547
+Flint Components,https://flint-components.example.com,Manufacturing,Spain,11-50,ESP,ESP-5809,Barcelona,Barcelona,41.38787,2.16267
+Halcyon Clinics,https://halcyon-clinics.example.com,Healthcare,Spain,10001+,ESP,ESP-5809,Barcelona,Barcelona,41.38819,2.15349
+Raven Telecom,https://raven-telecom.example.com,Telecommunications,Spain,5001-10000,ESP,ESP-5809,Barcelona,Barcelona,41.37851,2.16274
+Raven Academy,https://raven-academy.example.com,Education,Spain,51-200,ESP,ESP-5809,Barcelona,Barcelona,41.40254,2.16422
+Vela Goods,https://vela-goods.example.com,Retail,Spain,501-1000,ESP,ESP-5809,Barcelona,Barcelona,41.40234,2.14962
+Opal Foods,https://opal-foods.example.com,Food and Beverage,Spain,1-10,ESP,ESP-5809,Barcelona,Barcelona,41.39966,2.13477
+Lantern Labs,https://lantern-labs.example.com,Software,Spain,201-500,ESP,ESP-5809,Barcelona,Barcelona,41.41297,2.16675
+Basalt Labs,https://basalt-labs.example.com,Software,Spain,201-500,ESP,ESP-5809,Barcelona,Barcelona,41.40718,2.17565
+Beacon Consulting,https://beacon-consulting.example.com,Consulting,Spain,201-500,ESP,ESP-5809,Barcelona,Barcelona,41.38821,2.16645
+Linden Studios,https://linden-studios.example.com,Media,Spain,201-500,ESP,ESP-5849,Valencia,Valencia,39.48005,-0.40064
+Cinder Studios,https://cinder-studios.example.com,Media,Spain,501-1000,ESP,ESP-5849,Valencia,Valencia,39.46873,-0.38125
+Brightwater Cloud,https://brightwater-cloud.example.com,Software,Spain,11-50,ESP,ESP-5849,Valencia,Valencia,39.47261,-0.37658
+Brightwater Retail,https://brightwater-retail.example.com,Retail,Spain,51-200,ESP,ESP-5849,Valencia,Valencia,39.47832,-0.36893
+Delta Logistics,https://delta-logistics.example.com,Logistics,Spain,201-500,ESP,ESP-5849,Valencia,Valencia,39.46642,-0.40464
+Hazel Media,https://hazel-media.example.com,Media,Spain,5001-10000,ESP,ESP-5849,Valencia,Valencia,39.46910,-0.40282
+Ridgeway Systems,https://ridgeway-systems.example.com,Software,Spain,201-500,ESP,ESP-5844,Seville,Seville,37.39981,-5.97764
+Lyra Data,https://lyra-data.example.com,Software,Spain,51-200,ESP,ESP-5844,Seville,Seville,37.39362,-5.97900
+Fathom Consulting,https://fathom-consulting.example.com,Consulting,Spain,1001-5000,ESP,ESP-5844,Seville,Seville,37.38806,-6.00012
+Linden Telecom,https://linden-telecom.example.com,Telecommunications,Spain,51-200,ESP,ESP-5844,Seville,Seville,37.38710,-6.00397
+Halcyon Labs,https://halcyon-labs.example.com,Software,Spain,51-200,ESP,ESP-5844,Seville,Seville,37.37201,-5.98073
+Basalt Manufacturing,https://basalt-manufacturing.example.com,Manufacturing,Spain,501-1000,ESP,ESP-5851,Biscay,Bilbao,43.26586,-2.94305
+Tamarind Data,https://tamarind-data.example.com,Software,Spain,10001+,ESP,ESP-5851,Biscay,Bilbao,43.27633,-2.93035
+Larch Foods,https://larch-foods.example.com,Food and Beverage,Spain,51-200,ESP,ESP-5851,Biscay,Bilbao,43.25764,-2.93143
+Lotus Foods,https://lotus-foods.example.com,Food and Beverage,Spain,501-1000,ESP,ESP-5851,Biscay,Bilbao,43.26688,-2.95601
+Quill Telecom,https://quill-telecom.example.com,Telecommunications,Spain,5001-10000,ESP,ESP-5834,Málaga,Málaga,36.73317,-4.45471
+Fern Consulting,https://fern-consulting.example.com,Consulting,Spain,51-200,ESP,ESP-5834,Málaga,Málaga,36.73898,-4.42871
+Anchor Foods,https://anchor-foods.example.com,Food and Beverage,Spain,201-500,ESP,ESP-5834,Málaga,Málaga,36.72388,-4.42876
+Citrus Cloud,https://citrus-cloud.example.com,Software,Spain,1-10,ESP,ESP-5834,Málaga,Málaga,36.72221,-4.45298
+Quill Cloud,https://quill-cloud.example.com,Software,Spain,51-200,ESP,ESP-5853,Zaragoza,Zaragoza,41.64761,-0.87165
+Oakline Components,https://oakline-components.example.com,Manufacturing,Spain,5001-10000,ESP,ESP-5853,Zaragoza,Zaragoza,41.66525,-0.88479
+Wren Insurance,https://wren-insurance.example.com,Insurance,Spain,51-200,ESP,ESP-5853,Zaragoza,Zaragoza,41.65212,-0.87318
+Keystone Media,https://keystone-media.example.com,Media,Spain,1001-5000,ESP,ESP-5833,Madrid,Getafe,40.31519,-3.72539
+Osprey Cloud,https://osprey-cloud.example.com,Software,Spain,501-1000,ESP,ESP-5833,Madrid,Getafe,40.30102,-3.73923
+Zephyr Manufacturing,https://zephyr-manufacturing.example.com,Manufacturing,Spain,201-500,ESP,ESP-5833,Madrid,Getafe,40.30071,-3.73431
+Beacon Insurance,https://beacon-insurance.example.com,Insurance,Spain,1001-5000,ESP,ESP-5833,Madrid,Alcobendas,40.53312,-3.62797
+Raven Consulting,https://raven-consulting.example.com,Consulting,Spain,201-500,ESP,ESP-5833,Madrid,Alcobendas,40.55273,-3.64409
+Pebble Systems,https://pebble-systems.example.com,Software,Spain,201-500,ESP,ESP-5833,Madrid,Alcobendas,40.55479,-3.63288
+Delta Mutual,https://delta-mutual.example.com,Insurance,Spain,51-200,ESP,ESP-5833,Madrid,Alcobendas,40.54179,-3.65283
+Marlin Components,https://marlin-components.example.com,Manufacturing,Portugal,11-50,PRT,PRT-746,Lisbon,Lisbon,38.72009,-9.15035
+Silverline Labs,https://silverline-labs.example.com,Software,Portugal,11-50,PRT,PRT-746,Lisbon,Lisbon,38.71483,-9.13821
+Silverline Power,https://silverline-power.example.com,Energy,Portugal,1001-5000,PRT,PRT-746,Lisbon,Lisbon,38.73838,-9.15862
+Beacon Travel,https://beacon-travel.example.com,Travel,Portugal,501-1000,PRT,PRT-746,Lisbon,Lisbon,38.72822,-9.15176
+Halcyon Academy,https://halcyon-academy.example.com,Education,Portugal,51-200,PRT,PRT-746,Lisbon,Lisbon,38.72387,-9.14119
+Orchid Logistics,https://orchid-logistics.example.com,Logistics,Portugal,1001-5000,PRT,PRT-746,Lisbon,Lisbon,38.71654,-9.13658
+Alder Data,https://alder-data.example.com,Software,Portugal,11-50,PRT,PRT-754,Porto,Porto,41.16867,-8.63039
+Oakline Consulting,https://oakline-consulting.example.com,Consulting,Portugal,5001-10000,PRT,PRT-754,Porto,Porto,41.14214,-8.61836
+Coral Foods,https://coral-foods.example.com,Food and Beverage,Portugal,5001-10000,PRT,PRT-754,Porto,Porto,41.16344,-8.61157
+Lotus Systems,https://lotus-systems.example.com,Software,Portugal,51-200,PRT,PRT-754,Porto,Porto,41.15806,-8.64181
+Umber Robotics,https://umber-robotics.example.com,Manufacturing,France,11-50,FRA,FRA-5333,Paris,Paris,48.87043,2.35996
+Arbor Data,https://arbor-data.example.com,Software,France,201-500,FRA,FRA-5333,Paris,Paris,48.87765,2.35014
+Foxglove Labs,https://foxglove-labs.example.com,Software,France,1-10,FRA,FRA-5333,Paris,Paris,48.87836,2.32675
+Saffron Travel,https://saffron-travel.example.com,Travel,France,51-200,FRA,FRA-5333,Paris,Paris,48.85146,2.34644
+Beacon Data,https://beacon-data.example.com,Software,France,201-500,FRA,FRA-5333,Paris,Paris,48.85563,2.34840
+Lotus Learning,https://lotus-learning.example.com,Education,France,1-10,FRA,FRA-5333,Paris,Paris,48.85115,2.36254
+Citrus Data,https://citrus-data.example.com,Software,France,501-1000,FRA,FRA-5333,Paris,Paris,48.86902,2.33589
+Pilot Ledger,https://pilot-ledger.example.com,Fintech,France,1001-5000,FRA,FRA-5333,Paris,Paris,48.86839,2.35520
+Opal Medical,https://opal-medical.example.com,Healthcare,France,5001-10000,FRA,FRA-5333,Paris,Paris,48.84991,2.35863
+Quill Components,https://quill-components.example.com,Manufacturing,France,10001+,FRA,FRA-5333,Paris,Paris,48.85659,2.33924
+Fathom Manufacturing,https://fathom-manufacturing.example.com,Manufacturing,France,51-200,FRA,FRA-5333,Paris,Paris,48.84965,2.34916
+Maple Advisory,https://maple-advisory.example.com,Consulting,France,501-1000,FRA,FRA-5338,Rhône,Lyon,45.76301,4.85778
+Magnolia Kitchens,https://magnolia-kitchens.example.com,Food and Beverage,France,51-200,FRA,FRA-5338,Rhône,Lyon,45.76226,4.83404
+Sierra Foods,https://sierra-foods.example.com,Food and Beverage,France,11-50,FRA,FRA-5338,Rhône,Lyon,45.76211,4.84568
+Larch Hotels,https://larch-hotels.example.com,Travel,France,51-200,FRA,FRA-5338,Rhône,Lyon,45.77342,4.84319
+Marlin Data,https://marlin-data.example.com,Software,France,201-500,FRA,FRA-5298,Haute-Garonne,Toulouse,43.61399,1.44525
+Linden Hotels,https://linden-hotels.example.com,Travel,France,51-200,FRA,FRA-5298,Haute-Garonne,Toulouse,43.61583,1.45647
+Opal Learning,https://opal-learning.example.com,Education,France,501-1000,FRA,FRA-5298,Haute-Garonne,Toulouse,43.61109,1.45124
+Indigo Data,https://indigo-data.example.com,Software,United Kingdom,1-10,GBR,GBR-greater-london,Greater London,London,51.51312,-0.10321
+Pilot Payments,https://pilot-payments.example.com,Fintech,United Kingdom,501-1000,GBR,GBR-greater-london,Greater London,London,51.53288,-0.11764
+Sparrow Telecom,https://sparrow-telecom.example.com,Telecommunications,United Kingdom,201-500,GBR,GBR-greater-london,Greater London,London,51.51303,-0.10718
+Teal Insurance,https://teal-insurance.example.com,Insurance,United Kingdom,51-200,GBR,GBR-greater-london,Greater London,London,51.51159,-0.12381
+Aster Cargo,https://aster-cargo.example.com,Logistics,United Kingdom,11-50,GBR,GBR-greater-london,Greater London,London,51.51163,-0.11813
+Linden Components,https://linden-components.example.com,Manufacturing,United Kingdom,11-50,GBR,GBR-greater-london,Greater London,London,51.52527,-0.13334
+Solstice Solar,https://solstice-solar.example.com,Energy,United Kingdom,1-10,GBR,GBR-greater-london,Greater London,London,51.52303,-0.12426
+Teal Data,https://teal-data.example.com,Software,United Kingdom,5001-10000,GBR,GBR-greater-london,Greater London,London,51.50596,-0.11277
+Hazel Cargo,https://hazel-cargo.example.com,Logistics,United Kingdom,201-500,GBR,GBR-greater-london,Greater London,London,51.52931,-0.12569
+Prairie Networks,https://prairie-networks.example.com,Telecommunications,United Kingdom,1001-5000,GBR,GBR-greater-london,Greater London,London,51.50896,-0.11944
+Quill Advisory,https://quill-advisory.example.com,Consulting,United Kingdom,201-500,GBR,GBR-greater-london,Greater London,London,51.51395,-0.10893
+Mosaic Mutual,https://mosaic-mutual.example.com,Insurance,United Kingdom,11-50,GBR,GBR-greater-london,Greater London,London,51.52536,-0.10937
+Keystone Networks,https://keystone-networks.example.com,Telecommunications,United Kingdom,10001+,GBR,GBR-north-west,North West,Manchester,53.47414,-2.23211
+Magnolia Cloud,https://magnolia-cloud.example.com,Software,United Kingdom,51-200,GBR,GBR-north-west,North West,Manchester,53.47144,-2.27252
+Quill Data,https://quill-data.example.com,Software,United Kingdom,1-10,GBR,GBR-north-west,North West,Manchester,53.46759,-2.24033
+Silverline Academy,https://silverline-academy.example.com,Education,United Kingdom,11-50,GBR,GBR-north-west,North West,Manchester,53.48098,-2.25677
+Ivory Ledger,https://ivory-ledger.example.com,Fintech,United Kingdom,51-200,GBR,GBR-eastern,Eastern,Edinburgh,55.95183,-3.20399
+Solstice Data,https://solstice-data.example.com,Software,United Kingdom,1-10,GBR,GBR-eastern,Eastern,Edinburgh,55.95456,-3.21936
+Helio Data,https://helio-data.example.com,Software,United Kingdom,1-10,GBR,GBR-eastern,Eastern,Edinburgh,55.95011,-3.19457
+Pearl Medical,https://pearl-medical.example.com,Healthcare,Germany,201-500,DEU,DEU-1599,Berlin,Berlin,52.53138,13.38901
+Nova Cloud,https://nova-cloud.example.com,Software,Germany,201-500,DEU,DEU-1599,Berlin,Berlin,52.51140,13.39323
+Brightwater Labs,https://brightwater-labs.example.com,Software,Germany,51-200,DEU,DEU-1599,Berlin,Berlin,52.53466,13.41287
+Keystone Labs,https://keystone-labs.example.com,Software,Germany,51-200,DEU,DEU-1599,Berlin,Berlin,52.52321,13.41151
+Birch Cloud,https://birch-cloud.example.com,Software,Germany,1001-5000,DEU,DEU-1599,Berlin,Berlin,52.51920,13.39165
+Osprey Travel,https://osprey-travel.example.com,Travel,Germany,51-200,DEU,DEU-1599,Berlin,Berlin,52.53276,13.40984
+Osprey Labs,https://osprey-labs.example.com,Software,Germany,51-200,DEU,DEU-1599,Berlin,Berlin,52.50402,13.41116
+Onyx Cloud,https://onyx-cloud.example.com,Software,Germany,5001-10000,DEU,DEU-1591,Bavaria,Munich,48.13082,11.56105
+Zephyr Advisory,https://zephyr-advisory.example.com,Consulting,Germany,5001-10000,DEU,DEU-1591,Bavaria,Munich,48.13559,11.56680
+Sparrow Systems,https://sparrow-systems.example.com,Software,Germany,10001+,DEU,DEU-1591,Bavaria,Munich,48.13727,11.59097
+Ivory Payments,https://ivory-payments.example.com,Fintech,Germany,51-200,DEU,DEU-1591,Bavaria,Munich,48.13933,11.55360
+Copper Freight,https://copper-freight.example.com,Logistics,Germany,10001+,DEU,DEU-1591,Bavaria,Munich,48.13455,11.59019
+Ridgeway Cloud,https://ridgeway-cloud.example.com,Software,Germany,51-200,DEU,DEU-1591,Bavaria,Munich,48.14711,11.54512
+Zephyr Labs,https://zephyr-labs.example.com,Software,Germany,51-200,DEU,DEU-1578,Hamburg,Hamburg,53.56867,9.97053
+Osprey Academy,https://osprey-academy.example.com,Education,Germany,10001+,DEU,DEU-1578,Hamburg,Hamburg,53.56897,9.96720
+Anchor Payments,https://anchor-payments.example.com,Fintech,Germany,1001-5000,DEU,DEU-1578,Hamburg,Hamburg,53.56500,10.00505
+Copper Health,https://copper-health.example.com,Healthcare,Germany,201-500,DEU,DEU-1578,Hamburg,Hamburg,53.55108,9.97019
+Granite Advisory,https://granite-advisory.example.com,Consulting,Germany,51-200,DEU,DEU-1574,Hesse,Frankfurt,50.12467,8.65714
+Nova Labs,https://nova-labs.example.com,Software,Germany,201-500,DEU,DEU-1574,Hesse,Frankfurt,50.11549,8.67756
+Onyx Networks,https://onyx-networks.example.com,Telecommunications,Germany,201-500,DEU,DEU-1574,Hesse,Frankfurt,50.12429,8.69481
+Jade Systems,https://jade-systems.example.com,Software,Germany,201-500,DEU,DEU-1574,Hesse,Frankfurt,50.11015,8.68290
+Jade Labs,https://jade-labs.example.com,Software,Italy,11-50,ITA,ITA-5450,Milan,Milan,45.48630,9.18357
+Orchid Cloud,https://orchid-cloud.example.com,Software,Italy,10001+,ITA,ITA-5450,Milan,Milan,45.47428,9.18418
+Wren Kitchens,https://wren-kitchens.example.com,Food and Beverage,Italy,11-50,ITA,ITA-5450,Milan,Milan,45.45653,9.17028
+Pearl Kitchens,https://pearl-kitchens.example.com,Food and Beverage,Italy,1-10,ITA,ITA-5450,Milan,Milan,45.46916,9.16128
+Orchid Travel,https://orchid-travel.example.com,Travel,Italy,1001-5000,ITA,ITA-5450,Milan,Milan,45.46532,9.17556
+Jade Energy,https://jade-energy.example.com,Energy,Italy,10001+,ITA,ITA-5450,Milan,Milan,45.45078,9.17782
+Pebble Labs,https://pebble-labs.example.com,Software,Italy,201-500,ITA,ITA-5450,Milan,Milan,45.48653,9.17944
+Osprey Systems,https://osprey-systems.example.com,Software,Italy,51-200,ITA,ITA-5422,Rome,Rome,41.91266,12.50004
+Granite Data,https://granite-data.example.com,Software,Italy,5001-10000,ITA,ITA-5422,Rome,Rome,41.90492,12.49072
+Jade Freight,https://jade-freight.example.com,Logistics,Italy,51-200,ITA,ITA-5422,Rome,Rome,41.90708,12.51367
+Copper Learning,https://copper-learning.example.com,Education,Italy,11-50,ITA,ITA-5422,Rome,Rome,41.91140,12.49985
+Helio Foods,https://helio-foods.example.com,Food and Beverage,Italy,10001+,ITA,ITA-5422,Rome,Rome,41.89371,12.46628
+Onyx Systems,https://onyx-systems.example.com,Software,Italy,501-1000,ITA,ITA-5434,Turin,Turin,45.05938,7.69730
+Umber Ledger,https://umber-ledger.example.com,Fintech,Italy,201-500,ITA,ITA-5434,Turin,Turin,45.05076,7.66689
+Arbor Labs,https://arbor-labs.example.com,Software,Italy,51-200,ITA,ITA-5434,Turin,Turin,45.07315,7.68462
+Lantern Cloud,https://lantern-cloud.example.com,Software,Netherlands,501-1000,NLD,NLD-3486,North Holland,Amsterdam,52.35192,4.88305
+Lantern Academy,https://lantern-academy.example.com,Education,Netherlands,201-500,NLD,NLD-3486,North Holland,Amsterdam,52.35531,4.89363
+Sparrow Cloud,https://sparrow-cloud.example.com,Software,Netherlands,51-200,NLD,NLD-3486,North Holland,Amsterdam,52.38210,4.89891
+Copper Systems,https://copper-systems.example.com,Software,Netherlands,1001-5000,NLD,NLD-3486,North Holland,Amsterdam,52.37861,4.90499
+Aurora Power,https://aurora-power.example.com,Energy,Netherlands,10001+,NLD,NLD-3486,North Holland,Amsterdam,52.38168,4.88100
+Quill Solar,https://quill-solar.example.com,Energy,Netherlands,201-500,NLD,NLD-3485,South Holland,Rotterdam,51.92252,4.44687
+Garnet Systems,https://garnet-systems.example.com,Software,Netherlands,11-50,NLD,NLD-3485,South Holland,Rotterdam,51.92512,4.50049
+Beacon Studios,https://beacon-studios.example.com,Media,Netherlands,11-50,NLD,NLD-3485,South Holland,Rotterdam,51.90679,4.48521
+Anchor Manufacturing,https://anchor-manufacturing.example.com,Manufacturing,Switzerland,201-500,CHE,CHE-176,Zürich,Zurich,47.38100,8.53321
+Maple Energy,https://maple-energy.example.com,Energy,Switzerland,201-500,CHE,CHE-176,Zürich,Zurich,47.36292,8.51346
+Granite Hotels,https://granite-hotels.example.com,Travel,Switzerland,11-50,CHE,CHE-176,Zürich,Zurich,47.36655,8.52361
+Petrel Kitchens,https://petrel-kitchens.example.com,Food and Beverage,Switzerland,10001+,CHE,CHE-176,Zürich,Zurich,47.38896,8.53459
+Vertex Cloud,https://vertex-cloud.example.com,Software,Sweden,11-50,SWE,SWE-194,Stockholm,Stockholm,59.32732,18.01925
+Keystone Travel,https://keystone-travel.example.com,Travel,Sweden,501-1000,SWE,SWE-194,Stockholm,Stockholm,59.31621,18.05792
+Vela Foods,https://vela-foods.example.com,Food and Beverage,Sweden,51-200,SWE,SWE-194,Stockholm,Stockholm,59.33987,18.03776
+Indigo Media,https://indigo-media.example.com,Media,Poland,1-10,POL,POL-3148,Masovian Voivodeship,Warsaw,52.22746,20.99108
+Petrel Components,https://petrel-components.example.com,Manufacturing,Poland,501-1000,POL,POL-3148,Masovian Voivodeship,Warsaw,52.22071,21.01201
+Umber Networks,https://umber-networks.example.com,Telecommunications,Poland,5001-10000,POL,POL-3148,Masovian Voivodeship,Warsaw,52.23703,21.02500
+Petrel Insurance,https://petrel-insurance.example.com,Insurance,Poland,51-200,POL,POL-3148,Masovian Voivodeship,Warsaw,52.22232,21.00792
+Anchor Data,https://anchor-data.example.com,Software,Ireland,51-200,IRL,IRL-5575,Dublin,Dublin,53.32927,-6.27334
+Citrus Academy,https://citrus-academy.example.com,Education,Ireland,11-50,IRL,IRL-5575,Dublin,Dublin,53.35263,-6.25691
+Delta Data,https://delta-data.example.com,Software,Ireland,5001-10000,IRL,IRL-5575,Dublin,Dublin,53.35327,-6.29447
+Quill Consulting,https://quill-consulting.example.com,Consulting,Ireland,5001-10000,IRL,IRL-5575,Dublin,Dublin,53.34413,-6.26953
+Pearl Data,https://pearl-data.example.com,Software,Turkey,5001-10000,TUR,TUR-2265,Istanbul,Istanbul,41.06701,28.97458
+Cinder Data,https://cinder-data.example.com,Software,Turkey,11-50,TUR,TUR-2265,Istanbul,Istanbul,41.07344,28.97768
+Zephyr Systems,https://zephyr-systems.example.com,Software,Turkey,1-10,TUR,TUR-2265,Istanbul,Istanbul,41.06226,29.00304
+Granite Telecom,https://granite-telecom.example.com,Telecommunications,Turkey,1001-5000,TUR,TUR-2265,Istanbul,Istanbul,41.05951,28.96799
+Maple Networks,https://maple-networks.example.com,Telecommunications,Argentina,5001-10000,ARG,ARG-5493,Buenos Aires City,Buenos Aires,-34.60268,-58.38024
+Orchid Networks,https://orchid-networks.example.com,Telecommunications,Argentina,51-200,ARG,ARG-5493,Buenos Aires City,Buenos Aires,-34.59314,-58.38035
+Fathom Academy,https://fathom-academy.example.com,Education,Argentina,10001+,ARG,ARG-5493,Buenos Aires City,Buenos Aires,-34.59378,-58.37980
+Aster Systems,https://aster-systems.example.com,Software,Argentina,11-50,ARG,ARG-5493,Buenos Aires City,Buenos Aires,-34.60631,-58.37473
+Solstice Foods,https://solstice-foods.example.com,Food and Beverage,Argentina,11-50,ARG,ARG-5493,Buenos Aires City,Buenos Aires,-34.60221,-58.38977
+Marlin Health,https://marlin-health.example.com,Healthcare,Argentina,201-500,ARG,ARG-5493,Buenos Aires City,Buenos Aires,-34.61484,-58.38945
+Halcyon Advisory,https://halcyon-advisory.example.com,Consulting,Argentina,10001+,ARG,ARG-5493,Buenos Aires City,Buenos Aires,-34.60268,-58.41018
+Larch Systems,https://larch-systems.example.com,Software,Argentina,201-500,ARG,ARG-5493,Buenos Aires City,Buenos Aires,-34.60000,-58.41527
+Oakline Systems,https://oakline-systems.example.com,Software,Argentina,1001-5000,ARG,ARG-5493,Buenos Aires City,Buenos Aires,-34.59399,-58.39686
+Linden Academy,https://linden-academy.example.com,Education,Argentina,1001-5000,ARG,ARG-5493,Buenos Aires City,Buenos Aires,-34.61855,-58.38878
+Beacon Cloud,https://beacon-cloud.example.com,Software,Argentina,1001-5000,ARG,ARG-5493,Buenos Aires City,Buenos Aires,-34.60401,-58.40754
+Aster Learning,https://aster-learning.example.com,Education,Argentina,51-200,ARG,ARG-1299,Córdoba,Córdoba,-31.41916,-64.18097
+Vela Hotels,https://vela-hotels.example.com,Travel,Argentina,5001-10000,ARG,ARG-1299,Córdoba,Córdoba,-31.41462,-64.20207
+Zephyr Foods,https://zephyr-foods.example.com,Food and Beverage,Argentina,10001+,ARG,ARG-1299,Córdoba,Córdoba,-31.43214,-64.18184
+Fathom Systems,https://fathom-systems.example.com,Software,Argentina,1001-5000,ARG,ARG-1299,Córdoba,Córdoba,-31.42374,-64.18459
+Summit Payments,https://summit-payments.example.com,Fintech,Argentina,1-10,ARG,ARG-1299,Córdoba,Córdoba,-31.40176,-64.18280
+Lyra Travel,https://lyra-travel.example.com,Travel,Argentina,5001-10000,ARG,ARG-1310,Santa Fe,Rosario,-32.95642,-60.68119
+Halcyon Systems,https://halcyon-systems.example.com,Software,Argentina,1001-5000,ARG,ARG-1310,Santa Fe,Rosario,-32.93946,-60.65093
+Garnet Learning,https://garnet-learning.example.com,Education,Argentina,1001-5000,ARG,ARG-1310,Santa Fe,Rosario,-32.93679,-60.65665
+Sierra Cloud,https://sierra-cloud.example.com,Software,Argentina,5001-10000,ARG,ARG-1310,Santa Fe,Rosario,-32.95694,-60.67336
+Helio Freight,https://helio-freight.example.com,Logistics,Argentina,1-10,ARG,ARG-1275,Mendoza,Mendoza,-32.90663,-68.85408
+Brightwater Academy,https://brightwater-academy.example.com,Education,Argentina,51-200,ARG,ARG-1275,Mendoza,Mendoza,-32.89501,-68.86316
+Vertex Kitchens,https://vertex-kitchens.example.com,Food and Beverage,Argentina,1001-5000,ARG,ARG-1275,Mendoza,Mendoza,-32.88669,-68.83632
+Granite Labs,https://granite-labs.example.com,Software,Argentina,51-200,ARG,ARG-1295,Buenos Aires,La Plata,-34.92933,-57.95864
+Citrus Payments,https://citrus-payments.example.com,Fintech,Argentina,11-50,ARG,ARG-1295,Buenos Aires,La Plata,-34.92911,-57.95896
+Copper Solar,https://copper-solar.example.com,Energy,Argentina,11-50,ARG,ARG-1295,Buenos Aires,La Plata,-34.90508,-57.95576
+Lyra Cloud,https://lyra-cloud.example.com,Software,Brazil,1-10,BRA,BRA-1311,São Paulo,São Paulo,-23.55534,-46.63340
+Amber Payments,https://amber-payments.example.com,Fintech,Brazil,51-200,BRA,BRA-1311,São Paulo,São Paulo,-23.54645,-46.65598
+Oakline Media,https://oakline-media.example.com,Media,Brazil,51-200,BRA,BRA-1311,São Paulo,São Paulo,-23.55797,-46.66521
+Summit Media,https://summit-media.example.com,Media,Brazil,5001-10000,BRA,BRA-1311,São Paulo,São Paulo,-23.55648,-46.66140
+Aster Labs,https://aster-labs.example.com,Software,Brazil,51-200,BRA,BRA-1311,São Paulo,São Paulo,-23.55088,-46.65093
+Keystone Mutual,https://keystone-mutual.example.com,Insurance,Brazil,5001-10000,BRA,BRA-1311,São Paulo,São Paulo,-23.57166,-46.63918
+Anchor Networks,https://anchor-networks.example.com,Telecommunications,Brazil,10001+,BRA,BRA-1311,São Paulo,São Paulo,-23.56791,-46.65336
+Cedar Logistics,https://cedar-logistics.example.com,Logistics,Brazil,51-200,BRA,BRA-1311,São Paulo,São Paulo,-23.57378,-46.64255
+Ivory Logistics,https://ivory-logistics.example.com,Logistics,Brazil,51-200,BRA,BRA-1311,São Paulo,São Paulo,-23.54462,-46.66069
+Lantern Systems,https://lantern-systems.example.com,Software,Brazil,5001-10000,BRA,BRA-627,Rio de Janeiro,Rio de Janeiro,-22.92089,-43.19878
+Vela Logistics,https://vela-logistics.example.com,Logistics,Brazil,5001-10000,BRA,BRA-627,Rio de Janeiro,Rio de Janeiro,-22.90352,-43.21471
+Nova Mutual,https://nova-mutual.example.com,Insurance,Brazil,1-10,BRA,BRA-627,Rio de Janeiro,Rio de Janeiro,-22.91003,-43.21789
+Amber Foods,https://amber-foods.example.com,Food and Beverage,Brazil,11-50,BRA,BRA-627,Rio de Janeiro,Rio de Janeiro,-22.89913,-43.21571
+Aster Clinics,https://aster-clinics.example.com,Healthcare,Chile,51-200,CHL,CHL-2698,Santiago,Santiago,-33.43298,-70.63679
+Larch Medical,https://larch-medical.example.com,Healthcare,Chile,501-1000,CHL,CHL-2698,Santiago,Santiago,-33.42942,-70.66476
+Magnolia Foods,https://magnolia-foods.example.com,Food and Beverage,Chile,51-200,CHL,CHL-2698,Santiago,Santiago,-33.44787,-70.65598
+Vertex Travel,https://vertex-travel.example.com,Travel,Chile,5001-10000,CHL,CHL-2698,Santiago,Santiago,-33.42294,-70.65539
+Orchid Clinics,https://orchid-clinics.example.com,Healthcare,Chile,11-50,CHL,CHL-2698,Santiago,Santiago,-33.42154,-70.65338
+Pebble Advisory,https://pebble-advisory.example.com,Consulting,Colombia,11-50,COL,COL-1399,Bogotá,Bogotá,4.65938,-74.07839
+Larch Energy,https://larch-energy.example.com,Energy,Colombia,11-50,COL,COL-1399,Bogotá,Bogotá,4.66295,-74.08350
+Delta Systems,https://delta-systems.example.com,Software,Colombia,10001+,COL,COL-1399,Bogotá,Bogotá,4.62971,-74.09117
+Lantern Ledger,https://lantern-ledger.example.com,Fintech,Colombia,201-500,COL,COL-1399,Bogotá,Bogotá,4.65918,-74.07150
+Topaz Data,https://topaz-data.example.com,Software,Colombia,501-1000,COL,COL-1399,Bogotá,Bogotá,4.63649,-74.07121
+Raven Health,https://raven-health.example.com,Healthcare,Peru,1-10,PER,PER-587,Lima,Lima,-12.05048,-77.02579
+Vela Data,https://vela-data.example.com,Software,Peru,10001+,PER,PER-587,Lima,Lima,-12.07912,-77.03529
+Hazel Cloud,https://hazel-cloud.example.com,Software,Peru,1001-5000,PER,PER-587,Lima,Lima,-12.06790,-77.02710
+Marlin Learning,https://marlin-learning.example.com,Education,Mexico,51-200,MEX,MEX-2727,Mexico,Mexico City,19.42886,-99.13671
+Basalt Cloud,https://basalt-cloud.example.com,Software,Mexico,1001-5000,MEX,MEX-2727,Mexico,Mexico City,19.41258,-99.16687
+Prairie Academy,https://prairie-academy.example.com,Education,Mexico,201-500,MEX,MEX-2727,Mexico,Mexico City,19.43161,-99.17285
+Prairie Studios,https://prairie-studios.example.com,Media,Mexico,51-200,MEX,MEX-2727,Mexico,Mexico City,19.43713,-99.15790
+Beacon Labs,https://beacon-labs.example.com,Software,Mexico,10001+,MEX,MEX-2727,Mexico,Mexico City,19.42536,-99.13827
+Osprey Solar,https://osprey-solar.example.com,Energy,Mexico,51-200,MEX,MEX-2727,Mexico,Mexico City,19.43162,-99.14839
+Ivory Cloud,https://ivory-cloud.example.com,Software,Mexico,5001-10000,MEX,MEX-2727,Mexico,Mexico City,19.43692,-99.14438
+Pebble Studios,https://pebble-studios.example.com,Media,Mexico,11-50,MEX,MEX-2714,Nuevo León,Monterrey,25.66630,-100.29710
+Halcyon Networks,https://halcyon-networks.example.com,Telecommunications,Mexico,1001-5000,MEX,MEX-2714,Nuevo León,Monterrey,25.68909,-100.32173
+Topaz Mutual,https://topaz-mutual.example.com,Insurance,Mexico,501-1000,MEX,MEX-2714,Nuevo León,Monterrey,25.67605,-100.30038
+Raven Studios,https://raven-studios.example.com,Media,United States of America,501-1000,USA,USA-3559,New York,New York,40.74519,-73.98822
+Magnolia Goods,https://magnolia-goods.example.com,Retail,United States of America,501-1000,USA,USA-3559,New York,New York,40.73915,-73.98400
+Brightwater Cargo,https://brightwater-cargo.example.com,Logistics,United States of America,51-200,USA,USA-3559,New York,New York,40.77357,-73.98033
+Indigo Telecom,https://indigo-telecom.example.com,Telecommunications,United States of America,1-10,USA,USA-3559,New York,New York,40.74883,-73.97836
+Quill Labs,https://quill-labs.example.com,Software,United States of America,201-500,USA,USA-3559,New York,New York,40.75733,-73.99004
+Copper Manufacturing,https://copper-manufacturing.example.com,Manufacturing,United States of America,10001+,USA,USA-3559,New York,New York,40.76886,-73.97169
+Pearl Mutual,https://pearl-mutual.example.com,Insurance,United States of America,201-500,USA,USA-3559,New York,New York,40.73834,-73.97958
+Flint Health,https://flint-health.example.com,Healthcare,United States of America,51-200,USA,USA-3559,New York,New York,40.75715,-73.98223
+Linden Learning,https://linden-learning.example.com,Education,United States of America,201-500,USA,USA-3559,New York,New York,40.74646,-73.97354
+Linden Consulting,https://linden-consulting.example.com,Consulting,United States of America,10001+,USA,USA-3559,New York,New York,40.75313,-73.97225
+Wren Advisory,https://wren-advisory.example.com,Consulting,United States of America,10001+,USA,USA-3559,New York,New York,40.75815,-73.97031
+Larch Media,https://larch-media.example.com,Media,United States of America,11-50,USA,USA-3521,California,San Francisco,37.76104,-122.43996
+Orchid Components,https://orchid-components.example.com,Manufacturing,United States of America,51-200,USA,USA-3521,California,San Francisco,37.76255,-122.42840
+Umber Labs,https://umber-labs.example.com,Software,United States of America,11-50,USA,USA-3521,California,San Francisco,37.75612,-122.43051
+Cinder Labs,https://cinder-labs.example.com,Software,United States of America,51-200,USA,USA-3521,California,San Francisco,37.77275,-122.40738
+Keystone Advisory,https://keystone-advisory.example.com,Consulting,United States of America,1001-5000,USA,USA-3521,California,San Francisco,37.78619,-122.43938
+Helio Labs,https://helio-labs.example.com,Software,United States of America,1001-5000,USA,USA-3521,California,San Francisco,37.77207,-122.42954
+Onyx Studios,https://onyx-studios.example.com,Media,United States of America,10001+,USA,USA-3521,California,San Francisco,37.75859,-122.43860
+Lyra Components,https://lyra-components.example.com,Manufacturing,United States of America,51-200,USA,USA-3521,California,San Francisco,37.76566,-122.40533
+Cedar Cloud,https://cedar-cloud.example.com,Software,United States of America,11-50,USA,USA-3536,Texas,Austin,30.26742,-97.76506
+Lyra Media,https://lyra-media.example.com,Media,United States of America,5001-10000,USA,USA-3536,Texas,Austin,30.28260,-97.74150
+Delta Medical,https://delta-medical.example.com,Healthcare,United States of America,1001-5000,USA,USA-3536,Texas,Austin,30.27924,-97.73756
+Ridgeway Telecom,https://ridgeway-telecom.example.com,Telecommunications,United States of America,10001+,USA,USA-3536,Texas,Austin,30.26978,-97.74853
+Crescent Market,https://crescent-market.example.com,Retail,United States of America,10001+,USA,USA-3536,Texas,Austin,30.28467,-97.76021
+Saffron Studios,https://saffron-studios.example.com,Media,United States of America,1-10,USA,USA-3546,Illinois,Chicago,41.87399,-87.65924
+Magnolia Health,https://magnolia-health.example.com,Healthcare,United States of America,51-200,USA,USA-3546,Illinois,Chicago,41.88814,-87.63594
+Brightwater Systems,https://brightwater-systems.example.com,Software,United States of America,51-200,USA,USA-3546,Illinois,Chicago,41.87252,-87.65334
+Wren Power,https://wren-power.example.com,Energy,United States of America,501-1000,USA,USA-3546,Illinois,Chicago,41.87923,-87.66941
+Indigo Solar,https://indigo-solar.example.com,Energy,United States of America,201-500,USA,USA-3546,Illinois,Chicago,41.87595,-87.65784
+Delta Manufacturing,https://delta-manufacturing.example.com,Manufacturing,United States of America,501-1000,USA,USA-3542,Florida,Miami,25.76471,-80.21242
+Cinder Components,https://cinder-components.example.com,Manufacturing,United States of America,51-200,USA,USA-3542,Florida,Miami,25.78023,-80.21679
+Delta Foods,https://delta-foods.example.com,Food and Beverage,United States of America,1001-5000,USA,USA-3542,Florida,Miami,25.76419,-80.22478
+Basalt Goods,https://basalt-goods.example.com,Retail,United States of America,10001+,USA,USA-3542,Florida,Miami,25.78159,-80.20544
+Clearview Telecom,https://clearview-telecom.example.com,Telecommunications,Canada,10001+,CAN,CAN-682,Ontario,Toronto,43.67020,-79.41095
+Alder Power,https://alder-power.example.com,Energy,Canada,51-200,CAN,CAN-682,Ontario,Toronto,43.67965,-79.37844
+Raven Medical,https://raven-medical.example.com,Healthcare,Canada,501-1000,CAN,CAN-682,Ontario,Toronto,43.64658,-79.38949
+Hazel Market,https://hazel-market.example.com,Retail,Canada,51-200,CAN,CAN-682,Ontario,Toronto,43.65133,-79.37322
+Umber Telecom,https://umber-telecom.example.com,Telecommunications,Canada,501-1000,CAN,CAN-682,Ontario,Toronto,43.64643,-79.39670
+Aster Cloud,https://aster-cloud.example.com,Software,United Arab Emirates,51-200,ARE,ARE-350,Emirate of Dubai,Dubai,25.18438,55.29102
+Alder Hotels,https://alder-hotels.example.com,Travel,United Arab Emirates,10001+,ARE,ARE-350,Emirate of Dubai,Dubai,25.18203,55.27338
+Orchid Consulting,https://orchid-consulting.example.com,Consulting,United Arab Emirates,10001+,ARE,ARE-350,Emirate of Dubai,Dubai,25.20400,55.27156
+Fern Labs,https://fern-labs.example.com,Software,United Arab Emirates,201-500,ARE,ARE-350,Emirate of Dubai,Dubai,25.17639,55.28759
+Aurora Networks,https://aurora-networks.example.com,Telecommunications,India,1-10,IND,IND-2446,Karnataka,Bengaluru,12.97721,77.61108
+Sparrow Robotics,https://sparrow-robotics.example.com,Manufacturing,India,5001-10000,IND,IND-2446,Karnataka,Bengaluru,12.97509,77.60459
+Umber Mutual,https://umber-mutual.example.com,Insurance,India,1001-5000,IND,IND-2446,Karnataka,Bengaluru,12.98286,77.59645
+Birch Cargo,https://birch-cargo.example.com,Logistics,India,51-200,IND,IND-2446,Karnataka,Bengaluru,12.96384,77.61164
+Lyra Networks,https://lyra-networks.example.com,Telecommunications,India,501-1000,IND,IND-2446,Karnataka,Bengaluru,12.97584,77.61093
+Summit Data,https://summit-data.example.com,Software,India,51-200,IND,IND-2446,Karnataka,Bengaluru,12.96842,77.60753
+Arbor Foods,https://arbor-foods.example.com,Food and Beverage,India,201-500,IND,IND-2447,Maharashtra,Mumbai,19.07581,72.89316
+Crescent Telecom,https://crescent-telecom.example.com,Telecommunications,India,1001-5000,IND,IND-2447,Maharashtra,Mumbai,19.06617,72.86908
+Opal Clinics,https://opal-clinics.example.com,Healthcare,India,10001+,IND,IND-2447,Maharashtra,Mumbai,19.08813,72.89212
+Alder Insurance,https://alder-insurance.example.com,Insurance,India,201-500,IND,IND-2447,Maharashtra,Mumbai,19.05894,72.87100
+Arbor Robotics,https://arbor-robotics.example.com,Manufacturing,Singapore,10001+,SGP,SGP-4871,Central Singapore Community Development Council,Singapore,1.33043,103.84073
+Zephyr Data,https://zephyr-data.example.com,Software,Singapore,11-50,SGP,SGP-4871,Central Singapore Community Development Council,Singapore,1.31782,103.83782
+Vertex Data,https://vertex-data.example.com,Software,Singapore,11-50,SGP,SGP-4871,Central Singapore Community Development Council,Singapore,1.32123,103.84341
+Pebble Robotics,https://pebble-robotics.example.com,Manufacturing,Singapore,51-200,SGP,SGP-4871,Central Singapore Community Development Council,Singapore,1.30900,103.85142
+Orchid Labs,https://orchid-labs.example.com,Software,Singapore,1001-5000,SGP,SGP-4871,Central Singapore Community Development Council,Singapore,1.31112,103.84122
+Ember Labs,https://ember-labs.example.com,Software,Japan,5001-10000,JPN,JPN-1860,Tokyo,Tokyo,35.67860,139.75112
+Zephyr Capital,https://zephyr-capital.example.com,Fintech,Japan,11-50,JPN,JPN-1860,Tokyo,Tokyo,35.69515,139.73541
+Prairie Energy,https://prairie-energy.example.com,Energy,Japan,501-1000,JPN,JPN-1860,Tokyo,Tokyo,35.68194,139.72163
+Ridgeway Foods,https://ridgeway-foods.example.com,Food and Beverage,Japan,10001+,JPN,JPN-1860,Tokyo,Tokyo,35.67284,139.73887
+Magnolia Advisory,https://magnolia-advisory.example.com,Consulting,Japan,10001+,JPN,JPN-1860,Tokyo,Tokyo,35.67631,139.76290
+Anchor Health,https://anchor-health.example.com,Healthcare,Japan,201-500,JPN,JPN-1860,Tokyo,Tokyo,35.69637,139.73248
+Sierra Labs,https://sierra-labs.example.com,Software,South Korea,501-1000,KOR,KOR-2497,Seoul,Seoul,37.56242,126.97498
+Maple Health,https://maple-health.example.com,Healthcare,South Korea,5001-10000,KOR,KOR-2497,Seoul,Seoul,37.55797,126.97690
+Citrus Solar,https://citrus-solar.example.com,Energy,South Korea,201-500,KOR,KOR-2497,Seoul,Seoul,37.56837,126.97446
+Aster Data,https://aster-data.example.com,Software,South Korea,51-200,KOR,KOR-2497,Seoul,Seoul,37.55789,126.98432
+Thistle Data,https://thistle-data.example.com,Software,Australia,11-50,AUS,AUS-2654,New South Wales,Sydney,-33.89253,151.20697
+Citrus Learning,https://citrus-learning.example.com,Education,Australia,1-10,AUS,AUS-2654,New South Wales,Sydney,-33.87581,151.18433
+Vela Insurance,https://vela-insurance.example.com,Insurance,Australia,5001-10000,AUS,AUS-2654,New South Wales,Sydney,-33.89868,151.19507
+Sparrow Advisory,https://sparrow-advisory.example.com,Consulting,Australia,51-200,AUS,AUS-2654,New South Wales,Sydney,-33.88348,151.21737
+Umber Hotels,https://umber-hotels.example.com,Travel,South Africa,11-50,ZAF,ZAF-1208,Gauteng,Johannesburg,-26.19062,28.03806
+Pilot Power,https://pilot-power.example.com,Energy,South Africa,201-500,ZAF,ZAF-1208,Gauteng,Johannesburg,-26.19597,28.05581
+Aster Market,https://aster-market.example.com,Retail,South Africa,11-50,ZAF,ZAF-1208,Gauteng,Johannesburg,-26.20326,28.04977
+Basalt Studios,https://basalt-studios.example.com,Media,Kenya,1001-5000,KEN,KEN-1196,Nairobi,Nairobi,-1.28777,36.80358
+Summit Consulting,https://summit-consulting.example.com,Consulting,Kenya,51-200,KEN,KEN-1196,Nairobi,Nairobi,-1.27995,36.81524
+Zephyr Retail,https://zephyr-retail.example.com,Retail,Kenya,51-200,KEN,KEN-1196,Nairobi,Nairobi,-1.27467,36.82863
+Fathom Market,https://fathom-market.example.com,Retail,Nigeria,51-200,NGA,NGA-2850,Lagos,Lagos,6.59402,3.35073
+Summit Labs,https://summit-labs.example.com,Software,Nigeria,5001-10000,NGA,NGA-2850,Lagos,Lagos,6.61398,3.34481
+Clearview Medical,https://clearview-medical.example.com,Healthcare,Nigeria,1001-5000,NGA,NGA-2850,Lagos,Lagos,6.61229,3.35463

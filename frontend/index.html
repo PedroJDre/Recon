@@ -10,11 +10,13 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="contacts.css">
   <link rel="stylesheet" href="pipeline.css">
+  <link rel="stylesheet" href="map.css">
 
   <script defer src="js/app.js"></script>
   <script defer src="vendor/echarts.min.js"></script>
   <script defer src="js/charts.js"></script>
   <script defer src="js/dashboard.js"></script>
+  <script defer src="js/map.js"></script>
   <script defer src="js/companies.js"></script>
   <script defer src="vendor/tabulator.min.js"></script>
   <script defer src="js/contacts.js"></script>
@@ -36,6 +38,7 @@
 
       <nav class="navigation" aria-label="Main navigation">
         <a href="#dashboard" data-page="dashboard">Overview</a>
+        <a href="#map" data-page="map">Map</a>
         <a href="#companies" data-page="companies">Companies</a>
         <a href="#contacts" data-page="contacts">Contacts</a>
         <a href="#enrichment" data-page="enrichment">Enrichment</a>
@@ -65,6 +68,10 @@
         <section class="page" id="dashboard">
           <h2>Sales intelligence</h2>
           <p>Business overview and revenue forecasting.</p>
+        </section>
+
+        <section class="page" id="map" hidden>
+          <h2>Map</h2>
         </section>
 
         <section class="page" id="companies" hidden>

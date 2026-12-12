@@ -19,6 +19,11 @@ def test_frontend_assets_are_served():
             "/js/app.js",
             "/js/dashboard.js",
             "/js/contacts.js",
+            "/js/map.js",
+            "/map.css",
+            "/geo/countries.json",
+            "/geo/regions/ESP.json",
+            "/vendor/maplibre-gl.js",
             "/vendor/echarts.min.js",
             "/vendor/tabulator.min.js",
         ]:

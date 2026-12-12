@@ -10,11 +10,6 @@
   margin-bottom: 24px;
 }
 
-.contacts-heading h2 {
-  margin: 4px 0;
-  font-size: 28px;
-  letter-spacing: -0.8px;
-}
 
 .contacts-heading p {
   margin: 4px 0;
@@ -29,7 +24,7 @@
 .primary-button {
   background: var(--primary);
   border-color: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
 }
 
 .primary-button:hover:not(:disabled) {
@@ -37,10 +32,7 @@
 }
 
 .contacts-panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  border-top: 1px solid var(--text);
   overflow: hidden;
 }
 
@@ -48,13 +40,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 20px;
+  padding: 14px 0 18px;
   gap: 12px;
 }
 
 .contacts-table-heading h3 {
   margin: 0 0 3px;
-  font-size: 15px;
+  font-size: 20px;
+  letter-spacing: -0.02em;
 }
 
 .muted {
@@ -63,7 +56,7 @@
 }
 
 .contacts-filters {
-  padding: 0 20px;
+  padding: 0;
 }
 
 .contact-search {
@@ -72,7 +65,7 @@
   flex: 1 1 220px;
   min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: var(--radius);
   background: var(--surface);
 }
 
@@ -91,7 +84,7 @@
 }
 
 #contacts-message:not(:empty) {
-  margin: 12px 20px;
+  margin: 12px 0;
   color: var(--muted);
 }
 
@@ -102,7 +95,7 @@
   border-top: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 #contacts-table .tabulator-header,
@@ -157,7 +150,7 @@
 #contacts-table .tabulator-page.active {
   background: var(--primary);
   border-color: var(--primary);
-  color: white;
+  color: var(--on-primary);
 }
 
 #contacts-table .tabulator-placeholder {
@@ -178,8 +171,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  color: var(--primary);
-  background: rgb(99 102 241 / 12%);
+  background: var(--hover);
   font-size: 11px;
   font-weight: 700;
 }
@@ -198,17 +190,15 @@
 .contact-identity small {
   margin-top: 3px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .contact-status {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 8px;
-  border-radius: 5px;
-  font-size: 11px;
-  font-weight: 550;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .contact-status::before {
@@ -220,17 +210,14 @@
 }
 
 .status-reachable {
-  background: rgb(22 163 74 / 10%);
   color: var(--success);
 }
 
 .status-opted-out {
-  background: rgb(217 119 6 / 12%);
-  color: #b7791f;
+  color: var(--muted);
 }
 
 .status-unavailable {
-  background: var(--surface-alt);
   color: var(--muted);
 }
 
@@ -245,7 +232,7 @@
   border-color: transparent;
   background: transparent;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .row-action-danger {
@@ -278,8 +265,7 @@
 }
 
 .contact-drawer::backdrop {
-  background: rgb(15 23 42 / 40%);
-  backdrop-filter: blur(2px);
+  background: rgb(0 0 0 / 55%);
 }
 
 @keyframes drawer-enter {
@@ -359,7 +345,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-left: 4px solid var(--success);
-  border-radius: 9px;
+  border-radius: var(--radius);
   box-shadow: 0 12px 35px rgb(0 0 0 / 15%);
   animation: toast-enter 180ms ease-out;
 }

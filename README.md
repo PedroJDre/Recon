@@ -29,6 +29,8 @@ revenue from its stage in the pipeline.
 5. `pipeline` (#5): deal values, stages, history, conversion rates and expected revenue.
 6. `sourcing` (#6): data sources, and a sync job that brings in company and contact data.
 7. `users` (#7): who uses the application, and which data belongs to whom.
+8. `territory`: where each company's office is, and the figures behind the map.
+9. `campaigns`: one draft per person in an area of the map. It does not send emails.
 
 **Cross-module feature:** a dashboard that combines company count, reachable
 contacts, top fit scores, pipeline stages and expected revenue.
@@ -56,6 +58,10 @@ flowchart LR
         enrichment --> contacts
         outreach --> contacts
         pipeline -.->|contact_id| contacts
+        territory --> companies
+        territory --> contacts
+        campaigns --> territory
+        campaigns --> outreach
         users
     end
     M --> DB[("SQLite database")]
@@ -99,6 +105,14 @@ are created automatically on startup.
 - Health check: http://127.0.0.1:8000/api/health
 
 Use Swagger UI to create and list records through the module endpoints.
+
+To fill the map with fictional companies and contacts from 29 countries:
+
+```bash
+uv run python -m recon.territory.seed
+```
+
+It can run again safely: it only adds what is missing.
 
 To stop the application, press `Ctrl+C`.
 
@@ -173,6 +187,23 @@ Deployment procedure:
 7. Set API_UPSTREAM to the public API HTTPS origin without a trailing slash.
 8. Verify the frontend, proxied API, OpenAPI and dashboard.
 9. Record the deployed image tags and public URLs.
+
+A merge into main publishes new images, but the Container Apps keep running the
+old ones until each is updated. Update the API first and then the web app:
+
+```bash
+az containerapp update -n recon-app -g <resource-group> \
+  --image acrreconlucrezia.azurecr.io/recon-app:<commit-sha>
+az containerapp update -n recon-web -g <resource-group> \
+  --image acrreconlucrezia.azurecr.io/recon-web:<commit-sha>
+```
+
+New tables are created when the API starts. To load the fictional map data:
+
+```bash
+az containerapp exec -n recon-app -g <resource-group> \
+  --command "uv run --no-sync python -m recon.territory.seed"
+```
 
 Use managed identity for registry access where permissions
 are available. Otherwise, configure registry credentials
@@ -519,6 +550,15 @@ questions about it.
 Prompts, summarised: guide me step by step in simple Spanish and explain
 everything; review my work before the next step; fix my errors; then, write the
 remaining pipeline tasks and open each pull request.
+
+The map was an idea of the team. Pedro asked Claude Code to build all of it: the
+`territory` and `campaigns` modules, their tests, the map page and its design, the
+fictional data, and bulk drafts in `outreach`. Claude Code also proposed the
+technical choices (a separate table for locations, MapLibre, Natural Earth and
+OpenFreeMap) and tested the page in a browser. Prompts, summarised: a world map to
+choose a country, province and city and target campaigns there with exact lead
+locations; build it like a professional front-end developer and web designer; keep
+the Azure deployment in mind.
 
 
 ### Pau - Milestone 4 infrastructure

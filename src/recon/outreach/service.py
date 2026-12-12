@@ -175,6 +175,39 @@ def create_draft(db: Session, data: NewDraft) -> DraftRow:
     )
 
 
+def create_drafts(
+    db: Session, template_id: int, contact_ids: list[int], sender_name: str
+) -> list[DraftRow]:
+    """Write one draft per contact, skipping the ones who opted out.
+
+    The drafts are not committed: the caller saves them with its own records.
+    """
+    template = get_template(db, template_id)
+    wanted = set(contact_ids)
+    companies = {co.id: co.name for co in companies_service.list_companies(db)}
+    drafts = []
+    for contact in contacts_service.list_contacts(db):
+        if contact.id not in wanted or contact.opted_out:
+            continue
+        values = {
+            "first_name": contact.first_name,
+            "last_name": contact.last_name,
+            "job_title": contact.job_title,
+            "company_name": companies[contact.company_id],
+            "sender_name": sender_name,
+        }
+        drafts.append(
+            DraftRow(
+                template_id=template.id,
+                contact_id=contact.id,
+                sender_name=sender_name,
+                subject=render_text(template.subject, values),
+                body=render_text(template.body, values),
+            )
+        )
+    return repository.add_drafts(db, drafts)
+
+
 def list_drafts(
     db: Session,
     skip: int = 0,

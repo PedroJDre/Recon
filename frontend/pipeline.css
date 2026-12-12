@@ -1,10 +1,6 @@
 /* Pipeline board: one column per stage, one card per deal. */
 
-.pipeline-rates {
-  margin: 0 0 18px;
-  color: var(--muted);
-  font-size: 13px;
-}
+#pipeline .funnel { margin-bottom: 44px; }
 
 .pipeline-message:empty { display: none; }
 
@@ -21,12 +17,11 @@
   min-height: 260px;
   padding: 12px;
   background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-top: 2px solid var(--text);
 }
 
 .pipeline-column.drop-target {
-  border-color: var(--primary);
+  border-color: var(--accent);
   background: var(--hover);
 }
 
@@ -59,8 +54,7 @@
   padding: 12px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: var(--shadow);
+  border-radius: var(--radius);
   cursor: grab;
 }
 
@@ -71,10 +65,7 @@
   font-size: 12px;
 }
 
-.pipeline-value {
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
+.pipeline-value { font-weight: 600; }
 
 .pipeline-actions {
   display: flex;

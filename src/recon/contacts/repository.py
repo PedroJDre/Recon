@@ -26,6 +26,10 @@ def update_contact(session: Session, contact: ContactRow) -> ContactRow:
     return contact
 
 
+def list_erased(session: Session) -> set[str]:
+    return set(session.scalars(select(ErasedContactRow.email_hash)))
+
+
 def is_erased(session: Session, email_hash: str) -> bool:
     return session.get(ErasedContactRow, email_hash) is not None
 

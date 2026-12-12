@@ -7,7 +7,7 @@
     const css = getComputedStyle(document.documentElement);
 
     return {
-      primary: css.getPropertyValue("--primary").trim(),
+      bar: css.getPropertyValue("--text").trim(),
       text: css.getPropertyValue("--text").trim(),
       muted: css.getPropertyValue("--muted").trim(),
       border: css.getPropertyValue("--border").trim(),
@@ -48,7 +48,7 @@
       backgroundColor: "transparent",
       animationDuration: 600,
       textStyle: {
-        fontFamily: "Inter, system-ui, sans-serif",
+        fontFamily: "Schibsted Grotesk, Helvetica, Arial, sans-serif",
         color: colors.text,
       },
       ...entry.buildOptions(colors),
@@ -57,63 +57,9 @@
     entry.chart.resize();
   }
 
-  function pipeline(container, stages) {
-    return render(container, (colors) => ({
-      color: [colors.primary],
-
-      tooltip: {
-        trigger: "item",
-        renderMode: "richText",
-        formatter: (item) =>
-          `${item.name}\n${item.value} opportunities\n${item.data.money}`,
-      },
-
-      grid: {
-        top: 20,
-        left: 36,
-        right: 16,
-        bottom: 45,
-      },
-
-      xAxis: {
-        type: "category",
-        data: stages.map((stage) => stage.label),
-        axisLabel: { color: colors.muted },
-        axisTick: { show: false },
-        axisLine: { lineStyle: { color: colors.border } },
-      },
-
-      yAxis: {
-        type: "value",
-        minInterval: 1,
-        axisLabel: { color: colors.muted },
-        splitLine: {
-          lineStyle: { color: colors.border, type: "dashed" },
-        },
-      },
-
-      series: [{
-        type: "bar",
-        barMaxWidth: 48,
-        data: stages.map((stage) => ({
-          value: stage.count,
-          money: stage.money,
-        })),
-        itemStyle: {
-          borderRadius: [6, 6, 0, 0],
-        },
-        label: {
-          show: true,
-          position: "top",
-          color: colors.text,
-        },
-      }],
-    }));
-  }
-
   function industries(container, industries) {
     return render(container, (colors) => ({
-      color: [colors.primary],
+      color: [colors.bar],
 
       tooltip: {
         trigger: "item",
@@ -131,7 +77,7 @@
         type: "value",
         minInterval: 1,
         splitLine: {
-          lineStyle: { color: colors.border, type: "dashed" },
+          lineStyle: { color: colors.border },
         },
         axisLabel: { color: colors.muted },
       },
@@ -153,7 +99,6 @@
         type: "bar",
         barMaxWidth: 20,
         data: industries.map(([, count]) => count),
-        itemStyle: { borderRadius: [0, 5, 5, 0] },
         label: {
           show: true,
           position: "right",
@@ -187,5 +132,5 @@
     attributeFilter: ["data-theme"],
   });
 
-  window.ReconCharts = { pipeline, industries };
+  window.ReconCharts = { industries };
 })();

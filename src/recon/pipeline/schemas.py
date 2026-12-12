@@ -50,4 +50,5 @@ class PipelineMetrics(BaseModel):
     pipeline_value: Decimal
     expected_revenue: Decimal
     by_stage: dict[Stage, StageSummary]
+    reached: dict[Stage, int]
     conversion_rates: dict[str, float | None]

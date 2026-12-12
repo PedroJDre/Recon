@@ -19,3 +19,15 @@ class ContactScore(BaseModel):
     contact_id: int
     score: int
     reasons: list[str]
+
+
+class RankedContact(ContactScore):
+    name: str
+    job_title: str
+    company: str
+
+
+class ScoreSummary(BaseModel):
+    contacts: int
+    average: float | None
+    best: list[RankedContact]

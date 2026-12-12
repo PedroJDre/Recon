@@ -9,25 +9,17 @@
   // Same limit as MAX_RECIPIENTS in campaigns/service.py.
   const MAX_RECIPIENTS = 500;
 
-  const THEMES = {
-    light: {
-      ocean: "#d3ddec", land: "#f7f8fb", border: "#b3bfd1",
-      ramp: ["#dfe0fb", "#8b8ee6", "#3b3da6"], outline: "#24267f",
-      road: "#d5dbe6", building: "#e9ecf3", park: "#e2eee5",
-      text: "#182133", halo: "#ffffff", pin: "#f2711c", pinEdge: "#ffffff",
-      sky: "#c9d6f3", glow: 0.35,
-    },
-    dark: {
-      ocean: "#0b1322", land: "#1c2637", border: "#3a4960",
-      ramp: ["#2b3169", "#5a60c9", "#aeb2ff"], outline: "#e6eaf2",
-      road: "#33415a", building: "#232f43", park: "#1b3030",
-      text: "#eef1f8", halo: "#0b1322", pin: "#ff9a4d", pinEdge: "#141c2b",
-      sky: "#1a2a52", glow: 0.8,
-    },
+  // The map is always the Earth at night, so that the leads are its lights.
+  const COLORS = {
+    ocean: "#08080a", land: "#1c1c1f", border: "#4a4a50", grid: "#27272b",
+    ramp: ["#2a2a2e", "#48484e", "#76767e"], outline: "#ffffff",
+    road: "#3b3b41", building: "#37373d", park: "#1f2421",
+    text: "#f5f5f5", halo: "#08080a", pin: "#ff5a0a", core: "#ffd2b8",
   };
 
   // The place being looked at. Null means "everywhere".
-  let place = { country: null, region: null, city: null };
+  const WORLD = { country: null, region: null, city: null, circle: null };
+  let place = WORLD;
   let filters = { industry: "", size_range: "", job_title: "" };
   let data = null;
   let countries = null;
@@ -37,6 +29,10 @@
   let mapReady = false;
   let started = false;
   let placing = null; // Set while the user chooses where an office is.
+  let spinning = false;
+  let drawing = null; // Set while the user draws a circle.
+  let ignoreClicksUntil = 0;
+  const answers = new Map(); // Recent answers, so going back is instant.
   let latestLoad = 0;
   let shownCountry = null; // Country whose regions are drawn.
   let pickedRegion = null;
@@ -92,6 +88,7 @@
       country_code: place.country?.code,
       region_code: place.region?.code,
       city: place.city,
+      ...place.circle,
       ...filters,
     };
     return Object.fromEntries(
@@ -100,7 +97,22 @@
   }
 
   function placeName() {
+    if (place.circle) return circleName(place.circle);
     return place.city || place.region?.name || place.country?.name || "World";
+  }
+
+  const kilometres = (km) =>
+    km.toLocaleString("en-US", { maximumFractionDigits: 0 }) + " km";
+
+  // The server names the circle after the nearest city with leads.
+  function circleName(circle) {
+    const around = circle === data?.circle && data.place.split(" around ")[1];
+    return kilometres(circle.radius_km) + (around ? " around " + around : " circle");
+  }
+
+  function showTitle() {
+    heading.textContent = placeName();
+    heading.classList.toggle("is-long", heading.textContent.length > 16);
   }
 
   // The boundary files are static: each country's regions load when needed.
@@ -183,10 +195,45 @@
     el("i", { class: "map-legend-ramp" }),
     el("span", {}, "More"),
     el("i", { class: "map-legend-pin" }),
-    el("span", {}, "Office")
+    el("span", {}, "Leads")
+  );
+  const searchInput = el("input", {
+    type: "search", maxLength: 100, autocomplete: "off",
+    placeholder: "Find a country, city or company",
+    role: "combobox", "aria-label": "Find a country, city or company",
+    "aria-expanded": "false", "aria-controls": "map-found",
+    "aria-autocomplete": "list",
+  });
+  const found = el("div", {
+    class: "map-found", id: "map-found", role: "listbox", hidden: true,
+    "aria-label": "Search results",
+  });
+  const circleButton = el(
+    "button",
+    { type: "button", class: "map-tool", "aria-pressed": "false" },
+    "Draw a circle"
+  );
+  const tools = el(
+    "div", { class: "map-tools" },
+    el("div", { class: "map-search" }, searchInput, found), circleButton
+  );
+  const funnel = window.ReconFunnel.create();
+  const funnelTitle = el("h3");
+  const simulate = el("button", { type: "button", hidden: true }, "Simulate replies");
+  const allDeals = el(
+    "button", { type: "button", hidden: true, onclick: () => followCampaign(null) },
+    "All campaigns"
+  );
+  const funnelNote = el("p", { role: "status" });
+  const funnelBand = el(
+    "section", { class: "map-funnel", hidden: true, "aria-label": "Sales funnel" },
+    el("header", {}, funnelTitle, funnelNote, allDeals, simulate),
+    funnel.element
   );
   const stage = el(
-    "div", { class: "map-stage" }, canvas, legend, tooltip, notice
+    "div", { class: "map-stage" },
+    el("div", { class: "map-view" }, canvas, tools, legend, tooltip, notice),
+    funnelBand
   );
   root.replaceChildren(panel, stage);
 
@@ -234,8 +281,24 @@
     el("label", { class: "map-filter-wide" }, "Job title", title)
   );
 
+  // The slider moves in powers of ten: precise for short distances.
+  const radius = el("input", {
+    type: "range", min: 0, max: 3.5, step: 0.01,
+    oninput: () => {
+      const radius_km = Math.max(1, Math.round(10 ** Number(radius.value)));
+      place = { ...WORLD, circle: { ...place.circle, radius_km } };
+      showTitle();
+      drawCircle(place.circle);
+      clearTimeout(typing);
+      typing = setTimeout(() => go(place), 250);
+    },
+  });
+  const radiusField = el(
+    "label", { class: "map-radius", hidden: true }, "Distance", radius
+  );
+
   const browse = [
-    el("header", { class: "map-header" }, crumbs, heading, summary),
+    el("header", { class: "map-header" }, crumbs, heading, summary, radiusField),
     filterBar,
     error,
     results,
@@ -265,12 +328,12 @@
 
   function renderCrumbs() {
     const steps = [
-      ["World", { country: null, region: null, city: null }],
-      place.country &&
-        [place.country.name, { country: place.country, region: null, city: null }],
+      ["World", WORLD],
+      place.country && [place.country.name, { ...WORLD, country: place.country }],
       place.region && [place.region.name, { ...place, city: null }],
     ].filter(Boolean);
-    const depth = place.city ? 3 : place.region ? 2 : place.country ? 1 : 0;
+    const depth = place.city ? 3 : place.region ? 2
+      : place.country || place.circle ? 1 : 0;
     crumbs.hidden = depth === 0;
     crumbs.replaceChildren(
       ...steps.slice(0, depth).map(([name, target]) =>
@@ -324,7 +387,19 @@
     );
   }
 
-  function listSection(name, rows) {
+  function leadRow(lead) {
+    return el(
+      "button",
+      { type: "button", class: "map-row", onclick: () => openCompany(lead.company_id) },
+      el("span", { class: "map-row-name" }, lead.name),
+      el(
+        "span", { class: "map-row-note" }, lead.job_title + ", " + lead.company
+      ),
+      el("span", { class: "map-score" }, String(lead.score))
+    );
+  }
+
+  function listSection(name, rows, measure = "Contacts") {
     return el(
       "section",
       {},
@@ -332,7 +407,7 @@
         "header",
         { class: "map-list-heading" },
         el("h3", {}, name),
-        el("span", {}, "Contacts")
+        el("span", {}, measure)
       ),
       ...rows
     );
@@ -355,7 +430,7 @@
       return el(
         "div",
         { class: "map-empty" },
-        el("p", {}, "No company in " + placeName() + " matches these filters."),
+        el("p", {}, "No company here matches these filters."),
         el("button", { type: "button", onclick: clearFilters }, "Clear filters")
       );
     }
@@ -365,13 +440,13 @@
     return el(
       "div",
       { class: "map-empty" },
-      el("p", {}, "No companies in " + placeName() + " yet. " + hint)
+      el("p", {}, "No companies here yet. " + hint)
     );
   }
 
   function renderBrowse() {
     renderCrumbs();
-    heading.textContent = placeName();
+    showTitle();
     summary.textContent =
       plural(data.contacts, "contact", "contacts") + " at " +
       plural(data.companies, "company", "companies") + ". " +
@@ -382,8 +457,15 @@
     fillOptions(size.select, data.size_ranges);
     size.select.value = filters.size_range;
 
+    radiusField.hidden = !place.circle;
+    if (place.circle) radius.value = Math.log10(place.circle.radius_km);
+
     const sections = [];
     if (data.companies === 0) sections.push(emptyState());
+    if (data.best.length) {
+      const rows = data.best.slice(0, 3).map(leadRow);
+      sections.push(listSection("Best leads", rows, "Fit score"));
+    }
     if (data.areas.length) {
       const name = place.region ? "Cities" : place.country ? "Regions" : "Countries";
       const largest = data.areas[0].contacts;
@@ -391,7 +473,7 @@
         listSection(name, data.areas.map((area) => areaRow(area, largest)))
       );
     }
-    if (place.region && data.pins.length) {
+    if ((place.region || place.circle) && data.pins.length) {
       const pins = [...data.pins].sort((a, b) => a.name.localeCompare(b.name));
       sections.push(listSection("Companies", pins.map(companyRow)));
     }
@@ -425,9 +507,14 @@
     selectPin(null);
   }
 
-  function backButton(label = "Back to " + placeName()) {
+  function backButton() {
+    const goBack = () => {
+      showBrowse();
+      showPlace();
+    };
     return el(
-      "button", { type: "button", class: "map-back", onclick: showBrowse }, label
+      "button", { type: "button", class: "map-back", onclick: goBack },
+      "Back to " + placeName()
     );
   }
 
@@ -505,16 +592,17 @@
     name.focus({ preventScroll: true });
     selectPin(company.id);
     if (mapReady) {
-      map.flyTo({
-        center: [location.longitude, location.latitude],
-        zoom: Math.max(map.getZoom(), 14),
-      });
+      const center = [location.longitude, location.latitude];
+      map.getSource("beacon").setData(circleShape(center, 0.012, 24));
+      map.flyTo({ center, zoom: 16.2, pitch: 60, bearing: -25, speed: 1.6 });
     }
   }
 
   // ------------------------------------------- Panel: placing a company
 
   function stopPlacing() {
+    stopDrawing();
+    if (mapReady) map.getSource("beacon").setData(empty);
     placing?.marker?.remove();
     placing = null;
     canvas.classList.remove("is-placing");
@@ -578,8 +666,9 @@
               API + "/companies/" + select.value + "/location", "PUT",
               { ...current.location, city: city.value, address: address.value || null }
             );
-            showBrowse();
+            answers.clear();
             go({
+              ...WORLD,
               country: { code: saved.country_code, name: saved.country },
               region: { code: saved.region_code, name: saved.region },
               city: saved.city,
@@ -639,7 +728,7 @@
       latitude: Number(lat.toFixed(6)),
       longitude: Number(longitude.toFixed(6)),
     };
-    current.marker ??= new maplibregl.Marker({ color: colors().pin });
+    current.marker ??= new maplibregl.Marker({ color: COLORS.pin });
     current.marker.setLngLat([lng, lat]).addTo(map);
     current.onPoint(
       region === country
@@ -653,6 +742,67 @@
   // ------------------------------------------------------------- Campaigns
 
   const campaignList = el("section", { class: "map-campaigns", hidden: true });
+
+  // ---------------------------------------------------------------- Funnel
+
+  let followed = null; // The campaign in the funnel, or null for every deal.
+  let simulating = null;
+
+  async function refreshFunnel() {
+    const campaign = followed;
+    const path = campaign
+      ? "/api/campaigns/" + campaign.id + "/funnel" : "/api/pipeline/metrics";
+    try {
+      const { reached } = await request(path);
+      if (campaign !== followed) return;
+      funnelBand.hidden = !campaign && reached.new === 0;
+      funnel.update(reached);
+    } catch (problem) {
+      showError(problem.message);
+    }
+  }
+
+  function followCampaign(campaign) {
+    followed = campaign;
+    stopSimulation();
+    funnelTitle.textContent = campaign ? campaign.name : "All campaigns and deals";
+    simulate.hidden = allDeals.hidden = !campaign;
+    refreshFunnel();
+  }
+
+  function stopSimulation(note = "") {
+    clearTimeout(simulating);
+    simulating = null;
+    simulate.textContent = "Simulate replies";
+    funnelNote.textContent = note;
+  }
+
+  // For demos: no email is sent, so the answers have to be invented.
+  async function simulateReplies() {
+    const campaign = followed;
+    const path = "/api/campaigns/" + campaign.id + "/simulate";
+    try {
+      const { reached, moved } = await request(path, "POST");
+      if (campaign !== followed || !simulating) return;
+      funnel.update(reached);
+      if (moved) simulating = setTimeout(simulateReplies, 1100);
+      else stopSimulation("Simulation finished. No email was sent.");
+    } catch (problem) {
+      stopSimulation(problem.message);
+    }
+  }
+
+  simulate.addEventListener("click", () => {
+    if (simulating) {
+      stopSimulation();
+      return;
+    }
+    simulate.textContent = "Stop";
+    funnelNote.textContent = "Simulated replies. No email is sent.";
+    simulating = setTimeout(simulateReplies);
+  });
+
+  // ------------------------------------------------------------- Campaigns
 
   async function loadCampaigns() {
     let campaigns;
@@ -675,10 +825,14 @@
           "button",
           {
             type: "button", class: "map-row",
-            onclick: () => showCampaignArea(campaign),
+            onclick: () => {
+              followCampaign(campaign);
+              showCampaignArea(campaign);
+            },
           },
           el("span", { class: "map-row-name" }, campaign.name),
-          el("span", { class: "map-row-note" }, campaign.place),
+          el("span", { class: "map-row-note" },
+            campaign.place === campaign.name ? "" : campaign.place),
           el("span", { class: "map-row-count" }, String(campaign.drafts))
         )
       )
@@ -689,7 +843,11 @@
     try {
       const find = (file, code) =>
         toPlace(file.features.find((f) => f.properties.code === code));
-      const target = { country: null, region: null, city: saved.city };
+      const target = { ...WORLD, city: saved.city };
+      if (saved.radius_km) {
+        const { latitude, longitude, radius_km } = saved;
+        target.circle = { latitude, longitude, radius_km };
+      }
       if (saved.country_code) {
         target.country = find(await loadCountries(), saved.country_code);
       }
@@ -738,7 +896,7 @@
     const people = plural(data.reachable, "person", "people");
     const saved = audience();
     const titleText = el(
-      "h2", { id: "campaign-title" }, "New campaign in " + placeName()
+      "h2", { id: "campaign-title" }, "New campaign: " + placeName()
     );
     const close = el(
       "button", { type: "button", onclick: () => dialog.close() }, "Cancel"
@@ -790,6 +948,9 @@
       body.textContent = chosen.body;
     };
     preview();
+    const value = el("input", {
+      type: "number", required: true, min: 0, max: 9999999, step: "0.01", value: 1000,
+    });
     const problemText = el("p", { class: "map-error", role: "alert", hidden: true });
     const create = el(
       "button", { type: "submit", class: "map-primary" },
@@ -808,8 +969,10 @@
               template_id: Number(template.value),
               sender_name: sender.value,
               audience: saved,
+              deal_value: value.value,
             });
             showCreated(campaign);
+            followCampaign(campaign);
             loadCampaigns();
           } catch (problem) {
             problemText.textContent = problem.message;
@@ -822,11 +985,12 @@
       el(
         "p", {},
         "Writes a personal draft for " + people + filterText() +
-          ". Nothing is sent."
+          " and adds them to the pipeline. Nothing is sent."
       ),
       el("label", {}, "Campaign name", name),
       el("label", {}, "Sender", sender),
       el("label", {}, "Template", template),
+      el("label", {}, "Expected value of each deal, in euros", value),
       el("blockquote", {}, subject, body),
       problemText,
       el("footer", {}, close, create)
@@ -842,7 +1006,8 @@
       el(
         "p", {},
         plural(campaign.drafts, "draft", "drafts") + " for " + campaign.place +
-          " are ready to review in Outreach. Nothing has been sent."
+          " are ready to review in Outreach, and the people are in the funnel. " +
+          "Nothing has been sent."
       ),
       el(
         "footer", {},
@@ -870,46 +1035,262 @@
 
   function enter(area) {
     const next = { code: area.code, name: area.name };
-    if (!place.country) go({ country: next, region: null, city: null });
+    if (!place.country) go({ ...WORLD, country: next });
     else if (!place.region) go({ ...place, region: next });
     else go({ ...place, city: area.name });
   }
 
   async function go(target) {
+    stopSpin();
     place = target;
     if (panel.firstChild !== browse[0]) showBrowse();
     results.scrollTop = 0;
-    await Promise.all([load(), showPlace()]);
-    // A city has no boundary of its own: frame its offices instead.
-    if (place === target && place.city) flyToPins();
+    renderCrumbs();
+    showTitle();
+    // A city has no boundary of its own: its offices are framed once loaded.
+    const loaded = load();
+    if (target.city) await loaded;
+    if (place === target) await Promise.all([loaded, showPlace()]);
   }
 
   async function load() {
     const current = ++latestLoad;
+    const { circle } = place;
+    const query = String(new URLSearchParams(audience()));
+    results.setAttribute("aria-busy", "true");
+    launch.disabled = true;
     try {
-      const query = new URLSearchParams(audience());
-      const result = await request(API + "/?" + query);
+      const result = answers.get(query) || await request(API + "/?" + query);
+      answers.set(query, result);
       if (current !== latestLoad) return;
-      data = result;
+      data = { ...result, circle };
       showError("");
       renderBrowse();
       paintData();
     } catch (problem) {
       if (current === latestLoad) showError(problem.message);
+    } finally {
+      if (current === latestLoad) results.removeAttribute("aria-busy");
     }
   }
 
-  // ------------------------------------------------------------------- Map
+  // ---------------------------------------------------------------- Search
 
-  function colors() {
-    return THEMES[document.documentElement.dataset.theme] || THEMES.light;
+  let matches = [];
+  let activeMatch = -1;
+  let latestSearch = 0;
+  let searchedText = "";
+  let searching;
+
+  function closeSearch() {
+    latestSearch += 1;
+    found.hidden = true;
+    searchInput.setAttribute("aria-expanded", "false");
+    searchInput.removeAttribute("aria-activedescendant");
   }
+
+  function setActiveMatch(index) {
+    activeMatch = index;
+    [...found.children].forEach((row, i) => {
+      row.setAttribute("aria-selected", String(i === index));
+    });
+    if (index >= 0) {
+      searchInput.setAttribute("aria-activedescendant", "map-found-" + index);
+    }
+  }
+
+  async function chooseMatch(match) {
+    closeSearch();
+    searchInput.value = "";
+    await go({
+      ...WORLD,
+      country: { code: match.country_code, name: match.country },
+      region: match.region_code && { code: match.region_code, name: match.region },
+      city: match.city,
+    });
+    if (match.company_id) openCompany(match.company_id);
+  }
+
+  async function search() {
+    const text = searchInput.value.trim();
+    searchedText = text;
+    const current = ++latestSearch;
+    if (!text) {
+      closeSearch();
+      return;
+    }
+    let rows;
+    try {
+      matches = await request(API + "/search?q=" + encodeURIComponent(text));
+      rows = matches.map((match, index) =>
+        el(
+          "div",
+          {
+            id: "map-found-" + index, role: "option",
+            // Before the input loses focus and the list closes.
+            onmousedown: (event) => {
+              event.preventDefault();
+              chooseMatch(match);
+            },
+            onmouseenter: () => setActiveMatch(index),
+          },
+          el("strong", {}, match.name),
+          el("span", {}, match.detail)
+        )
+      );
+    } catch (problem) {
+      matches = [];
+      rows = [el("p", {}, problem.message)];
+    }
+    if (current !== latestSearch) return;
+    if (!rows.length) rows = [el("p", {}, "Nothing on the map has that name.")];
+    found.replaceChildren(...rows);
+    found.hidden = false;
+    searchInput.setAttribute("aria-expanded", "true");
+    setActiveMatch(matches.length ? 0 : -1);
+  }
+
+  searchInput.addEventListener("input", () => {
+    clearTimeout(searching);
+    searching = setTimeout(search, 180);
+  });
+  searchInput.addEventListener("blur", closeSearch);
+  searchInput.addEventListener("keydown", async (event) => {
+    if (event.key === "Escape") closeSearch();
+    // Enter typed before the results arrive: wait for them.
+    if (event.key === "Enter"
+        && (found.hidden || searchInput.value.trim() !== searchedText)) {
+      clearTimeout(searching);
+      await search();
+      if (!found.hidden && matches.length) chooseMatch(matches[0]);
+      return;
+    }
+    if (found.hidden || !matches.length) return;
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (step) {
+      event.preventDefault();
+      setActiveMatch((activeMatch + step + matches.length) % matches.length);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      chooseMatch(matches[activeMatch]);
+    }
+  });
+
+  // --------------------------------------------------------------- Circles
+
+  // The polygon of a circle measured over the surface of the Earth.
+  function circleShape([longitude, latitude], km, steps = 96) {
+    const rad = Math.PI / 180;
+    const angle = km / 6371;
+    const lat = latitude * rad;
+    const ring = [];
+    for (let i = 0; i <= steps; i++) {
+      const bearing = (2 * Math.PI * i) / steps;
+      const lat2 = Math.asin(
+        Math.sin(lat) * Math.cos(angle) +
+        Math.cos(lat) * Math.sin(angle) * Math.cos(bearing)
+      );
+      const shift = Math.atan2(
+        Math.sin(bearing) * Math.sin(angle) * Math.cos(lat),
+        Math.cos(angle) - Math.sin(lat) * Math.sin(lat2)
+      );
+      ring.push([longitude + shift / rad, lat2 / rad]);
+    }
+    return {
+      type: "Feature", properties: {},
+      geometry: { type: "Polygon", coordinates: [ring] },
+    };
+  }
+
+  function drawCircle(circle) {
+    if (!mapReady) return;
+    map.getSource("circle").setData(
+      circle
+        ? circleShape([circle.longitude, circle.latitude], circle.radius_km)
+        : empty
+    );
+  }
+
+  function stopDrawing() {
+    if (!drawing) return;
+    drawing = null;
+    map.dragPan.enable();
+    canvas.classList.remove("is-placing");
+    circleButton.setAttribute("aria-pressed", "false");
+    showNotice("");
+    drawCircle(place.circle);
+  }
+
+  // A size that fits the current view, for a click without dragging.
+  function comfortableRadius() {
+    const bounds = map.getBounds();
+    const height = Math.abs(bounds.getNorth() - bounds.getSouth()) * 111;
+    return Math.min(1500, Math.max(1, Math.round(height / 5)));
+  }
+
+  function finishCircle(center, radius_km) {
+    stopDrawing();
+    go({
+      ...WORLD,
+      circle: {
+        latitude: Number(center.lat.toFixed(5)),
+        longitude: Number(center.wrap().lng.toFixed(5)),
+        radius_km,
+      },
+    });
+  }
+
+  circleButton.addEventListener("click", (event) => {
+    if (!mapReady) return;
+    if (drawing) {
+      stopDrawing();
+      return;
+    }
+    showBrowse();
+    // With the keyboard there is nothing to drag: use the centre of the map.
+    if (event.detail === 0) {
+      finishCircle(map.getCenter(), comfortableRadius());
+      return;
+    }
+    drawing = { center: null, radius_km: 0 };
+    map.dragPan.disable();
+    canvas.classList.add("is-placing");
+    circleButton.setAttribute("aria-pressed", "true");
+    showNotice("Press on the map and drag to draw a circle");
+  });
+
+  function startCircle(event) {
+    if (!drawing) return;
+    drawing.center = event.lngLat;
+    event.preventDefault();
+  }
+
+  function resizeCircle(event) {
+    if (!drawing?.center) return;
+    const km = drawing.center.distanceTo(event.lngLat) / 1000;
+    drawing.radius_km = Math.min(3000, Math.max(1, Math.round(km)));
+    const { lat, lng } = drawing.center;
+    drawCircle({ latitude: lat, longitude: lng, radius_km: drawing.radius_km });
+    showNotice(kilometres(drawing.radius_km));
+  }
+
+  function endCircle() {
+    if (!drawing?.center) return;
+    ignoreClicksUntil = performance.now() + 300;
+    finishCircle(drawing.center, drawing.radius_km || comfortableRadius());
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") stopDrawing();
+  });
+
+  // ------------------------------------------------------------------- Map
 
   const empty = { type: "FeatureCollection", features: [] };
 
   // The open country is drawn by its regions, so its own colour is hidden.
-  function countryColor(c) {
-    return ["case", ["==", ["get", "code"], shownCountry], c.land, fillColor(c)];
+  function countryColor() {
+    return ["case", ["==", ["get", "code"], shownCountry], COLORS.land, fillColor()];
   }
 
   // With a country open, the others step back.
@@ -918,12 +1299,12 @@
     return ["interpolate", ["linear"], ["zoom"], 8, strength, 10.5, 0];
   }
 
-  function fillColor(c) {
+  function fillColor() {
     return [
       "case",
-      ["==", ["feature-state", "share"], null], c.land,
+      ["==", ["feature-state", "share"], null], COLORS.land,
       ["interpolate", ["linear"], ["feature-state", "share"],
-        0, c.ramp[0], 0.5, c.ramp[1], 1, c.ramp[2]],
+        0, COLORS.ramp[0], 0.5, COLORS.ramp[1], 1, COLORS.ramp[2]],
     ];
   }
 
@@ -935,7 +1316,7 @@
   }
 
   function layers() {
-    const c = colors();
+    const c = COLORS;
     // Area colours fade out as the streets fade in.
     const fade = ["interpolate", ["linear"], ["zoom"], 8, 1, 10.5, 0];
     const appear = ["interpolate", ["linear"], ["zoom"], 8, 0, 9.5, 1];
@@ -956,18 +1337,22 @@
         },
       },
       {
+        id: "graticule", type: "line", source: "graticule", maxzoom: 7,
+        paint: { "line-color": c.grid, "line-width": 0.8 },
+      },
+      {
         id: "countries-land", type: "fill", source: "countries",
         paint: { "fill-color": c.land, "fill-opacity": fade },
       },
       {
         id: "countries", type: "fill", source: "countries",
         paint: {
-          "fill-color": countryColor(c), "fill-opacity": countryOpacity(),
+          "fill-color": countryColor(), "fill-opacity": countryOpacity(),
         },
       },
       {
         id: "regions", type: "fill", source: "regions",
-        paint: { "fill-color": fillColor(c), "fill-opacity": fade },
+        paint: { "fill-color": fillColor(), "fill-opacity": fade },
       },
       detail("parks", "park", "fill", {
         "fill-color": c.park, "fill-opacity": appear,
@@ -977,7 +1362,7 @@
       }),
       detail("buildings", "building", "fill", {
         "fill-color": c.building, "fill-outline-color": c.road,
-      }, { minzoom: 13 }),
+      }, { minzoom: 13, maxzoom: 15 }),
       detail("roads", "transportation", "line", {
         "line-color": c.road, "line-opacity": appear,
         "line-width": ["interpolate", ["exponential", 1.6], ["zoom"],
@@ -1016,14 +1401,46 @@
           "text-field": ["coalesce", ["get", "name"], ""],
         },
       }),
+      detail("buildings-3d", "building", "fill-extrusion", {
+        "fill-extrusion-color": c.building,
+        "fill-extrusion-height": ["coalesce", ["get", "render_height"], 8],
+        "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+        "fill-extrusion-opacity": 0.85,
+      }, { minzoom: 15 }),
+      {
+        id: "beacon", type: "fill-extrusion", source: "beacon", minzoom: 13,
+        paint: {
+          "fill-extrusion-color": c.pin, "fill-extrusion-height": 140,
+          "fill-extrusion-opacity": 0.9,
+        },
+      },
+      {
+        id: "circle-area", type: "fill", source: "circle",
+        paint: { "fill-color": c.pin, "fill-opacity": 0.14 },
+      },
+      {
+        id: "circle-line", type: "line", source: "circle",
+        paint: { "line-color": c.pin, "line-width": 2.5 },
+      },
+      {
+        // Offices close together add up, like city lights from space.
+        id: "lights", type: "circle", source: "pins", maxzoom: 9,
+        paint: {
+          "circle-color": c.pin, "circle-blur": 1,
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 7, 8, 24],
+          "circle-opacity":
+            ["interpolate", ["linear"], ["zoom"], 1, 0.5, 6, 0.35, 9, 0],
+        },
+      },
       {
         id: "pins", type: "circle", source: "pins",
         paint: {
-          "circle-color": c.pin,
+          "circle-color":
+            ["interpolate", ["linear"], ["zoom"], 3, c.core, 7, c.pin],
           "circle-stroke-color":
-            ["case", ["any", picked, hovered], c.outline, c.pinEdge],
+            ["case", ["any", picked, hovered], c.outline, c.ocean],
           "circle-radius": ["interpolate", ["linear"], ["zoom"],
-            1, 1.8, 5, 3, 9, 5,
+            1, 1.1, 5, 2.4, 9, 5,
             13, ["case", ["any", picked, hovered], 13, 8]],
           "circle-stroke-width": ["interpolate", ["linear"], ["zoom"],
             1, 0, 6, 0.8, 12, ["case", ["any", picked, hovered], 3, 2]],
@@ -1034,8 +1451,9 @@
         paint: text,
         layout: {
           "text-field": ["format", ["get", "name"], { "font-scale": 1 },
-            "\n", {}, ["to-string", ["get", "contacts"]], { "font-scale": 0.9 }],
-          "text-font": font, "text-size": 13, "text-padding": 6,
+            "\n", {}, ["to-string", ["get", "contacts"]],
+            { "font-scale": 1, "text-color": c.core }],
+          "text-font": font, "text-size": 12, "text-padding": 12,
           "text-variable-anchor": ["bottom", "top", "left", "right"],
           "text-radial-offset": 0.5, "text-justify": "auto",
           "symbol-sort-key": ["-", 0, ["get", "contacts"]],
@@ -1052,11 +1470,20 @@
     ];
   }
 
-  function sky() {
-    return {
-      "sky-color": colors().sky,
-      "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, colors().glow, 5, 0],
-    };
+  // Meridians and parallels, every 15 degrees.
+  function graticule() {
+    const lines = [];
+    for (let lng = -180; lng < 180; lng += 15) {
+      const line = [];
+      for (let lat = -80; lat <= 80; lat += 4) line.push([lng, lat]);
+      lines.push(line);
+    }
+    for (let lat = -75; lat <= 75; lat += 15) {
+      const line = [];
+      for (let lng = -180; lng <= 180; lng += 4) line.push([lng, lat]);
+      lines.push(line);
+    }
+    return { type: "MultiLineString", coordinates: lines };
   }
 
   function worldView() {
@@ -1064,6 +1491,26 @@
     // Zoom at which the globe nearly fills the shortest side.
     const zoom = Math.log2((1.05 * shortest * Math.PI) / 512);
     return { center: [-22, 22], zoom: Math.max(zoom, 0), pitch: 0, bearing: 0 };
+  }
+
+  // Until somebody touches it, the globe turns slowly to show every continent.
+  function turn() {
+    if (!spinning || map.isMoving()) return;
+    const { lng, lat } = map.getCenter();
+    map.easeTo({ center: [lng + 6, lat], duration: 3000, easing: (t) => t });
+  }
+
+  function startSpin() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    spinning = true;
+    map.on("moveend", turn);
+  }
+
+  function stopSpin() {
+    if (!spinning) return;
+    spinning = false;
+    map.off("moveend", turn);
+    map.stop();
   }
 
   function addFile(tag, props) {
@@ -1087,13 +1534,15 @@
       container: canvas,
       ...view,
       center: [view.center[0] - 50, view.center[1]],
-      maxPitch: 0,
-      dragRotate: false,
+      maxPitch: 70,
       attributionControl: { compact: true },
       style: {
         version: 8,
         projection: { type: "globe" },
-        sky: sky(),
+        sky: {
+          "sky-color": "#3c3c44",
+          "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.7, 5, 0],
+        },
         glyphs: TILES + "/fonts/{fontstack}/{range}.pbf",
         sources: {
           streets: { type: "vector", url: TILES + "/planet" },
@@ -1102,40 +1551,41 @@
             attribution: "Natural Earth",
           },
           regions: { type: "geojson", data: empty, promoteId: "code" },
+          graticule: { type: "geojson", data: graticule() },
           areas: { type: "geojson", data: empty },
+          circle: { type: "geojson", data: empty },
+          beacon: { type: "geojson", data: empty },
           pins: { type: "geojson", data: empty, promoteId: "company_id" },
         },
         layers: layers(),
       },
     });
-    map.touchZoomRotate.disableRotation();
     map.addControl(
-      new maplibregl.NavigationControl({ showCompass: false }), "top-right"
+      new maplibregl.NavigationControl({ visualizePitch: true }), "top-right"
     );
+    map.on("mousedown", startCircle);
+    map.on("touchstart", startCircle);
+    map.on("mousemove", resizeCircle);
+    map.on("touchmove", resizeCircle);
+    map.on("mouseup", endCircle);
+    map.on("touchend", endCircle);
     // "load" waits for the street tiles; the rest works without them.
     map.once("style.load", () => {
       mapReady = true;
       paintData();
       showPlace(2200);
+      startSpin();
     });
+    for (const event of ["mousedown", "touchstart", "wheel"]) {
+      map.on(event, stopSpin);
+    }
+    canvas.addEventListener("keydown", stopSpin);
     map.on("click", onClick);
     map.on("mousemove", onMove);
     map.on("mouseout", () => {
       tooltip.hidden = true;
       highlight(null);
     });
-    new MutationObserver(repaintTheme).observe(document.documentElement, {
-      attributes: true, attributeFilter: ["data-theme"],
-    });
-  }
-
-  function repaintTheme() {
-    for (const layer of layers()) {
-      for (const [name, value] of Object.entries(layer.paint)) {
-        map.setPaintProperty(layer.id, name, value);
-      }
-    }
-    map.setSky(sky());
   }
 
   function points(items) {
@@ -1158,7 +1608,7 @@
 
     // Colours compare the areas of the list: countries, or a country's
     // regions. Inside a region, its neighbours keep their colours.
-    if (place.region) return;
+    if (place.region || place.circle) return;
     const source = place.country ? "regions" : "countries";
     map.removeFeatureState({ source });
     const largest = Math.max(...data.areas.map((area) => area.contacts), 1);
@@ -1189,7 +1639,7 @@
       map.removeFeatureState({ source: "regions" });
       pickedRegion = null;
       map.getSource("regions").setData(regions);
-      map.setPaintProperty("countries", "fill-color", countryColor(colors()));
+      map.setPaintProperty("countries", "fill-color", countryColor());
       map.setPaintProperty("countries", "fill-opacity", countryOpacity());
       paintData();
     }
@@ -1201,7 +1651,18 @@
       map.setFeatureState({ source: "regions", id: pickedRegion }, { picked: true });
     }
 
-    if (target.city) return;
+    drawCircle(target.circle);
+    const flat = { pitch: 0, bearing: 0 };
+    if (target.city) {
+      frame(data?.pins.map((pin) => [pin.longitude, pin.latitude]), 90, 14);
+      return;
+    }
+    if (target.circle) {
+      const { longitude, latitude, radius_km } = target.circle;
+      const shape = circleShape([longitude, latitude], radius_km);
+      frame(shape.geometry.coordinates[0], 70, 14);
+      return;
+    }
     if (!code) {
       map.flyTo({ ...worldView(), ...(duration && { duration }) });
       return;
@@ -1211,15 +1672,15 @@
       : countries.features.find((f) => f.properties.code === code);
     if (area) {
       const [west, south, east, north] = area.properties.bbox;
-      map.fitBounds([[west, south], [east, north]], { padding: 50, maxZoom: 11 });
+      map.fitBounds([[west, south], [east, north]], { padding: 50, maxZoom: 11, ...flat });
     }
   }
 
-  function flyToPins() {
-    if (!mapReady || !data?.pins.length) return;
+  function frame(coordinates, padding, maxZoom) {
+    if (!coordinates?.length) return;
     const bounds = new maplibregl.LngLatBounds();
-    for (const pin of data.pins) bounds.extend([pin.longitude, pin.latitude]);
-    map.fitBounds(bounds, { padding: 90, maxZoom: 14 });
+    for (const coordinate of coordinates) bounds.extend(coordinate);
+    map.fitBounds(bounds, { padding, maxZoom, pitch: 0, bearing: 0 });
   }
 
   // Hover and selection.
@@ -1256,7 +1717,7 @@
 
   function featureAt(point) {
     const { x, y } = point;
-    if (place.region) {
+    if (place.region || place.circle) {
       const near = [[x - 5, y - 5], [x + 5, y + 5]];
       const [pin] = map.queryRenderedFeatures(near, { layers: ["pins"] });
       if (pin) return { kind: "pin", feature: pin };
@@ -1270,6 +1731,7 @@
   }
 
   function onClick(event) {
+    if (drawing || performance.now() < ignoreClicksUntil) return;
     if (placing) {
       choosePoint(event.lngLat).catch((problem) =>
         placing?.onPoint(problem.message, false)
@@ -1285,12 +1747,12 @@
       if (properties.code === place.region?.code) return;
       go({ ...place, region: toPlace(hit.feature), city: null });
     } else if (properties.code !== place.country?.code) {
-      go({ country: toPlace(hit.feature), region: null, city: null });
+      go({ ...WORLD, country: toPlace(hit.feature) });
     }
   }
 
   function onMove(event) {
-    if (placing) {
+    if (placing || drawing) {
       tooltip.hidden = true;
       highlight(null);
       return;
@@ -1310,7 +1772,7 @@
         plural(properties.contacts, "contact", "contacts");
     } else {
       highlight(properties.code, null, hit.kind);
-      const isListed = !place.region &&
+      const isListed = !place.region && !place.circle &&
         hit.kind === (place.country ? "regions" : "countries");
       const area = data?.areas.find((item) => item.code === properties.code);
       if (isListed) {
@@ -1333,13 +1795,17 @@
   // ----------------------------------------------------------------- Start
 
   async function open() {
+    answers.clear();
     load();
     loadCampaigns();
     if (started) {
+      refreshFunnel();
       map?.resize();
       return;
     }
     started = true;
+    followCampaign(null);
+    window.ReconFunnel.keepFresh(root, refreshFunnel);
     try {
       await createMap();
     } catch {

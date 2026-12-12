@@ -180,66 +180,108 @@ securely in Azure. Never commit secrets.
 
 ### Database and security
 
-Local SQLite persistence has been validated by recreating
-the containers and verifying that records remain available.
+Recon uses SQLite for local development and Azure SQL
+Database for cloud deployment through SQLAlchemy, pyodbc
+and Microsoft ODBC Driver 18.
 
-Container-local storage in Azure is ephemeral. Cloud
-persistence must be configured and verified separately.
+The database connection is configured using DATABASE_URL.
+Database credentials must be stored securely in Azure
+and must never be committed to the repository.
 
-The application currently has no authentication or tenant
-isolation. Public demonstrations must use fictional data only.
+Local SQLite persistence was validated by recreating
+both containers. Cloud database read and write operations
+were independently verified against Azure SQL.
 
-### Azure resources and estimated costs
+nginx verifies the upstream HTTPS certificate using the
+system CA bundle, with verification depth set to 3.
+This configuration was tested locally against the public
+Azure API and returned HTTP 200.
 
-Proposed initial configuration:
+The application has no authentication or tenant isolation.
+Only fictional data should be used in the public deployment.
+
+### Azure resources
 
 | Component | Configuration |
 |---|---|
-| API | Consumption, 0.5 vCPU, 1 GiB RAM |
-| Web | Consumption, 0.25 vCPU, 0.5 GiB RAM |
-| Scaling | Maximum one replica per application initially |
-| Registry | Existing Azure Container Registry |
-| Database | Cloud persistence pending |
+| Platform | Azure Container Apps |
+| Environment | env-recon-v2 |
+| Region | France Central |
+| API Container App | recon-app |
+| Web Container App | recon-web |
+| Registry | acrreconlucrezia |
+| Database | Azure SQL Database, recon |
+| Database tier | Basic, 5 DTUs |
+| Database driver | Microsoft ODBC Driver 18 and pyodbc |
+| Budget | recon-monthly-budget |
+| Budget amount | 15, currency pending confirmation |
+| Budget alerts | 50%, 80% and 100% of actual costs |
 
-The monthly subscription-level Container Apps free grant
-includes 180,000 vCPU-seconds, 360,000 GiB-seconds
+Public endpoints:
+
+- Frontend: https://recon-web.wittycoast-a8bceb3f.francecentral.azurecontainerapps.io
+- API: https://recon-app.wittycoast-a8bceb3f.francecentral.azurecontainerapps.io
+- API documentation: https://recon-app.wittycoast-a8bceb3f.francecentral.azurecontainerapps.io/docs
+
+### Estimated costs
+
+Azure Container Apps provides a monthly subscription-level
+free grant of 180,000 vCPU-seconds, 360,000 GiB-seconds
 and two million HTTP requests.
 
-Illustrative workload: 20 active hours per month per application.
+For an illustrative workload of 20 active hours per month
+with 0.5 vCPU / 1 GiB for the API and 0.25 vCPU / 0.5 GiB
+for the frontend:
 
-- CPU: (0.5 + 0.25) x 20 x 3600 = 54,000 vCPU-seconds.
-- Memory: (1 + 0.5) x 20 x 3600 = 108,000 GiB-seconds.
+- CPU: 54,000 vCPU-seconds.
+- Memory: 108,000 GiB-seconds.
 
-This illustrative active consumption is below the free grant
+This illustrative consumption is below the free grant
 if the remaining subscription allowance is sufficient.
 
-Idle charges, registry, persistent storage, logging and
-other Azure services are excluded.
+Actual Container Apps settings, idle usage, database,
+registry and logging costs must be considered separately.
 
-The final monthly estimate and budget alert must be
-verified against the actual deployed resources.
+The Azure budget and email alerts were confirmed by the
+deployment owner. A budget alert is not a spending cap.
+
+The professor recommends Azure SQL serverless whenever
+feasible. The current deployment uses Basic 5 DTUs.
+Serverless feasibility and the final monthly estimate
+remain subject to confirmation.
 
 References:
 
 - https://azure.microsoft.com/en-us/pricing/details/container-apps/
-- https://learn.microsoft.com/azure/container-apps/github-actions
-- https://learn.microsoft.com/azure/container-apps/storage-mounts
+- https://azure.microsoft.com/en-us/pricing/details/azure-sql-database/
+- https://learn.microsoft.com/azure/azure-sql/database/serverless-tier-overview
 
 ### Deployment status
 
-Validated locally:
+The deployment at commit 2977e2c was independently
+validated on 12 December 2026.
 
-- Two-container architecture.
-- nginx reverse proxy.
-- 122 passing tests and Ruff checks.
-- Cross-module integration and dashboard.
-- Database persistence after container recreation.
+Validation completed:
 
-Pending verification:
+- Both public HTTPS endpoints.
+- 16 API endpoints and 14 frontend assets.
+- Cross-module read and write operations against Azure SQL.
+- Companies, Contacts, Users, Enrichment and Outreach.
+- Pipeline stage history and expected revenue.
+- Sourcing creation and retrieval.
+- Opt-out enforcement and cascade deletion.
+- Removal of temporary QA records.
 
-- Public Azure deployment and URLs.
-- Cloud database persistence.
-- Actual resource costs and budget alert.
+Local validation also covered mock provider imports,
+duplicate prevention, reimport protection, 122 passing
+tests and persistence after container recreation.
+
+Pending final verification:
+
+- Redeployment with upstream certificate verification enabled.
+- Cloud persistence after container restart.
+- Final database tier and monthly cost estimate.
+- Recorded cloud demonstration.
 
 ### Code quality and tests
 
@@ -492,3 +534,15 @@ control and compatibility with other team members' work.
 
 Pau applied the changes locally and executed the validation
 commands. Cloud deployment must be verified separately.
+
+### Pau - M4 cloud validation and TLS
+
+ChatGPT assisted with preparing cloud integration tests,
+reviewing the Azure deployment configuration, diagnosing
+the nginx certificate-chain verification failure and
+updating the deployment documentation.
+
+Pau executed the tests against Azure and reproduced the
+TLS failure with verification depth 1 and successful
+HTTP 200 response with depth 3. No credentials were
+shared with the AI tool.

@@ -52,22 +52,27 @@ No Node.js installation or frontend build step is required.
 
 ## Integration status
 
-The frontend is served directly by FastAPI at the application
-root, using same-origin API requests.
+All seven modules are integrated with the frontend and
+the shared database.
 
-Contacts CRUD, reachability, opt-out and cross-module cascade
-deletion are implemented. Deleting a contact also removes its
-associated pipeline entries, stage history and outreach drafts.
+Docker Compose runs separate FastAPI and nginx containers.
+nginx serves static assets and proxies API and OpenAPI requests.
 
-New outreach drafts cannot be generated for opted-out contacts.
-Existing databases require an updated schema for cascade deletion.
+Local development uses SQLite with a persistent Docker volume.
+The Azure deployment uses Azure SQL Database through SQLAlchemy
+and Microsoft ODBC Driver 18.
 
-The dashboard displays unavailable metrics explicitly when
-the corresponding API endpoints are not available.
+Contacts support ownership, opt-out and cascade deletion.
+Outreach drafts cannot be generated for opted-out contacts.
 
-The Docker image includes the frontend and has been validated
-locally. Image builds and publication to Azure Container Registry
-are working through GitHub Actions.
+Both container images are built and published to Azure
+Container Registry by GitHub Actions.
 
-Docker Compose, persistent database configuration, record ownership
-and the remaining module pages are pending team integration.
+All seven modules have been validated locally and in Azure,
+including cloud sourcing imports and cross-module operations.
+
+The public deployment is intended for fictional demonstration
+data only and has no authentication or tenant isolation.
+
+See the main README for architecture, public URLs,
+deployment instructions and costs.

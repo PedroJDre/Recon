@@ -204,17 +204,21 @@ Only fictional data should be used in the public deployment.
 
 | Component | Configuration |
 |---|---|
-| Platform | Azure Container Apps |
+| Platform | Azure Container Apps, Consumption |
 | Environment | env-recon-v2 |
 | Region | France Central |
 | API Container App | recon-app |
+| API compute | 0.5 vCPU, 1 GiB RAM |
+| API scaling | 0-1 replicas |
 | Web Container App | recon-web |
-| Registry | acrreconlucrezia |
+| Web compute | 0.25 vCPU, 0.5 GiB RAM |
+| Web scaling | 0-1 replicas |
+| Registry | acrreconlucrezia, Basic |
 | Database | Azure SQL Database, recon |
 | Database tier | Basic, 5 DTUs |
 | Database driver | Microsoft ODBC Driver 18 and pyodbc |
 | Budget | recon-monthly-budget |
-| Budget amount | 15, currency pending confirmation |
+| Budget amount | 15, subscription currency |
 | Budget alerts | 50%, 80% and 100% of actual costs |
 
 Public endpoints:
@@ -223,32 +227,43 @@ Public endpoints:
 - API: https://recon-app.wittycoast-a8bceb3f.francecentral.azurecontainerapps.io
 - API documentation: https://recon-app.wittycoast-a8bceb3f.francecentral.azurecontainerapps.io/docs
 
-### Estimated costs
+### Estimated monthly costs
 
-Azure Container Apps provides a monthly subscription-level
-free grant of 180,000 vCPU-seconds, 360,000 GiB-seconds
-and two million HTTP requests.
+| Azure service | Estimated monthly cost (USD) |
+|---|---:|
+| Container Apps | $0.00 |
+| Azure SQL Database Basic | $4.90 |
+| Azure Container Registry Basic | $5.00 |
+| Log Analytics and monitoring | $0.00 |
+| **Total** | **$9.90** |
 
-For an illustrative workload of 20 active hours per month
-with 0.5 vCPU / 1 GiB for the API and 0.25 vCPU / 0.5 GiB
-for the frontend:
+Estimates were provided by the deployment owner on
+12 December 2026 in GitHub issue #30.
 
-- CPU: 54,000 vCPU-seconds.
-- Memory: 108,000 GiB-seconds.
+Container Apps and monitoring estimates assume usage
+remains within the applicable free allowances.
+Actual charges may vary with consumption, region,
+subscription terms and other resources.
 
-This illustrative consumption is below the free grant
-if the remaining subscription allowance is sufficient.
+The budget is 15 in the subscription currency, with
+email alerts at 50%, 80% and 100% of actual expenditure.
+The currency was not explicitly confirmed.
+A budget alert is not an automatic spending cap.
 
-Actual Container Apps settings, idle usage, database,
-registry and logging costs must be considered separately.
+### Azure SQL tier decision
 
-The Azure budget and email alerts were confirmed by the
-deployment owner. A budget alert is not a spending cap.
+Following the professor's recommendation to use Azure SQL
+serverless whenever feasible, the team evaluated serverless
+and Basic 5 DTUs.
 
-The professor recommends Azure SQL serverless whenever
-feasible. The current deployment uses Basic 5 DTUs.
-Serverless feasibility and the final monthly estimate
-remain subject to confirmation.
+Basic was retained for its predictable estimated monthly
+cost and to avoid database resume delays during the demo.
+
+The current SQLAlchemy and pyodbc connection pooling
+configuration may prevent serverless auto-pause.
+The team therefore retained the existing database rather
+than introducing additional configuration changes before
+the final demonstration.
 
 References:
 
@@ -258,8 +273,14 @@ References:
 
 ### Deployment status
 
-The deployment at commit 2977e2c was independently
-validated on 12 December 2026.
+The deployment owner confirmed that both Container Apps
+were redeployed on 12 December 2026 using images built
+from commit 424e383d3ce61e0ab3a14c3c01aecf1027799e1b.
+
+Verified deployment image references:
+
+- acrreconlucrezia.azurecr.io/recon-app:424e383d3ce61e0ab3a14c3c01aecf1027799e1b
+- acrreconlucrezia.azurecr.io/recon-web:424e383d3ce61e0ab3a14c3c01aecf1027799e1b
 
 Validation completed:
 
@@ -268,20 +289,53 @@ Validation completed:
 - Cross-module read and write operations against Azure SQL.
 - Companies, Contacts, Users, Enrichment and Outreach.
 - Pipeline stage history and expected revenue.
-- Sourcing creation and retrieval.
+- Sourcing creation, retrieval and mock provider import.
 - Opt-out enforcement and cascade deletion.
 - Removal of temporary QA records.
+- Upstream TLS verification enabled with depth 3.
+- Cloud database persistence after API container restart,
+  verified by the deployment owner.
 
-Local validation also covered mock provider imports,
-duplicate prevention, reimport protection, 122 passing
-tests and persistence after container recreation.
+Local validation also covered duplicate prevention,
+reimport protection, 122 passing automated tests and
+SQLite persistence after container recreation.
 
-Pending final verification:
+Deployment evidence:
 
-- Redeployment with upstream certificate verification enabled.
-- Cloud persistence after container restart.
-- Final database tier and monthly cost estimate.
-- Recorded cloud demonstration.
+https://github.com/PedroJDre/Recon/issues/30#issuecomment-7652274639
+
+### Cloud demonstration dataset
+
+The cloud demonstration dataset was prepared and validated
+on 12 December 2026.
+
+| Metric | Validated value |
+|---|---:|
+| Companies | 22 |
+| Contacts | 55 |
+| Reachability | 100% |
+| Pipeline opportunities | 4 |
+| Pipeline value | EUR 100,000 |
+| Expected revenue | EUR 41,000 |
+| Outreach drafts | 3 |
+| Sourcing success rate | 100% |
+
+The Azure sourcing import successfully added 20 companies
+and 50 contacts using the mock provider.
+
+These figures describe the demonstration dataset at the
+time of validation, not live production forecasts.
+
+### Project management
+
+The team tracks its tasks in the GitHub Project Board:
+
+https://github.com/users/PedroJDre/projects/3
+
+All 15 repository issues were included in the board.
+At the time of the final board audit, 14 issues were closed
+and issue #30 remained in progress for Azure deployment
+and cost confirmation.
 
 ### Code quality and tests
 
@@ -546,3 +600,15 @@ Pau executed the tests against Azure and reproduced the
 TLS failure with verification depth 1 and successful
 HTTP 200 response with depth 3. No credentials were
 shared with the AI tool.
+
+
+### Pau - Final M4 documentation and project management
+
+ChatGPT assisted with consolidating the Azure deployment
+report, preparing the final documentation, auditing GitHub
+issues and synchronising their Project Board statuses.
+
+Pau executed the GitHub CLI commands, verified the cloud
+application and prepared the demonstration dataset.
+Azure deployment and cost information was supplied
+by Lucrezia and attributed to her deployment report.

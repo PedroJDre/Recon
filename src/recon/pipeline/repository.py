@@ -22,6 +22,21 @@ def list_entries(session: Session) -> list[PipelineEntryRow]:
     return list(session.scalars(query))
 
 
+def list_entries_of(session: Session, contact_ids: list[int]) -> list[PipelineEntryRow]:
+    query = (
+        select(PipelineEntryRow)
+        .where(PipelineEntryRow.contact_id.in_(contact_ids))
+        .order_by(PipelineEntryRow.id)
+    )
+    return list(session.scalars(query))
+
+
+def add_entries(session: Session, entries: list[PipelineEntryRow]) -> None:
+    """Adds many entries without committing: the caller decides when to save."""
+    session.add_all(entries)
+    session.flush()
+
+
 def get_entry(session: Session, entry_id: int) -> PipelineEntryRow | None:
     return session.get(PipelineEntryRow, entry_id)
 
@@ -44,6 +59,17 @@ def add_stage_change(session: Session, change: StageChangeRow) -> None:
 
 def list_all_stage_changes(session: Session) -> list[StageChangeRow]:
     query = select(StageChangeRow).order_by(StageChangeRow.id)
+    return list(session.scalars(query))
+
+
+def list_stage_changes_of(
+    session: Session, contact_ids: list[int]
+) -> list[StageChangeRow]:
+    query = (
+        select(StageChangeRow)
+        .join(PipelineEntryRow, StageChangeRow.entry_id == PipelineEntryRow.id)
+        .where(PipelineEntryRow.contact_id.in_(contact_ids))
+    )
     return list(session.scalars(query))
 
 

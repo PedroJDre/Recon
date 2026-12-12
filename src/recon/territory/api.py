@@ -11,6 +11,7 @@ from recon.territory.schemas import (
     LocationOut,
     NewLocation,
     Overview,
+    SearchResult,
     UnlocatedCompany,
 )
 
@@ -29,6 +30,13 @@ def get_overview(
 @router.get("/unlocated")
 def list_unlocated(session: SessionDep) -> list[UnlocatedCompany]:
     return service.list_unlocated(session)
+
+
+@router.get("/search")
+def search(
+    q: Annotated[str, Query(min_length=1, max_length=100)], session: SessionDep
+) -> list[SearchResult]:
+    return service.search(session, q)
 
 
 @router.get("/companies/{company_id}")

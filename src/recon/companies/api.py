@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
 from recon.companies import service
@@ -21,8 +21,26 @@ def create_company(new: NewCompany, session: SessionDep) -> CompanyOut:
 
 
 @router.get("/")
-def list_companies(session: SessionDep) -> list[CompanyOut]:
-    return service.list_companies(session)
+def list_companies(
+    session: SessionDep,
+    response: Response,
+    q: Annotated[str | None, Query(max_length=100)] = None,
+    industry: Annotated[str | None, Query(max_length=100)] = None,
+    country: Annotated[str | None, Query(max_length=100)] = None,
+    ids: Annotated[str | None, Query(pattern=r"^\d+(,\d+){0,199}$")] = None,
+    skip: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int | None, Query(ge=1, le=1000)] = None,
+) -> list[CompanyOut]:
+    """Without limit it returns every company. The total that match the
+    filters goes in the X-Total-Count header, for pages."""
+    filters = {
+        "text": q,
+        "industry": industry,
+        "country": country,
+        "ids": [int(i) for i in ids.split(",")] if ids else None,
+    }
+    response.headers["X-Total-Count"] = str(service.count_companies(session, **filters))
+    return service.list_companies(session, skip, limit, **filters)
 
 
 @router.get("/summary")

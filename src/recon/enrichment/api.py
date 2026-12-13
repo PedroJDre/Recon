@@ -3,6 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
+from recon.cache import remember
 from recon.db import get_session
 from recon.enrichment import service
 from recon.enrichment.schemas import ContactScore, IcpRuleOut, NewIcpRule, ScoreSummary
@@ -29,7 +30,7 @@ def list_rules(session: SessionDep) -> list[IcpRuleOut]:
 def score_all(
     session: SessionDep, limit: Annotated[int, Query(ge=1, le=500)] = 100
 ) -> ScoreSummary:
-    return service.score_all(session, limit)
+    return remember(f"scores{limit}", lambda: service.score_all(session, limit))
 
 
 @router.get("/{rule_id}")

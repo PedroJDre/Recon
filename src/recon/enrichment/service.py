@@ -1,6 +1,6 @@
+from sqlalchemy import Float, Select, case, cast, func, literal_column, select
 from sqlalchemy.orm import Session
 
-from recon.companies import service as companies_service
 from recon.companies.models import CompanyRow
 from recon.contacts import service as contacts_service
 from recon.contacts.models import ContactRow
@@ -65,34 +65,65 @@ def apply_rules(
 
 
 def score_contact(session: Session, contact_id: int) -> dict | None:
-    contact = None
-    for row in contacts_service.list_contacts(session):
-        if row.id == contact_id:
-            contact = row
-    if contact is None:
+    try:
+        contact = contacts_service.get_contact(session, contact_id)
+    except ValueError:
         return None
-
-    company = None
-    for row in companies_service.list_companies(session):
-        if row.id == contact.company_id:
-            company = row
-
+    company = session.get(CompanyRow, contact.company_id)
     return apply_rules(repository.list_rules(session), contact, company)
+
+
+def score_column(rules: list[IcpRuleRow]):
+    """The same score as apply_rules, worked out by the database, so thousands
+    of contacts are ranked without loading them."""
+    columns = {
+        "job_title": ContactRow.job_title,
+        "industry": CompanyRow.industry,
+        "country": CompanyRow.country,
+        "size_range": CompanyRow.size_range,
+    }
+    # Whole numbers go into the SQL as text, which every database accepts.
+    total = literal_column("0")
+    for rule in rules:
+        if rule.field in columns:
+            matches = func.lower(columns[rule.field]) == rule.value.lower()
+            points = literal_column(str(int(rule.points)))
+            total = total + case((matches, points), else_=literal_column("0"))
+    top = literal_column("100")
+    return case((total > top, top), else_=total)
+
+
+def rank(
+    session: Session, limit: int, where: list | None = None
+) -> list[tuple[int, ContactRow, CompanyRow]]:
+    """The best contacts, best first, among the ones that meet the conditions."""
+    score = score_column(repository.list_rules(session)).label("score")
+    query: Select = (
+        select(score, ContactRow, CompanyRow)
+        .join(CompanyRow, CompanyRow.id == ContactRow.company_id)
+        .where(*(where or []))
+        .order_by(score.desc(), ContactRow.id)
+        .limit(limit)
+    )
+    return [tuple(row) for row in session.execute(query)]
 
 
 def score_all(session: Session, limit: int) -> ScoreSummary:
     """Scores every contact reading the database once, and returns the best."""
     rules = repository.list_rules(session)
-    companies = {c.id: c for c in companies_service.list_companies(session)}
-    scores = []
-    for contact in contacts_service.list_contacts(session):
-        company = companies.get(contact.company_id)
-        result = apply_rules(rules, contact, company)
-        scores.append((result["score"], contact, company, result["reasons"]))
-    scores.sort(key=lambda item: -item[0])
+    score = score_column(rules)
+    count, average = session.execute(
+        select(func.count(), func.avg(cast(score, Float)))
+        .select_from(ContactRow)
+        .join(CompanyRow, CompanyRow.id == ContactRow.company_id)
+    ).one()
+    scores = [
+        (score, contact, company, apply_rules(rules, contact, company)["reasons"])
+        for score, contact, company in rank(session, limit)
+    ]
     return ScoreSummary(
-        contacts=len(scores),
-        average=round(sum(s[0] for s in scores) / len(scores), 1) if scores else None,
+        contacts=count,
+        average=round(average, 1) if count else None,
         best=[
             RankedContact(
                 contact_id=contact.id,
@@ -102,6 +133,6 @@ def score_all(session: Session, limit: int) -> ScoreSummary:
                 score=score,
                 reasons=reasons,
             )
-            for score, contact, company, reasons in scores[:limit]
+            for score, contact, company, reasons in scores
         ],
     )

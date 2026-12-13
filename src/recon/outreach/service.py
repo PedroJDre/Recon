@@ -141,16 +141,16 @@ def create_draft(db: Session, data: NewDraft) -> DraftRow:
 
     template = get_template(db, data.template_id)
 
-    contacts = contacts_service.list_contacts(db)
-    contact = next((c for c in contacts if c.id == data.contact_id), None)
+    found = contacts_service.list_contacts(db, ids=[data.contact_id])
+    contact = found[0] if found else None
     if contact is None:
         raise OutreachNotFound(f"Contact {data.contact_id} not found.")
 
     if contact.opted_out:
         raise TemplateError("This contact has opted out of outreach.")
 
-    companies = companies_service.list_companies(db)
-    company = next((co for co in companies if co.id == contact.company_id), None)
+    companies = companies_service.list_companies(db, ids=[contact.company_id])
+    company = companies[0] if companies else None
 
     values = {
         "first_name": getattr(contact, "first_name", "") or "",
@@ -183,11 +183,19 @@ def create_drafts(
     The drafts are not committed: the caller saves them with its own records.
     """
     template = get_template(db, template_id)
-    wanted = set(contact_ids)
-    companies = {co.id: co.name for co in companies_service.list_companies(db)}
+    contacts = []
+    for start in range(0, len(contact_ids), 1000):
+        chunk = contact_ids[start : start + 1000]
+        contacts += contacts_service.list_contacts(db, ids=chunk)
+    company_ids = sorted({contact.company_id for contact in contacts})
+    companies = {}
+    for start in range(0, len(company_ids), 1000):
+        chunk = company_ids[start : start + 1000]
+        for company in companies_service.list_companies(db, ids=chunk):
+            companies[company.id] = company.name
     drafts = []
-    for contact in contacts_service.list_contacts(db):
-        if contact.id not in wanted or contact.opted_out:
+    for contact in sorted(contacts, key=lambda c: c.id):
+        if contact.opted_out:
             continue
         values = {
             "first_name": contact.first_name,
@@ -225,8 +233,7 @@ def list_drafts(
     if company_id is not None:
         contact_ids = {
             contact.id
-            for contact in contacts_service.list_contacts(db)
-            if contact.company_id == company_id
+            for contact in contacts_service.list_contacts(db, company_id=company_id)
         }
 
     if contact_id is not None:
@@ -240,15 +247,24 @@ def list_drafts(
 def get_stats(db: Session) -> OutreachStats:
     templates = repository.list_templates(db, limit=None)
     drafts = repository.list_drafts(db, limit=None)
-    contacts = contacts_service.list_contacts(db)
-    companies = companies_service.list_companies(db)
-
+    # Only the people with drafts and their companies are loaded: with many
+    # thousands of contacts, the rest are counted by the database.
+    drafted = sorted({draft.contact_id for draft in drafts})
+    contacts = []
+    for start in range(0, len(drafted), 1000):
+        contacts += contacts_service.list_contacts(
+            db, ids=drafted[start : start + 1000]
+        )
     contacts_by_id = {contact.id: contact for contact in contacts}
+    company_ids = sorted({contact.company_id for contact in contacts})
+    companies = []
+    for start in range(0, len(company_ids), 1000):
+        chunk = company_ids[start : start + 1000]
+        companies += companies_service.list_companies(db, ids=chunk)
 
+    eligible_count = contacts_service.contact_stats(db).reachable_contacts
     eligible = {
-        contact.id
-        for contact in contacts
-        if not contact.opted_out and (contact.email or "").strip()
+        contact.id for contact in contacts if contacts_service.is_reachable(contact)
     }
 
     by_template: dict[int, int] = {}
@@ -268,13 +284,13 @@ def get_stats(db: Session) -> OutreachStats:
 
     covered = eligible & unique_contacts
 
-    coverage = round(len(covered) / len(eligible) * 100, 2) if eligible else 0.0
+    coverage = round(len(covered) / eligible_count * 100, 2) if eligible_count else 0.0
 
     return OutreachStats(
         total_templates=len(templates),
         total_drafts=len(drafts),
         unique_contacts_reached=len(unique_contacts),
-        eligible_contacts=len(eligible),
+        eligible_contacts=eligible_count,
         contacts_with_drafts=len(covered),
         coverage_percentage=coverage,
         drafts_by_template=[

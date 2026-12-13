@@ -8,7 +8,9 @@ from sqlalchemy.orm import DeclarativeBase, Session
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///recon.db")
 
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
-engine = create_engine(DATABASE_URL, connect_args=connect_args)
+# Sends many rows in one trip to Azure SQL, so the seed takes minutes, not hours.
+fast = {"fast_executemany": True} if DATABASE_URL.startswith("mssql+pyodbc") else {}
+engine = create_engine(DATABASE_URL, connect_args=connect_args, **fast)
 
 
 @event.listens_for(Engine, "connect")
@@ -25,6 +27,10 @@ class Base(DeclarativeBase):
 
 def create_tables() -> None:
     Base.metadata.create_all(engine)
+    # create_all skips tables that exist, so indexes added later are made here.
+    for table in Base.metadata.sorted_tables:
+        for index in table.indexes:
+            index.create(engine, checkfirst=True)
 
 
 def get_session() -> Iterator[Session]:

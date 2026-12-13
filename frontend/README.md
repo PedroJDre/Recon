@@ -92,8 +92,16 @@ Container Registry by GitHub Actions.
 All seven modules have been validated locally and in Azure,
 including cloud sourcing imports and cross-module operations.
 
-The public deployment is intended for fictional demonstration
-data only and has no authentication or tenant isolation.
+The public deployment is intended for demonstration data only
+(fictional people, and real companies from Wikidata) and has no
+authentication or tenant isolation.
+
+With about 100,000 companies, the pages never load every row:
+Companies and Contacts ask the server for one page at a time,
+company and contact pickers search as you type
+(`Recon.finder` in `js/app.js`), the overview uses
+`/api/companies/summary`, and the map draws every office from
+`/api/territory/lights` but only details up to 2,000 of them.
 
 See the main README for architecture, public URLs,
 deployment instructions and costs.

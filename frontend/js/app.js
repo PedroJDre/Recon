@@ -29,7 +29,62 @@
       aria-hidden="true">${icons[name] || ""}</svg>`;
   }
 
-  window.Recon = { icon };
+  // A text box that finds companies or contacts on the server while you type,
+  // instead of a list with every one of them. The chosen id goes in `hidden`.
+  let finders = 0;
+  function finder(input, hidden, { path, label, onPick = () => {} }) {
+    const list = document.createElement("datalist");
+    list.id = "recon-finder-" + ++finders;
+    input.setAttribute("list", list.id);
+    input.autocomplete = "off";
+    input.after(list);
+    let found = new Map();
+    let timer;
+    let asked = 0;
+
+    function pick(item) {
+      const value = item ? String(item.id) : "";
+      if (hidden.value === value) return;
+      hidden.value = value;
+      onPick(item);
+    }
+
+    input.addEventListener("input", () => {
+      const text = input.value.trim();
+      const match = found.get(text);
+      pick(match || null);
+      clearTimeout(timer);
+      if (match || text.length < 2) return;
+      timer = setTimeout(async () => {
+        const ask = ++asked;
+        try {
+          const response = await fetch(path + encodeURIComponent(text));
+          const items = response.ok ? await response.json() : [];
+          if (ask !== asked) return;
+          found = new Map(items.map((item) => [label(item), item]));
+          list.replaceChildren(...[...found.keys()].map((key) => new Option(key)));
+          const exact = found.get(input.value.trim());
+          if (exact) pick(exact);
+        } catch {
+          // Typing again tries again.
+        }
+      }, 200);
+    });
+
+    return {
+      set(item) {
+        input.value = item ? label(item) : "";
+        if (item) found.set(label(item), item);
+        pick(item);
+      },
+    };
+  }
+
+  const companyLabel = (company) => `${company.name} (${company.country})`;
+  const contactLabel = (contact) =>
+    `${contact.first_name} ${contact.last_name}, ${contact.job_title} #${contact.id}`;
+
+  window.Recon = { icon, finder, companyLabel, contactLabel };
 
   // Sidebar navigation.
   const navigation = Array.from(links, (link) => ({

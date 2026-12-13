@@ -108,9 +108,25 @@
   draftTemplateSelect.name = "template_id";
   draftTemplateSelect.required = true;
 
-  const draftContactSelect = el("select");
+  // Contacts and companies are found as you type: there can be too many for
+  // a list. Each search box keeps the chosen id in a hidden field.
+  function searchBox(placeholder, label) {
+    const box = el("input");
+    box.type = "search";
+    box.placeholder = placeholder;
+    box.setAttribute("aria-label", label);
+    const id = el("input");
+    id.type = "hidden";
+    return [box, id];
+  }
+  const contactPath = "/api/contacts/?limit=20&q=";
+  const [draftContactSearch, draftContactSelect] =
+    searchBox("Type a contact's name", "Contact");
   draftContactSelect.name = "contact_id";
-  draftContactSelect.required = true;
+  window.Recon.finder(draftContactSearch, draftContactSelect, {
+    path: contactPath,
+    label: window.Recon.contactLabel,
+  });
 
   const senderInput = el("input");
   senderInput.name = "sender_name";
@@ -121,6 +137,7 @@
   generateBtn.type = "submit";
   draftForm.append(
     draftTemplateSelect,
+    draftContactSearch,
     draftContactSelect,
     senderInput,
     generateBtn
@@ -131,13 +148,22 @@
   const draftFilters = el("div");
   draftFilters.className = "filters";
 
-  const contactFilter = el("select");
-  contactFilter.setAttribute("aria-label", "Filter by contact");
+  const [contactSearch, contactFilter] =
+    searchBox("Any contact", "Filter by contact");
+  const [companySearch, companyFilter] =
+    searchBox("Any company", "Filter by company");
+  window.Recon.finder(contactSearch, contactFilter, {
+    path: contactPath,
+    label: window.Recon.contactLabel,
+    onPick: () => loadAll(),
+  });
+  window.Recon.finder(companySearch, companyFilter, {
+    path: "/api/companies/?limit=20&q=",
+    label: window.Recon.companyLabel,
+    onPick: () => loadAll(),
+  });
 
-  const companyFilter = el("select");
-  companyFilter.setAttribute("aria-label", "Filter by company");
-
-  draftFilters.append(contactFilter, companyFilter);
+  draftFilters.append(contactSearch, contactFilter, companySearch, companyFilter);
 
   function draftsUrl() {
     const params = new URLSearchParams();
@@ -152,19 +178,6 @@
 
     const query = params.toString();
     return API + "/drafts" + (query ? "?" + query : "");
-  }
-
-  function fillFilter(select, items, label, name) {
-    const selected = select.value;
-
-    select.replaceChildren(new Option(label, ""));
-
-    for (const item of items) {
-      select.append(new Option(name(item), item.id));
-    }
-
-    select.value = selected;
-    if (select.selectedIndex === -1) select.value = "";
   }
 
   root.replaceChildren(
@@ -301,26 +314,6 @@
     }
   }
 
-  function renderContactsDropdown(contacts) {
-    draftContactSelect.replaceChildren();
-    if (!Array.isArray(contacts) || contacts.length === 0) {
-      const opt = el("option", "No contacts available");
-      opt.value = "";
-      draftContactSelect.append(opt);
-      return;
-    }
-    for (const c of contacts) {
-      const fullName = [c.first_name, c.last_name].filter(Boolean).join(" ");
-      const statusTag = c.opted_out ? " [OPTED OUT]" : "";
-      const opt = el(
-        "option",
-        (fullName || c.email || "Contact") + " (#" + c.id + ")" + statusTag
-      );
-      opt.value = String(c.id);
-      draftContactSelect.append(opt);
-    }
-  }
-
   function renderDrafts(drafts) {
     const head = el("tr");
     for (const label of ["ID", "Template ID", "Contact ID", "Sender", "Subject", "Body"]) {
@@ -403,34 +396,19 @@
 
   async function loadAll() {
     try {
-      const [stats, templates, drafts, contacts, companies] = await Promise.all([
+      const [stats, templates, drafts] = await Promise.all([
         requestUrl(API + "/stats"),
         requestUrl(API + "/"),
         requestUrl(draftsUrl()),
-        requestUrl("/api/contacts/"),
-        requestUrl("/api/companies/"),
       ]);
       renderStats(stats);
       renderTemplates(templates);
       renderDrafts(drafts);
-      renderContactsDropdown(contacts);
-
-      fillFilter(
-        contactFilter, contacts, "All contacts",
-        (contact) => contact.first_name + " " + contact.last_name
-      );
-
-      fillFilter(
-        companyFilter, companies, "All companies",
-        (company) => company.name
-      );
     } catch (problem) {
       showError(problem.message);
     }
   }
 
-  contactFilter.addEventListener("change", loadAll);
-  companyFilter.addEventListener("change", loadAll);
 
   window.addEventListener("hashchange", () => {
     if (window.location.hash === "#outreach") {

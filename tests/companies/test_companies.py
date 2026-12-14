@@ -2,10 +2,12 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
+from sqlalchemy.dialects import mssql
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
 from recon.companies.api import router as companies_router
+from recon.companies.models import CompanyRow
 from recon.companies.service import size_midpoint
 from recon.contacts.api import router as contacts_router
 from recon.db import Base, get_session
@@ -52,6 +54,27 @@ def create(client, company):
     response = client.post("/api/companies/", json=company)
     assert response.status_code == 201
     return response.json()
+
+
+def test_sql_server_company_text_columns():
+    dialect = mssql.dialect()
+    table = CompanyRow.__table__
+    assert {
+        c.name: (c.type.compile(dialect=dialect), c.nullable)
+        for c in table.columns
+        if c.name != "id"
+    } == {
+        "name": ("NVARCHAR(200)", False),
+        "website": ("NVARCHAR(200)", True),
+        "industry": ("VARCHAR(100)", False),
+        "country": ("NVARCHAR(100)", False),
+        "size_range": ("VARCHAR(20)", False),
+    }
+    assert {i.name: i.columns.keys() for i in table.indexes} == {
+        "ix_companies_name": ["name"],
+        "ix_companies_country": ["country"],
+        "ix_companies_industry": ["industry"],
+    }
 
 
 def test_create_and_list_companies(client):

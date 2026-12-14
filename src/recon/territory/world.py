@@ -130,6 +130,8 @@ def invent_people(company_id: int, row: dict[str, str], erased: set[str]) -> lis
         first, last = chance.choice(first_names), chance.choice(last_names)
         email = f"{first}.{last}@{domain}".lower()
         roll = chance.random()
+        # Consume the same draws even if this person was erased.
+        title = chance.choice(TITLES)
         if roll < 0.09:
             email = None
         if contacts_service.email_fingerprint(email) in erased:
@@ -140,19 +142,28 @@ def invent_people(company_id: int, row: dict[str, str], erased: set[str]) -> lis
                 "first_name": first,
                 "last_name": last,
                 "email": email,
-                "job_title": chance.choice(TITLES),
+                "job_title": title,
                 "opted_out": roll > 0.95,
             }
         )
     return people
 
 
+def missing_companies(session: Session, path: Path) -> Iterator[dict[str, str]]:
+    known = set(session.execute(select(CompanyRow.name, CompanyRow.country)))
+    for row in read_world(path):
+        key = row["name"], row["country"]
+        if key not in known:
+            # Also skip duplicates within the batch being assembled.
+            known.add(key)
+            yield row
+
+
 def load_world(session: Session, path: Path = WORLD, batch: int = BATCH) -> int:
     """Adds the companies of the file that are not there yet, each with its
     place and its people, in batches. Returns how many companies it added."""
-    known = set(session.execute(select(CompanyRow.name, CompanyRow.country)))
     erased = contacts_service.erased_fingerprints(session)
-    rows = (r for r in read_world(path) if (r["name"], r["country"]) not in known)
+    rows = missing_companies(session, path)
     added = 0
     while chunk := list(islice(rows, batch)):
         last_id = session.scalar(select(func.max(CompanyRow.id))) or 0
@@ -161,11 +172,19 @@ def load_world(session: Session, path: Path = WORLD, batch: int = BATCH) -> int:
             [{f: r[f] or None for f in COMPANY_FIELDS} for r in chunk],
         )
         new = session.execute(
-            select(CompanyRow.id, CompanyRow.name, CompanyRow.country).where(
-                CompanyRow.id > last_id
+            select(
+                CompanyRow.id, CompanyRow.name, CompanyRow.country, CompanyRow.website
+            ).where(CompanyRow.id > last_id)
+        ).all()
+        expected = {(r["name"], r["country"]): r["website"] or None for r in chunk}
+        stored = {(c.name, c.country): c.website for c in new}
+        if len(new) != len(chunk) or stored != expected:
+            session.rollback()
+            raise RuntimeError(
+                "Company batch did not round-trip. Check Unicode columns and "
+                "stop concurrent writes before retrying."
             )
-        )
-        ids = {(name, country): id_ for id_, name, country in new}
+        ids = {(c.name, c.country): c.id for c in new}
         locations, people = [], []
         for r in chunk:
             company_id = ids[r["name"], r["country"]]
@@ -173,8 +192,8 @@ def load_world(session: Session, path: Path = WORLD, batch: int = BATCH) -> int:
             locations.append(location | {"company_id": company_id, "address": None})
             people += invent_people(company_id, r, erased)
         session.execute(insert(CompanyLocationRow), locations)
-        session.execute(insert(ContactRow), people)
+        if people:
+            session.execute(insert(ContactRow), people)
         session.commit()
         added += len(chunk)
-        known.update(ids)
     return added

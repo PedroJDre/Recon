@@ -219,7 +219,12 @@ az containerapp update -n recon-web -g <resource-group> \
   --image acrreconlucrezia.azurecr.io/recon-web:<commit-sha>
 ```
 
-New tables and indexes are created when the API starts. To load the map data
+New tables and indexes are created when the API starts. **Existing Azure SQL
+databases** need the [company Unicode migration](docs/azure-sql-company-unicode.md)
+before running the world seed. Startup does not change existing column types.
+Keep other writers stopped while seeding.
+
+To load the map data
 (about 100,000 real companies and their fictional contacts; on the Basic tier it
 may take several minutes, and it can be run again if it stops):
 

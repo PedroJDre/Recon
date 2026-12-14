@@ -38,8 +38,10 @@ contacts, top fit scores, pipeline stages and expected revenue.
 
 ## Structure
 
-Recon uses a single FastAPI application with a separate router for each module
-and a shared SQLite database. The health check is available at `GET /api/health`.
+Recon uses a single FastAPI application with a separate router for each module.
+All modules share one database. Recon uses SQLite locally and Azure SQL Database
+in production.
+The health check is available at `GET /api/health`.
 
 Code for each module goes in `src/recon/<module>/`, and its tests go in
 `tests/<module>/`. Each module has `models.py`, `schemas.py`, `repository.py`,
@@ -66,7 +68,7 @@ flowchart LR
         campaigns --> pipeline
         users
     end
-    M --> DB[("SQLite database")]
+    M --> DB[("Shared database<br/>SQLite locally, Azure SQL in production")]
 ```
 
 The arrows between modules show the main calls to another module's `service.py`.
@@ -108,8 +110,10 @@ are created automatically on startup.
 
 Use Swagger UI to create and list records through the module endpoints.
 
-To fill the map with about 100,000 real companies from 203 countries, plus the
-fictional sample companies:
+The [local fixture](data/fixtures/territory/README.md) contains about 100,000
+real companies from 203 countries plus fictional samples. The
+[production dataset](#cloud-demonstration-dataset) is smaller. To populate
+the local map, run the seed command.
 
 ```bash
 uv run python -m recon.territory.seed
@@ -171,16 +175,16 @@ to permanently delete the stored data.
 ```mermaid
 flowchart TD
     Browser -->|HTTPS| Web
-    Browser -->|Public API HTTPS| API
-    subgraph Azure["Azure Container Apps"]
-        Web["Web Container App - nginx"]
-        API["API Container App - FastAPI"]
-        Web -->|API reverse proxy| API
-        API --> DB[("Database")]
+    Client["API client"] -->|HTTPS| API
+    subgraph Azure["Azure Container Apps · France Central"]
+        Web["recon-web · nginx"]
+        API["recon-app · FastAPI"]
+        Web -->|HTTPS reverse proxy| API
     end
-    GitHub["GitHub Actions"] --> ACR["Azure Container Registry"]
-    ACR --> Web
-    ACR --> API
+    API -->|ODBC Driver 18| DB[("Azure SQL Database · recon<br/>Standard S2 · 50 DTUs")]
+    GitHub["GitHub Actions"] -->|Build and push| ACR["Azure Container Registry"]
+    ACR -->|recon-web image| Web
+    ACR -->|recon-app image| API
 ```
 
 Azure Container Apps supports containerised services,
@@ -189,7 +193,10 @@ managing virtual machines.
 
 ### Azure deployment
 
-GitHub Actions builds two images:
+The [GitHub Actions workflow](.github/workflows/deploy.yml) builds both images
+from the same Dockerfiles as [Docker Compose](docker-compose.yml). The API uses
+[`Dockerfile`](Dockerfile) and the nginx web service uses
+[`frontend/Dockerfile`](frontend/Dockerfile).
 
 - `acrreconlucrezia.azurecr.io/recon-app:<commit-sha>`
 - `acrreconlucrezia.azurecr.io/recon-web:<commit-sha>`
@@ -202,10 +209,12 @@ Deployment procedure:
 1. Verify subscription, resource group and registry permissions.
 2. Build both images through GitHub Actions.
 3. Deploy the API with external HTTPS ingress and target port 8000.
-4. Configure DATABASE_URL for the selected database.
-5. Verify the public API /api/health endpoint.
+4. On `recon-app`, reference an Azure secret for `DATABASE_URL` and set
+   `RECON_WARM_UP=no`. This skips the background map and lead scoring queries
+   at startup. The API still caches results on demand.
+5. Verify the public API `/api/health` endpoint.
 6. Deploy the web image with external HTTPS ingress and target port 80.
-7. Set API_UPSTREAM to the public API HTTPS origin without a trailing slash.
+7. Set `API_UPSTREAM` to the public API HTTPS origin without a trailing slash.
 8. Verify the frontend, proxied API, OpenAPI and dashboard.
 9. Record the deployed image tags and public URLs.
 
@@ -224,9 +233,9 @@ databases** need the [company Unicode migration](docs/azure-sql-company-unicode.
 before running the world seed. Startup does not change existing column types.
 Keep other writers stopped while seeding.
 
-To load the map data
-(about 100,000 real companies and their fictional contacts; on the Basic tier it
-may take several minutes, and it can be run again if it stops):
+To load the full map fixture into a new deployment, run the seed below.
+It adds missing records, so running it against the current production database
+would change the counts reported below.
 
 ```bash
 az containerapp exec -n recon-app -g <resource-group> \
@@ -257,9 +266,8 @@ This configuration was tested locally against the public
 Azure API and returned HTTP 200.
 
 The application has no authentication or tenant isolation.
-The public deployment must only hold fictional people and
-companies from open data (Wikidata, CC0): never real
-personal data such as real names or emails.
+Use only fictional contacts and sample or open company data in the public
+deployment. Never enter real personal data such as names or email addresses.
 
 ### Azure resources
 
@@ -267,8 +275,9 @@ personal data such as real names or emails.
 |---|---|
 | Platform | Azure Container Apps, Consumption |
 | Environment | env-recon-v2 |
-| Region | France Central |
+| Container Apps region | France Central |
 | API Container App | recon-app |
+| API startup | `RECON_WARM_UP=no` |
 | API compute | 0.5 vCPU, 1 GiB RAM |
 | API scaling | 0-1 replicas |
 | Web Container App | recon-web |
@@ -276,74 +285,78 @@ personal data such as real names or emails.
 | Web scaling | 0-1 replicas |
 | Registry | acrreconlucrezia, Basic |
 | Database | Azure SQL Database, recon |
-| Database tier | Basic, 5 DTUs |
+| Database tier | Standard S2, 50 DTUs |
 | Database driver | Microsoft ODBC Driver 18 and pyodbc |
 | Budget | recon-monthly-budget |
 | Budget amount | 15, subscription currency |
-| Budget alerts | 50%, 80% and 100% of actual costs |
+| Budget alerts | Email when actual costs reach 50%, 80% and 100% of the budget |
 
 Public endpoints:
 
 - Frontend: https://recon-web.wittycoast-a8bceb3f.francecentral.azurecontainerapps.io
 - API: https://recon-app.wittycoast-a8bceb3f.francecentral.azurecontainerapps.io
 - API documentation: https://recon-app.wittycoast-a8bceb3f.francecentral.azurecontainerapps.io/docs
+- [API health](https://recon-app.wittycoast-a8bceb3f.francecentral.azurecontainerapps.io/api/health) and [health through nginx](https://recon-web.wittycoast-a8bceb3f.francecentral.azurecontainerapps.io/api/health)
 
 ### Estimated monthly costs
 
-| Azure service | Estimated monthly cost (USD) |
-|---|---:|
-| Container Apps | $0.00 |
-| Azure SQL Database Basic | $4.90 |
-| Azure Container Registry Basic | $5.00 |
-| Log Analytics and monitoring | $0.00 |
-| **Total** | **$9.90** |
+The estimate uses a **30-day month (720 hours)** and USD retail prices checked
+on 14 December 2026. It assumes the database and registry are in **France Central**,
+the deployment region [reviewed in PR #79](https://github.com/PedroJDre/Recon/pull/79).
+The SQL resource's location has not been independently confirmed.
 
-Estimates were provided by the deployment owner on
-12 December 2026 in GitHub issue #30.
+| Azure service | Pricing basis | Estimated monthly cost (USD) |
+|---|---|---:|
+| Azure SQL Database Standard S2 (50 DTUs) | [S2 DTUs](https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27SQL%20Database%27%20and%20armRegionName%20eq%20%27francecentral%27%20and%20skuName%20eq%20%27S2%27) at $3.025/day × 30 | $90.75 |
+| Azure Container Registry Basic | [Basic Registry Unit](https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Container%20Registry%27%20and%20armRegionName%20eq%20%27francecentral%27%20and%20skuName%20eq%20%27Basic%27) at $0.1666/day × 30 | $5.00 |
+| [Container Apps, Consumption](https://azure.microsoft.com/en-us/pricing/details/container-apps/) | Within the monthly subscription grants of 180,000 vCPU-seconds, 360,000 GiB-seconds and 2 million requests | $0.00 |
+| [Log Analytics and monitoring](https://azure.microsoft.com/en-us/pricing/details/monitor/) | Within the 5 GB monthly Analytics Logs allowance per billing account | $0.00 |
+| **Estimated total** | **30 days with S2 provisioned throughout** | **$95.75** |
 
-Container Apps and monitoring estimates assume usage
-remains within the applicable free allowances.
-Actual charges may vary with consumption, region,
-subscription terms and other resources.
+The Azure Retail Prices API quotes a daily rate for SQL.
+[Azure bills each hour](https://learn.microsoft.com/azure/azure-sql/database/single-database-scale)
+at the highest tier and compute size used during that hour, even if the apps
+scale to zero. Dividing the daily rate by 24 gives about **$0.12604 per hour**
+for S2. That rate applies from the upgrade hour onward. Earlier hours used Basic.
 
-The budget is 15 in the subscription currency, with
-email alerts at 50%, 80% and 100% of actual expenditure.
-The currency was not explicitly confirmed.
-A budget alert is not an automatic spending cap.
+**Actual expenditure** depends on time at each tier, usage, subscription terms
+and credits. The estimate assumes no extra storage, retention or data transfer
+charges. Check Azure Cost Management for actual costs. The
+[budget of 15 in the subscription currency](https://github.com/PedroJDre/Recon/issues/30#issuecomment-7652274639)
+triggers alerts and does not cap spending. The billing currency and amount
+spent have not been confirmed.
 
 ### Azure SQL tier decision
 
-Following the professor's recommendation to use Azure SQL
-serverless whenever feasible, the team evaluated serverless
-and Basic 5 DTUs.
+The team evaluated [serverless](https://learn.microsoft.com/azure/azure-sql/database/serverless-tier-overview)
+on the professor's recommendation. Pooled SQLAlchemy and pyodbc connections
+can keep sessions open and prevent auto-pause. A paused database would also
+take time to resume during a demo. The team initially chose **Basic (5 DTUs)**
+for its predictable cost.
 
-Basic was retained for its predictable estimated monthly
-cost and to avoid database resume delays during the demo.
-
-The current SQLAlchemy and pyodbc connection pooling
-configuration may prevent serverless auto-pause.
-The team therefore retained the existing database rather
-than introducing additional configuration changes before
-the final demonstration.
-
-References:
-
-- https://azure.microsoft.com/en-us/pricing/details/container-apps/
-- https://azure.microsoft.com/en-us/pricing/details/azure-sql-database/
-- https://learn.microsoft.com/azure/azure-sql/database/serverless-tier-overview
+With the larger production dataset, the team observed DTU saturation and slow
+responses on Basic. Upgrading to **Standard S2 (50 DTUs)** increased the
+[database capacity](https://learn.microsoft.com/azure/azure-sql/database/resource-limits-dtu-single-databases)
+while keeping the same shared Azure SQL database and hourly billing model.
 
 ### Deployment status
 
-The deployment owner confirmed that both Container Apps
-were redeployed on 12 December 2026 using images built
-from commit 424e383d3ce61e0ab3a14c3c01aecf1027799e1b.
+**Both public Azure Container Apps are operational.** On 14 December 2026,
+the frontend and API documentation returned HTTP 200. Both the direct API
+and nginx health checks returned HTTP 200 with `{"status":"ok"}`.
+[GitHub Actions built and published both images](https://github.com/PedroJDre/Recon/actions/runs/49324285938)
+for [`257efff`](https://github.com/PedroJDre/Recon/commit/257efff0a4ac5efb92f9583d101688b67261c0eb).
 
-Verified deployment image references:
+To check the cross-module feature, open the
+[Overview dashboard](https://recon-web.wittycoast-a8bceb3f.francecentral.azurecontainerapps.io/#dashboard)
+and select **Refresh data**. The dashboard combines company totals, contact
+reachability, top-scoring leads, the sales funnel and expected revenue.
+All four data requests succeeded through nginx during the 14 December check.
 
-- acrreconlucrezia.azurecr.io/recon-app:424e383d3ce61e0ab3a14c3c01aecf1027799e1b
-- acrreconlucrezia.azurecr.io/recon-web:424e383d3ce61e0ab3a14c3c01aecf1027799e1b
-
-Validation completed:
+On 12 December, [Lucrezia's deployment report](https://github.com/PedroJDre/Recon/issues/30#issuecomment-7652274639)
+recorded the earlier `424e383` images and confirmed persistence after a restart.
+The [team's integration checks](https://github.com/PedroJDre/Recon/issues/30#issuecomment-7651442998)
+covered the following areas.
 
 - Both public HTTPS endpoints.
 - 16 API endpoints and 14 frontend assets.
@@ -357,35 +370,29 @@ Validation completed:
 - Cloud database persistence after API container restart,
   verified by the deployment owner.
 
-Local validation also covered duplicate prevention,
-reimport protection, 122 passing automated tests and
-SQLite persistence after container recreation.
+Local checks also covered duplicate prevention, reimport protection and
+SQLite persistence after container recreation. At `257efff`, all 179 automated
+tests and both Ruff checks passed.
 
-Deployment evidence:
-
-https://github.com/PedroJDre/Recon/issues/30#issuecomment-7652274639
+For Milestone 4, submit the link to the commit tagged `m4` and provide a
+five-minute recording of the cloud demo as a backup for the live presentation.
 
 ### Cloud demonstration dataset
 
-The cloud demonstration dataset was prepared and validated
-on 12 December 2026.
+The production snapshot on 14 December 2026 matched the company summary,
+contact statistics and territory overview returned by the public API.
 
 | Metric | Validated value |
 |---|---:|
-| Companies | 22 |
-| Contacts | 55 |
-| Reachability | 100% |
-| Pipeline opportunities | 4 |
-| Pipeline value | EUR 100,000 |
-| Expected revenue | EUR 41,000 |
-| Outreach drafts | 3 |
-| Sourcing success rate | 100% |
+| Companies | 79,943 |
+| Contacts | 160,435 |
+| Company locations | 79,943 |
 
-The Azure sourcing import successfully added 20 companies
-and 50 contacts using the mock provider.
-
-These figures describe the demonstration dataset at the
-time of validation, not live production forecasts.
+Companies imported from [Wikidata](https://www.wikidata.org/) (CC0) are
+**real organisations**. The sample companies and all generated contacts are
+**fictional**. Generated email addresses use subdomains of `example.com`.
+The map has one location per company, and the territory overview reported
+zero unlocated companies.
 
 ### Project management
 
@@ -393,10 +400,8 @@ The team tracks its tasks in the GitHub Project Board:
 
 https://github.com/users/PedroJDre/projects/3
 
-All 15 repository issues were included in the board.
-At the time of the final board audit, 14 issues were closed
-and issue #30 remained in progress for Azure deployment
-and cost confirmation.
+All 15 repository issues were included in the board and were closed by
+14 December 2026, including [#30 on Azure deployment and costs](https://github.com/PedroJDre/Recon/issues/30).
 
 ### Code quality and tests
 

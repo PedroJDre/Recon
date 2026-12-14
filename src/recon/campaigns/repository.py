@@ -23,6 +23,17 @@ def list_campaigns(session: Session) -> list[CampaignRow]:
     return list(session.scalars(select(CampaignRow).order_by(CampaignRow.id.desc())))
 
 
+def get_campaign(session: Session, campaign_id: int) -> CampaignRow | None:
+    return session.get(CampaignRow, campaign_id)
+
+
+def list_draft_ids(session: Session, campaign_id: int) -> list[int]:
+    query = select(CampaignDraftRow.draft_id).where(
+        CampaignDraftRow.campaign_id == campaign_id
+    )
+    return list(session.scalars(query))
+
+
 def count_drafts(session: Session) -> dict[int, int]:
     query = select(CampaignDraftRow.campaign_id, func.count()).group_by(
         CampaignDraftRow.campaign_id

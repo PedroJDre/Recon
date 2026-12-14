@@ -17,7 +17,6 @@
   root.innerHTML = `
     <div class="contacts-heading">
       <div>
-        <span class="eyebrow">RELATIONSHIP MANAGEMENT</span>
         <h2>Contacts</h2>
         <p>Discover and manage your business relationships.</p>
       </div>
@@ -33,7 +32,6 @@
       <div class="kpi-card">
         <div class="kpi-heading">
           Total contacts
-          <span class="kpi-icon">${icon("contacts")}</span>
         </div>
         <strong id="contacts-total">—</strong>
         <small>People in your network</small>
@@ -42,7 +40,6 @@
       <div class="kpi-card">
         <div class="kpi-heading">
           Reachable contacts
-          <span class="kpi-icon">${icon("outreach")}</span>
         </div>
         <strong id="contacts-reachable">—</strong>
         <small>Available for outreach</small>
@@ -51,7 +48,6 @@
       <div class="kpi-card">
         <div class="kpi-heading">
           Reachability
-          <span class="kpi-icon">${icon("enrichment")}</span>
         </div>
         <strong id="contacts-rate">—</strong>
         <small>Percentage of reachable contacts</small>
@@ -102,7 +98,6 @@
 
       <div class="drawer-header">
         <div>
-          <span class="eyebrow">CONTACT DETAILS</span>
           <h2 id="contact-drawer-title">New contact</h2>
         </div>
         <button id="contact-close" type="button"
@@ -500,8 +495,8 @@
 
     if (requestId !== statsRequest) return;
 
-    find("#contacts-total").textContent = stats.total_contacts;
-    find("#contacts-reachable").textContent = stats.reachable_contacts;
+    find("#contacts-total").textContent = stats.total_contacts.toLocaleString("en-US");
+    find("#contacts-reachable").textContent = stats.reachable_contacts.toLocaleString("en-US");
     find("#contacts-rate").textContent =
       `${stats.reachability_percentage.toFixed(2)}%`;
   }

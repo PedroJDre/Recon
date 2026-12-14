@@ -249,7 +249,7 @@
       el("th", "Company"), el("th", "Drafts generated")
     );
 
-    const companyRows = stats.drafts_by_company.map((item) => {
+    const companyRows = stats.drafts_by_company.filter((item) => item.draft_count).map((item) => {
       const row = el("tr");
       row.append(
         el("td", item.company_name),

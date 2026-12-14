@@ -99,6 +99,11 @@ def is_erased(session: Session, email: str | None) -> bool:
     return fingerprint is not None and repository.is_erased(session, fingerprint)
 
 
+def erased_fingerprints(session: Session) -> set[str]:
+    """The fingerprints of every erased contact, for bulk imports."""
+    return repository.list_erased(session)
+
+
 class ContactInUseError(ValueError):
     """The contact has related records and cannot be deleted."""
 

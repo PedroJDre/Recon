@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from recon.territory.models import CompanyLocationRow
@@ -18,6 +18,10 @@ def list_locations(
     if city is not None:
         query = query.where(CompanyLocationRow.city == city)
     return list(session.scalars(query))
+
+
+def count_locations(session: Session) -> int:
+    return session.scalar(select(func.count()).select_from(CompanyLocationRow)) or 0
 
 
 def get_location(session: Session, company_id: int) -> CompanyLocationRow | None:

@@ -85,6 +85,11 @@ def add_drafts(db: Session, drafts: list[DraftRow]) -> list[DraftRow]:
     return drafts
 
 
+def list_draft_contacts(db: Session, draft_ids: list[int]) -> list[int]:
+    query = select(DraftRow.contact_id).where(DraftRow.id.in_(draft_ids))
+    return list(db.scalars(query))
+
+
 def list_drafts(
     db: Session,
     skip: int = 0,

@@ -20,6 +20,8 @@ def test_frontend_assets_are_served():
             "/js/dashboard.js",
             "/js/contacts.js",
             "/js/map.js",
+            "/js/funnel.js",
+            "/fonts/schibsted-grotesk-latin.woff2",
             "/map.css",
             "/geo/countries.json",
             "/geo/regions/ESP.json",

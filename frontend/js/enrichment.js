@@ -49,15 +49,12 @@
     return container;
   }
 
-  function pageHeading(title, intro, category) {
+  function pageHeading(title, intro) {
     const header = el("div");
     header.className = "dashboard-heading";
 
     const text = el("div");
-    const eyebrow = el("span", category);
-    eyebrow.className = "eyebrow";
-
-    text.append(eyebrow, title, intro);
+    text.append(title, intro);
     header.append(text);
     return header;
   }
@@ -155,7 +152,7 @@
   );
 
   root.replaceChildren(
-    pageHeading(title, intro, "LEAD INTELLIGENCE"),
+    pageHeading(title, intro),
     stats,
     form,
     error,
@@ -226,23 +223,14 @@
     rulesTable.replaceChildren(head, ...rows);
   }
 
-  // One score request per contact, then sort from best to worst fit.
+  // The API scores everyone at once and returns the best contacts first.
   async function loadScores() {
-    const contacts = await request("/api/contacts/");
-    const results = [];
-    for (const contact of contacts) {
-      const result = await request(API + "/score/" + contact.id);
-      results.push({ contact, result });
-    }
-    results.sort((a, b) => b.result.score - a.result.score);
+    const { contacts, average, best } = await request(API + "/scores?limit=100");
 
-    contactsMetric.value.textContent = results.length;
-
-    const average = results.length
-      ? results.reduce((sum, item) => sum + item.result.score, 0)
-          / results.length
-      : null;
-
+    scoresTitle.textContent = contacts > best.length
+      ? "Contact fit scores (best " + best.length + ")"
+      : "Contact fit scores";
+    contactsMetric.value.textContent = contacts.toLocaleString("en-US");
     averageMetric.value.textContent =
       average === null ? "N/A" : average.toFixed(1);
 
@@ -250,11 +238,11 @@
     for (const label of ["Contact", "Job title", "Fit score", "Reasons"]) {
       head.append(el("th", label));
     }
-    const rows = results.map(({ contact, result }) => {
+    const rows = best.map((result) => {
       const row = el("tr");
       row.append(
-        el("td", contact.first_name + " " + contact.last_name),
-        el("td", contact.job_title),
+        el("td", result.name),
+        el("td", result.job_title),
         (() => {
           const cell = el("td");
           const score = el("span", result.score + " / 100");

@@ -208,6 +208,11 @@ def create_drafts(
     return repository.add_drafts(db, drafts)
 
 
+def list_draft_contacts(db: Session, draft_ids: list[int]) -> list[int]:
+    """The ids of the contacts these drafts were written for."""
+    return repository.list_draft_contacts(db, draft_ids)
+
+
 def list_drafts(
     db: Session,
     skip: int = 0,

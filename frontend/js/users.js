@@ -48,15 +48,12 @@
     return container;
   }
 
-  function pageHeading(title, intro, category) {
+  function pageHeading(title, intro) {
     const header = el("div");
     header.className = "dashboard-heading";
 
     const text = el("div");
-    const eyebrow = el("span", category);
-    eyebrow.className = "eyebrow";
-
-    text.append(eyebrow, title, intro);
+    text.append(title, intro);
     header.append(text);
     return header;
   }
@@ -134,7 +131,7 @@
   );
 
   root.replaceChildren(
-    pageHeading(title, intro, "TEAM MANAGEMENT"),
+    pageHeading(title, intro),
     stats,
     distribution,
     form,

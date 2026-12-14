@@ -104,3 +104,60 @@ def test_seed_loads_once_and_places_every_company(session):
     erased = next(c for c in contacts_service.list_contacts(session) if c.email)
     contacts_service.delete_contact(session, erased.id)
     assert seed.load_contacts(session, ids) == 0
+
+
+MADRID_CIRCLE = {"latitude": 40.42, "longitude": -3.69}
+
+
+def test_distance():
+    madrid_to_barcelona = service.distance_km(40.4168, -3.7038, 41.3874, 2.1686)
+    assert madrid_to_barcelona == pytest.approx(505, abs=3)
+    across_the_date_line = service.distance_km(0, 179.5, 0, -179.5)
+    assert across_the_date_line == pytest.approx(111, abs=1)
+
+
+def test_circle(world):
+    small = overview(world, **MADRID_CIRCLE, radius_km=5)
+    assert [pin["name"] for pin in small["pins"]] == ["Acme"]
+    assert small["place"] == "5 km around Madrid"
+    assert small["areas"] == []
+    assert overview(world, **MADRID_CIRCLE, radius_km=50)["companies"] == 2
+    at_sea = overview(world, latitude=0, longitude=0, radius_km=10)
+    assert (at_sea["companies"], at_sea["place"]) == (0, "Circle")
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"radius_km": 5},
+        MADRID_CIRCLE,
+        MADRID_CIRCLE | {"radius_km": 0},
+        MADRID_CIRCLE | {"radius_km": 5, "country_code": "ESP"},
+    ],
+)
+def test_wrong_circle_is_rejected(client, params):
+    assert client.get("/api/territory/", params=params).status_code == 422
+
+
+def test_best_leads_use_the_enrichment_rules(world):
+    assert overview(world)["best"] == []
+    rules = [("job_title", "Head of Sales", 60), ("industry", "Software", 30)]
+    for field, value, points in rules:
+        rule = {"field": field, "value": value, "points": points}
+        assert world.post("/api/enrichment/", json=rule).status_code == 201
+    best = [(lead["name"], lead["score"]) for lead in overview(world)["best"]]
+    assert best == [("Nina Ruiz", 90), ("Ana Ruiz", 30)]
+
+
+def search(client, text):
+    response = client.get("/api/territory/search", params={"q": text})
+    assert response.status_code == 200
+    return [(result["kind"], result["name"]) for result in response.json()]
+
+
+def test_search(world):
+    assert search(world, "spa") == [("country", "Spain")]
+    assert search(world, "cordoba") == [("city", "Córdoba"), ("region", "Córdoba")]
+    assert search(world, "ACME") == [("company", "Acme")]
+    assert search(world, "nowhere") == []
+    assert search(world, " ") == []

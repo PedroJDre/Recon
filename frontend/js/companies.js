@@ -51,11 +51,8 @@
   title.className = "dashboard-heading";
 
   const heading = el("div");
-  const eyebrow = el("span", "MARKET INTELLIGENCE");
-  eyebrow.className = "eyebrow";
 
   heading.append(
-    eyebrow,
     el("h2", "Companies"),
     el("p", "Explore and manage your target companies.")
   );
@@ -339,7 +336,7 @@
     summary.hidden = false;
     summaryMessage.hidden = true;
 
-    totalValue.textContent = data.total;
+    totalValue.textContent = data.total.toLocaleString("en-US");
 
     averageValue.textContent =
       data.average_size == null

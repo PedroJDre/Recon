@@ -1,7 +1,9 @@
 from datetime import UTC, datetime
+from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from recon.pipeline.schemas import Stage
 from recon.territory.schemas import Audience
 
 
@@ -12,6 +14,17 @@ class NewCampaign(BaseModel):
     template_id: int = Field(gt=0)
     sender_name: str = Field(min_length=1, max_length=100)
     audience: Audience
+    deal_value: Decimal = Field(default=0, ge=0, max_digits=12, decimal_places=2)
+
+
+class CampaignFunnel(BaseModel):
+    """How many people of the campaign reached each stage of the pipeline."""
+
+    reached: dict[Stage, int]
+
+
+class SimulatedReplies(CampaignFunnel):
+    moved: int
 
 
 class CampaignOut(BaseModel):

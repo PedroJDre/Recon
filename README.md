@@ -26,11 +26,12 @@ revenue from its stage in the pipeline.
 2. `contacts` (#2): people at those companies, including GDPR delete.
 3. `enrichment` (#3): score how well each lead fits the ideal customer profile.
 4. `outreach` (#4): email templates and personalised drafts. It does not send emails.
-5. `pipeline` (#5): deal values, stages, history, conversion rates and expected revenue.
+5. `pipeline` (#5): deal values, stages, history, sales funnel and expected revenue.
 6. `sourcing` (#6): data sources, and a sync job that brings in company and contact data.
 7. `users` (#7): who uses the application, and which data belongs to whom.
 8. `territory`: where each company's office is, and the figures behind the map.
-9. `campaigns`: one draft per person in an area of the map. It does not send emails.
+9. `campaigns`: one draft and one deal per person in an area of the map. It does not
+   send emails.
 
 **Cross-module feature:** a dashboard that combines company count, reachable
 contacts, top fit scores, pipeline stages and expected revenue.
@@ -62,6 +63,7 @@ flowchart LR
         territory --> contacts
         campaigns --> territory
         campaigns --> outreach
+        campaigns --> pipeline
         users
     end
     M --> DB[("SQLite database")]
@@ -106,13 +108,21 @@ are created automatically on startup.
 
 Use Swagger UI to create and list records through the module endpoints.
 
-To fill the map with fictional companies and contacts from 29 countries:
+To fill the map with fictional companies and contacts from 219 countries and
+territories:
 
 ```bash
 uv run python -m recon.territory.seed
 ```
 
 It can run again safely: it only adds what is missing.
+
+On the map you can search for a place or a company, go from country to region to city,
+or draw a circle, and create a campaign for the people there. They enter the pipeline as
+"New", and the funnel on the map, the overview and the pipeline page refreshes every few
+seconds. Recon does not send emails, so nobody can answer: **Simulate replies**
+(`POST /api/campaigns/{id}/simulate`) moves the campaign's deals forward for demos. Those
+stages are invented and stay in the pipeline history.
 
 To stop the application, press `Ctrl+C`.
 
@@ -613,6 +623,13 @@ OpenFreeMap) and tested the page in a browser. Prompts, summarised: a world map 
 choose a country, province and city and target campaigns there with exact lead
 locations; build it like a professional front-end developer and web designer; keep
 the Azure deployment in mind.
+
+For the demo, Pedro then asked Claude Code to add fictional leads from all around the
+world, make the page look as professional as possible and add a sales funnel that updates
+by itself. Claude Code wrote all of that code and its tests: the larger data set, the
+search, the circles, the best leads of an area, the 3D view, the new visual design of the
+whole frontend, the funnel, the simulated replies and the endpoint that scores every
+contact at once. It also proposed the design and checked the pages in a browser.
 
 
 ### Pau - Milestone 4 infrastructure

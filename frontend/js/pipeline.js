@@ -13,6 +13,8 @@
     meeting: "Meeting",
   };
 
+  const MAX_CARDS = 25; // Per column: a campaign can start hundreds of deals.
+
   const money = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "EUR",
@@ -20,6 +22,7 @@
 
   // Data loaded from the API. Contact and company names are looked up by id.
   let entries = [];
+  let shownMetrics = "";
   let contacts = {};
   let companies = {};
 
@@ -80,7 +83,7 @@
       "in the deal's history."
   );
   const kpis = el("div", undefined, "stats-grid");
-  const rates = el("p", undefined, "pipeline-rates");
+  const funnel = window.ReconFunnel.create();
   const form = el("form");
   const message = el("p", undefined, "error pipeline-message");
   const board = el("div", undefined, "pipeline-board");
@@ -115,7 +118,7 @@
   add.type = "submit";
   form.append(contactLabel, stageLabel, valueLabel, add);
 
-  root.replaceChildren(title, intro, kpis, rates, form, message, board);
+  root.replaceChildren(title, intro, kpis, funnel.element, form, message, board);
 
   function showError(text) {
     message.textContent = text;
@@ -152,14 +155,7 @@
       })
     );
 
-    const parts = Object.entries(metrics.conversion_rates).map(
-      ([name, rate]) => {
-        const [from, to] = name.split("_to_");
-        const shown = rate === null ? "no data" : rate + "%";
-        return LABELS[from] + " → " + LABELS[to] + ": " + shown;
-      }
-    );
-    rates.textContent = "Conversion rates. " + parts.join(" · ");
+    funnel.update(metrics.reached);
   }
 
   function renderContactOptions() {
@@ -185,7 +181,7 @@
     try {
       await request(API + "/" + entry.id, sendJson("PATCH", { stage }));
       showError("");
-      await load();
+      await loadDeals();
     } catch (problem) {
       showError(problem.message);
     }
@@ -198,7 +194,7 @@
     try {
       await request(API + "/" + entry.id, { method: "DELETE" });
       showError("");
-      await load();
+      await loadDeals();
     } catch (problem) {
       showError(problem.message);
     }
@@ -310,7 +306,11 @@
       if (deals.length === 0) {
         cards.append(el("p", "No deals", "empty-state"));
       }
-      cards.append(...deals.map(renderCard));
+      cards.append(...deals.slice(0, MAX_CARDS).map(renderCard));
+      if (deals.length > MAX_CARDS) {
+        const more = deals.length - MAX_CARDS;
+        cards.append(el("p", "And " + more + " more", "empty-state"));
+      }
 
       column.addEventListener("dragover", (event) => {
         event.preventDefault();
@@ -335,20 +335,40 @@
     board.replaceChildren(...columns);
   }
 
+  async function loadDeals() {
+    const [entryList, metrics] = await Promise.all([
+      request(API + "/"),
+      request(API + "/metrics"),
+    ]);
+    entries = entryList;
+    shownMetrics = JSON.stringify(metrics);
+    renderMetrics(metrics);
+    renderBoard();
+  }
+
   async function load() {
     try {
-      const [entryList, contactList, companyList, metrics] = await Promise.all([
-        request(API + "/"),
+      const [contactList, companyList] = await Promise.all([
         request("/api/contacts/"),
         request("/api/companies/"),
-        request(API + "/metrics"),
       ]);
-      entries = entryList;
       contacts = Object.fromEntries(contactList.map((c) => [c.id, c]));
       companies = Object.fromEntries(companyList.map((c) => [c.id, c]));
       renderContactOptions();
-      renderMetrics(metrics);
-      renderBoard();
+      await loadDeals();
+    } catch (problem) {
+      showError(problem.message);
+    }
+  }
+
+  // Shows the changes made elsewhere, without interrupting somebody who is
+  // dragging a card or reading a history.
+  async function refresh() {
+    const busy = ".dragging, .pipeline-history:not([hidden])";
+    if (board.querySelector(busy)) return;
+    try {
+      const metrics = await request(API + "/metrics");
+      if (JSON.stringify(metrics) !== shownMetrics) await loadDeals();
     } catch (problem) {
       showError(problem.message);
     }
@@ -362,7 +382,7 @@
       await request(API + "/", sendJson("POST", values));
       form.reset();
       showError("");
-      await load();
+      await loadDeals();
     } catch (problem) {
       showError(problem.message);
     }
@@ -375,5 +395,6 @@
     }
   });
 
-  load();
+  window.ReconFunnel.keepFresh(root, refresh);
+  if (!root.hidden) load();
 })();

@@ -1,12 +1,18 @@
 """Shared fixtures for the tests that cross several modules (the map and the
 campaigns). Folders with their own conftest.py or fixtures keep using theirs."""
 
+import os
+
+# The tests use their own databases: the warm-up would read the real one.
+os.environ["RECON_WARM_UP"] = "no"
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
+from recon.cache import forget
 from recon.db import Base, get_session
 from recon.main import app
 
@@ -29,6 +35,12 @@ CORDOBA = {
     "latitude": -31.41,
     "longitude": -64.18,
 }
+
+
+@pytest.fixture(autouse=True)
+def empty_cache():
+    """Each test starts without answers kept from another test's database."""
+    forget()
 
 
 @pytest.fixture

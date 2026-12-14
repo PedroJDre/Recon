@@ -1,5 +1,3 @@
-from collections import Counter
-
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -15,8 +13,16 @@ def create_company(session: Session, new: NewCompany) -> CompanyRow:
     return repository.add_company(session, company)
 
 
-def list_companies(session: Session) -> list[CompanyRow]:
-    return repository.list_companies(session)
+def list_companies(
+    session: Session, skip: int = 0, limit: int | None = None, **filters
+) -> list[CompanyRow]:
+    """Filters: text (part of the name, industry, country or website),
+    industry, country and ids."""
+    return repository.list_companies(session, skip, limit, **filters)
+
+
+def count_companies(session: Session, **filters) -> int:
+    return repository.count_companies(session, **filters)
 
 
 def get_company(session: Session, company_id: int) -> CompanyRow:
@@ -60,15 +66,22 @@ def size_midpoint(size_range: str) -> float | None:
 
 
 def market_summary(session: Session) -> MarketSummary:
-    companies = repository.list_companies(session)
-    sizes = [size_midpoint(company.size_range) for company in companies]
-    known_sizes = [size for size in sizes if size is not None]
+    """Counted by the database, so it stays fast with many companies."""
+    sizes = repository.count_by(session, CompanyRow.size_range)
+    known = {
+        size_midpoint(size): count
+        for size, count in sizes.items()
+        if size_midpoint(size) is not None
+    }
+    known_count = sum(known.values())
     average_size = (
-        round(sum(known_sizes) / len(known_sizes), 1) if known_sizes else None
+        round(sum(size * count for size, count in known.items()) / known_count, 1)
+        if known_count
+        else None
     )
     return MarketSummary(
-        total=len(companies),
-        by_industry=dict(Counter(c.industry for c in companies).most_common()),
-        by_country=dict(Counter(c.country for c in companies).most_common()),
+        total=sum(sizes.values()),
+        by_industry=repository.count_by(session, CompanyRow.industry),
+        by_country=repository.count_by(session, CompanyRow.country),
         average_size=average_size,
     )

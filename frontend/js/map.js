@@ -8,6 +8,7 @@
   const TILES = "https://tiles.openfreemap.org";
   // Same limit as MAX_RECIPIENTS in campaigns/service.py.
   const MAX_RECIPIENTS = 500;
+  const LISTED_COMPANIES = 100; // The list stays short; the map shows the rest.
 
   // The map is always the Earth at night, so that the leads are its lights.
   const COLORS = {
@@ -474,8 +475,17 @@
       );
     }
     if ((place.region || place.circle) && data.pins.length) {
-      const pins = [...data.pins].sort((a, b) => a.name.localeCompare(b.name));
-      sections.push(listSection("Companies", pins.map(companyRow)));
+      const pins = [...data.pins]
+        .sort((a, b) => b.contacts - a.contacts || a.name.localeCompare(b.name))
+        .slice(0, LISTED_COMPANIES);
+      const section = listSection("Companies", pins.map(companyRow));
+      if (data.companies > pins.length) {
+        section.append(el("p", { class: "map-launch-note" },
+          "The " + pins.length + " with most people, of " +
+          plural(data.companies, "company", "companies") +
+          ". Zoom into a city or add a filter to see the rest."));
+      }
+      sections.push(section);
     }
     if (data.unlocated) {
       sections.push(
@@ -1060,7 +1070,12 @@
     results.setAttribute("aria-busy", "true");
     launch.disabled = true;
     try {
-      const result = answers.get(query) || await request(API + "/?" + query);
+      // The overview sends up to 2,000 offices with their details; the lights
+      // are every office, as bare coordinates.
+      const result = answers.get(query) || await Promise.all([
+        request(API + "/?" + query),
+        request(API + "/lights?" + query),
+      ]).then(([overview, lights]) => ({ ...overview, lights }));
       answers.set(query, result);
       if (current !== latestLoad) return;
       data = { ...result, circle };
@@ -1423,13 +1438,23 @@
         paint: { "line-color": c.pin, "line-width": 2.5 },
       },
       {
-        // Offices close together add up, like city lights from space.
-        id: "lights", type: "circle", source: "pins", maxzoom: 9,
+        // Every office of the audience, even the ones without a pin: close
+        // together they add up, like city lights from space.
+        id: "lights", type: "circle", source: "lights", maxzoom: 9,
         paint: {
           "circle-color": c.pin, "circle-blur": 1,
           "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 7, 8, 24],
+          // Softer than with a few offices: thousands overlap in big cities.
           "circle-opacity":
-            ["interpolate", ["linear"], ["zoom"], 1, 0.5, 6, 0.35, 9, 0],
+            ["interpolate", ["linear"], ["zoom"], 1, 0.4, 6, 0.2, 9, 0],
+        },
+      },
+      {
+        id: "specks", type: "circle", source: "lights", maxzoom: 7,
+        paint: {
+          "circle-color": c.core,
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 0.7, 6, 1.6],
+          "circle-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.8, 7, 0],
         },
       },
       {
@@ -1556,6 +1581,7 @@
           circle: { type: "geojson", data: empty },
           beacon: { type: "geojson", data: empty },
           pins: { type: "geojson", data: empty, promoteId: "company_id" },
+          lights: { type: "geojson", data: empty },
         },
         layers: layers(),
       },
@@ -1604,6 +1630,12 @@
   function paintData() {
     if (!mapReady || !data) return;
     map.getSource("pins").setData(points(data.pins));
+    map.getSource("lights").setData({
+      type: "FeatureCollection",
+      features: (data.lights || []).map((coordinates) => ({
+        type: "Feature", properties: {}, geometry: { type: "Point", coordinates },
+      })),
+    });
     map.getSource("areas").setData(points(data.areas));
 
     // Colours compare the areas of the list: countries, or a country's

@@ -1,6 +1,6 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
 from recon.contacts import service
@@ -21,8 +21,26 @@ def create_contact(new: NewContact, session: SessionDep) -> ContactOut:
 
 
 @router.get("/")
-def list_contacts(session: SessionDep) -> list[ContactOut]:
-    return service.list_contacts(session)
+def list_contacts(
+    session: SessionDep,
+    response: Response,
+    q: Annotated[str | None, Query(max_length=100)] = None,
+    company_id: Annotated[int | None, Query(gt=0)] = None,
+    ids: Annotated[str | None, Query(pattern=r"^\d+(,\d+){0,199}$")] = None,
+    status: Literal["reachable", "no_email", "opted_out"] | None = None,
+    skip: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int | None, Query(ge=1, le=1000)] = None,
+) -> list[ContactOut]:
+    """Without limit it returns every contact. The total that match the
+    filters goes in the X-Total-Count header, for pages."""
+    filters = {
+        "text": q,
+        "company_id": company_id,
+        "ids": [int(i) for i in ids.split(",")] if ids else None,
+        "status": status,
+    }
+    response.headers["X-Total-Count"] = str(service.count_contacts(session, **filters))
+    return service.list_contacts(session, skip, limit, **filters)
 
 
 @router.get("/stats")

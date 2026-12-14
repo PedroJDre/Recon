@@ -184,17 +184,11 @@
     );
   }
 
-  function renderIndustries(companies) {
+  // The database counts the companies of each industry: see /summary.
+  function renderIndustries(byIndustry) {
     const container = find("#dashboard-industries");
 
-    const counts = new Map();
-
-    for (const company of companies) {
-      const industry = company.industry || "Unclassified";
-      counts.set(industry, (counts.get(industry) || 0) + 1);
-    }
-
-    const ordered = Array.from(counts.entries())
+    const ordered = Object.entries(byIndustry)
       .sort((a, b) => b[1] - a[1]);
       if (
   ordered.length &&
@@ -288,16 +282,16 @@
     setText("#dashboard-message", "Loading workspace data...");
 
     try {
-      const [companies, stats] =
+      const [market, stats] =
         await Promise.all([
-          request("/api/companies/"),
+          request("/api/companies/summary"),
           request("/api/contacts/stats"),
         ]);
 
-      setText("#kpi-companies", numberFormat.format(companies.length));
+      setText("#kpi-companies", numberFormat.format(market.total));
 
       renderReachability(stats);
-      renderIndustries(companies);
+      renderIndustries(market.by_industry);
 
       await Promise.all([refreshPipeline(), renderLeads()]);
 

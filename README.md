@@ -108,14 +108,25 @@ are created automatically on startup.
 
 Use Swagger UI to create and list records through the module endpoints.
 
-To fill the map with fictional companies and contacts from 219 countries and
-territories:
+To fill the map with about 100,000 real companies from 203 countries, plus the
+fictional sample companies:
 
 ```bash
 uv run python -m recon.territory.seed
 ```
 
-It can run again safely: it only adds what is missing.
+It can run again safely: it only adds what is missing. Locally it takes under a
+minute. The real companies (name, website, industry, country, headquarters and,
+when known, employees) come from [Wikidata](https://www.wikidata.org), which is
+CC0: free to use for anything. The people at those companies are **invented**:
+their emails end in `example.com`, so nobody real can be reached. Companies
+without a known size show `Unknown` instead of an invented one.
+
+With that much data, every page asks the server only for what it shows: tables
+come in pages (`skip`, `limit` and an `X-Total-Count` header), counts and scores
+are worked out by the database, the map sends up to 2,000 offices with details
+plus the coordinates of all of them (`GET /api/territory/lights`), and slow
+answers are kept in memory until something changes (`recon/cache.py`).
 
 On the map you can search for a place or a company, go from country to region to city,
 or draw a circle, and create a campaign for the people there. They enter the pipeline as
@@ -208,7 +219,9 @@ az containerapp update -n recon-web -g <resource-group> \
   --image acrreconlucrezia.azurecr.io/recon-web:<commit-sha>
 ```
 
-New tables are created when the API starts. To load the fictional map data:
+New tables and indexes are created when the API starts. To load the map data
+(about 100,000 real companies and their fictional contacts; on the Basic tier it
+may take several minutes, and it can be run again if it stops):
 
 ```bash
 az containerapp exec -n recon-app -g <resource-group> \
@@ -239,7 +252,9 @@ This configuration was tested locally against the public
 Azure API and returned HTTP 200.
 
 The application has no authentication or tenant isolation.
-Only fictional data should be used in the public deployment.
+The public deployment must only hold fictional people and
+companies from open data (Wikidata, CC0): never real
+personal data such as real names or emails.
 
 ### Azure resources
 
@@ -425,7 +440,8 @@ module through its `service.py`. Tests go in `tests/<module>/`.
 - Dates are stored in UTC and returned in ISO 8601.
 - Tables that hold a user's data have a `user_id` foreign key to `users.id`.
 - Contacts are fictional (Faker, `@example.com`). Company data comes from
-  People Data Labs under CC BY 4.0.
+  People Data Labs under CC BY 4.0, and the map's real companies from Wikidata
+  under CC0 (`data/fixtures/territory/world_companies.csv.gz`).
 
 ### Workflow
 
@@ -630,6 +646,17 @@ by itself. Claude Code wrote all of that code and its tests: the larger data set
 search, the circles, the best leads of an area, the 3D view, the new visual design of the
 whole frontend, the funnel, the simulated replies and the endpoint that scores every
 contact at once. It also proposed the design and checked the pages in a browser.
+
+Pedro then asked for many more companies, from public databases. Claude Code proposed
+using real companies from Wikidata (CC0) and keeping the people fictional, because the
+public app has no login and real personal emails would break the GDPR and Spain's
+anti-spam law. It downloaded and filtered the data (100,000 companies, without schools,
+libraries and other places that are not companies), wrote the loader, and changed the
+backend and the pages of every module so they keep working with that much data: pages
+from the server, counts and scores in the database, search boxes instead of long lists,
+a cache, and the lights of the map. It also wrote the tests and checked the pages in a
+browser. Prompts, summarised: many more companies for the demo, about 100,000; look for
+public databases of companies and leads and add everything found.
 
 
 ### Pau - Milestone 4 infrastructure

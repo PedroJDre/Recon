@@ -88,11 +88,16 @@
   const message = el("p", undefined, "error pipeline-message");
   const board = el("div", undefined, "pipeline-board");
 
+  // Contacts are found as you type: there can be too many for a list.
   const contactLabel = el("label", "Contact");
-  const contactSelect = el("select");
-  contactSelect.name = "contact_id";
-  contactSelect.required = true;
-  contactLabel.append(contactSelect);
+  const contactSearch = el("input");
+  contactSearch.type = "search";
+  contactSearch.required = true;
+  contactSearch.placeholder = "Type a name";
+  const contactId = el("input");
+  contactId.type = "hidden";
+  contactId.name = "contact_id";
+  contactLabel.append(contactSearch, contactId);
 
   const stageLabel = el("label", "Stage");
   const stageSelect = el("select");
@@ -158,20 +163,32 @@
     funnel.update(metrics.reached);
   }
 
-  function renderContactOptions() {
-    const options = Object.values(contacts).map((contact) => {
-      const option = el(
-        "option",
-        contact.first_name + " " + contact.last_name
+  const contactFinder = window.Recon.finder(contactSearch, contactId, {
+    path: "/api/contacts/?limit=20&q=",
+    label: window.Recon.contactLabel,
+    onPick: (contact) => {
+      contactSearch.setCustomValidity(
+        contact ? "" : "Choose a contact from the list."
       );
-      option.value = contact.id;
-      return option;
-    });
-    contactSelect.replaceChildren(...options);
-    add.disabled = options.length === 0;
-    if (options.length === 0) {
-      showError("Add a contact first: every deal belongs to a contact.");
+    },
+  });
+
+  // Asks for the people of the deals, and their companies, by id: only the
+  // ones on the board, in groups the server accepts.
+  async function fetchByIds(path, ids, into) {
+    const missing = [...new Set(ids)].filter((id) => !into[id]);
+    for (let start = 0; start < missing.length; start += 200) {
+      const group = missing.slice(start, start + 200).join(",");
+      for (const item of await request(path + group)) into[item.id] = item;
     }
+  }
+
+  async function nameDeals() {
+    await fetchByIds("/api/contacts/?ids=", entries.map((e) => e.contact_id), contacts);
+    const companyIds = entries
+      .map((entry) => contacts[entry.contact_id]?.company_id)
+      .filter(Boolean);
+    await fetchByIds("/api/companies/?ids=", companyIds, companies);
   }
 
   async function moveEntry(entry, stage) {
@@ -341,6 +358,7 @@
       request(API + "/metrics"),
     ]);
     entries = entryList;
+    await nameDeals();
     shownMetrics = JSON.stringify(metrics);
     renderMetrics(metrics);
     renderBoard();
@@ -348,13 +366,6 @@
 
   async function load() {
     try {
-      const [contactList, companyList] = await Promise.all([
-        request("/api/contacts/"),
-        request("/api/companies/"),
-      ]);
-      contacts = Object.fromEntries(contactList.map((c) => [c.id, c]));
-      companies = Object.fromEntries(companyList.map((c) => [c.id, c]));
-      renderContactOptions();
       await loadDeals();
     } catch (problem) {
       showError(problem.message);
@@ -378,9 +389,14 @@
     event.preventDefault();
     const values = Object.fromEntries(new FormData(form));
     values.contact_id = Number(values.contact_id);
+    if (!values.contact_id) {
+      showError("Choose a contact from the list.");
+      return;
+    }
     try {
       await request(API + "/", sendJson("POST", values));
       form.reset();
+      contactFinder.set(null);
       showError("");
       await loadDeals();
     } catch (problem) {

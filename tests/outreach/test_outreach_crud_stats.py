@@ -153,7 +153,8 @@ def test_coverage_and_draft_filters(client):
     }
 
     assert counts[company_a] == 2
-    assert counts[company_b] == 0
+    # Companies without drafts are left out, so the list stays short.
+    assert company_b not in counts
 
     for query, expected in [
         (f"contact_id={contact_a}", 2),

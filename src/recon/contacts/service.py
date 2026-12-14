@@ -11,10 +11,10 @@ from recon.users import service as users_service
 
 
 def validate_company(session: Session, company_id: int) -> None:
-    companies = companies_service.list_companies(session)
-
-    if not any(company.id == company_id for company in companies):
-        raise ValueError(f"there is no company with id {company_id}")
+    try:
+        companies_service.get_company(session, company_id)
+    except LookupError:
+        raise ValueError(f"there is no company with id {company_id}") from None
 
 
 def validate_owner(session: Session, owner_id: int | None) -> None:
@@ -29,8 +29,16 @@ def create_contact(session: Session, new: NewContact) -> ContactRow:
     return repository.add_contact(session, contact)
 
 
-def list_contacts(session: Session) -> list[ContactRow]:
-    return repository.list_contacts(session)
+def list_contacts(
+    session: Session, skip: int = 0, limit: int | None = None, **filters
+) -> list[ContactRow]:
+    """Filters: text (name, email or job title), company_id, ids and status
+    (reachable, no_email or opted_out)."""
+    return repository.list_contacts(session, skip, limit, **filters)
+
+
+def count_contacts(session: Session, **filters) -> int:
+    return repository.count_contacts(session, **filters)[0]
 
 
 def get_contact(session: Session, contact_id: int) -> ContactRow:
@@ -67,14 +75,9 @@ def is_reachable(contact: ContactRow) -> bool:
 
 
 def contact_stats(session: Session, company_id: int | None = None) -> ContactStats:
-    contacts = repository.list_contacts(session)
-
     if company_id is not None:
         validate_company(session, company_id)
-        contacts = [contact for contact in contacts if contact.company_id == company_id]
-
-    total = len(contacts)
-    reachable = sum(1 for contact in contacts if is_reachable(contact))
+    total, reachable = repository.count_contacts(session, company_id=company_id)
     percentage = round(reachable / total * 100, 2) if total else 0.0
 
     return ContactStats(

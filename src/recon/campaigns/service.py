@@ -33,15 +33,17 @@ def create_campaign(session: Session, new: NewCampaign) -> CampaignOut:
     """Writes one draft for every person in the audience who can be emailed
     and starts their deals in the pipeline. It does not send anything."""
     template = outreach_service.get_template(session, new.template_id)
-    leads = territory_service.find_leads(session, new.audience)
-    contact_ids = [contact.id for lead in leads for contact in lead.reachable]
-    if not contact_ids:
+    # Counted first, so a whole continent is refused without loading it.
+    people = territory_service.count_reachable(session, new.audience)
+    if not people:
         raise ValueError("nobody in this audience can be emailed")
-    if len(contact_ids) > MAX_RECIPIENTS:
+    if people > MAX_RECIPIENTS:
         raise ValueError(
-            f"this audience has {len(contact_ids)} people and the limit is "
+            f"this audience has {people} people and the limit is "
             f"{MAX_RECIPIENTS}: choose a smaller area or add a filter"
         )
+    leads = territory_service.find_leads(session, new.audience)
+    contact_ids = [contact.id for lead in leads for contact in lead.reachable]
     campaign = CampaignRow(
         name=new.name,
         place=territory_service.describe_place(leads, new.audience),

@@ -6,8 +6,9 @@
   const icon = window.Recon.icon;
 
   let table = null;
-  let companies = [];
+  let companies = {};
   let users = [];
+  let searchTimer;
   let editingId = null;
   let loading = false;
   let saving = false;
@@ -73,17 +74,16 @@
             aria-label="Search contacts">
         </div>
 
-        <select id="contacts-company-filter"
-          aria-label="Filter by company">
-          <option value="">All companies</option>
-        </select>
+        <input id="contacts-company-search" type="search"
+          placeholder="Any company" aria-label="Filter by company">
+        <input id="contacts-company-filter" type="hidden">
 
         <select id="contacts-status-filter"
           aria-label="Filter by status">
           <option value="">All statuses</option>
-          <option value="Reachable">Reachable</option>
-          <option value="No email">No email</option>
-          <option value="Opted out">Opted out</option>
+          <option value="reachable">Reachable</option>
+          <option value="no_email">No email</option>
+          <option value="opted_out">Opted out</option>
         </select>
 
         <button id="contacts-clear">Clear filters</button>
@@ -108,7 +108,9 @@
         <div class="drawer-fields">
 
           <label>Company
-            <select name="company_id" required></select>
+            <input id="contact-company" type="search" required
+              placeholder="Type to find the company">
+            <input name="company_id" type="hidden">
           </label>
 
           <label>First name
@@ -196,33 +198,37 @@
   }
 
   function companyName(id) {
-    return companies.find((company) => company.id === id)?.name
-      || `Company ${id}`;
+    return companies[id]?.name || `Company ${id}`;
   }
 
-  function fillCompanies() {
-    const selected = companyFilter.value;
-
-    companyFilter.replaceChildren(new Option("All companies", ""));
-
-    form.elements.company_id.replaceChildren(
-      new Option("Select company", "")
-    );
-
-    for (const company of companies) {
-      companyFilter.append(new Option(company.name, company.id));
-      form.elements.company_id.append(
-        new Option(company.name, company.id)
-      );
+  // Companies are found as you type: there can be too many for a list.
+  const companyPath = "/api/companies/?limit=20&q=";
+  const filterFinder = window.Recon.finder(
+    find("#contacts-company-search"), companyFilter, {
+      path: companyPath,
+      label: window.Recon.companyLabel,
+      onPick: () => filtersChanged(),
     }
-
-    companyFilter.value = selected;
-
-    if (companyFilter.selectedIndex === -1) {
-      companyFilter.value = "";
+  );
+  const formFinder = window.Recon.finder(
+    find("#contact-company"), form.elements.company_id, {
+      path: companyPath,
+      label: window.Recon.companyLabel,
+      onPick: (company) => {
+        find("#contact-company").setCustomValidity(
+          company ? "" : "Choose a company from the list."
+        );
+      },
     }
+  );
 
-    find("#contacts-add").disabled = companies.length === 0;
+  // The names of the companies on the page, asked for in one request.
+  async function nameCompanies(contacts) {
+    const missing = [...new Set(contacts.map((c) => c.company_id))]
+      .filter((id) => !companies[id]);
+    if (!missing.length) return;
+    const found = await request("/companies/?ids=" + missing.join(","));
+    for (const company of found) companies[company.id] = company;
   }
 
   function ownerName(id) {
@@ -267,10 +273,9 @@
     find("#contact-save").textContent =
       contact ? "Save changes" : "Create contact";
 
+    formFinder.set(contact ? companies[contact.company_id] : null);
     if (contact) {
-      for (const field of [
-        "company_id", "first_name", "last_name", "email", "job_title"
-      ]) {
+      for (const field of ["first_name", "last_name", "email", "job_title"]) {
         form.elements[field].value = contact[field] ?? "";
       }
     }
@@ -355,17 +360,26 @@
       return;
     }
 
+    // Pages come from the server, which has every contact: the browser only
+    // holds the rows on screen.
     table = new Tabulator(find("#contacts-table"), {
-      data: [],
       index: "id",
       layout: "fitColumns",
       pagination: true,
-      paginationMode: "local",
+      paginationMode: "remote",
       paginationSize: 10,
       paginationSizeSelector: [10, 25, 50],
-      paginationCounter: "rows",
+      paginationCounter: (size, rows, page, total) => {
+        const first = total ? (page - 1) * size + 1 : 0;
+        const last = Math.min(page * size, total);
+        const number = (value) => value.toLocaleString("en-US");
+        return `Showing ${number(first)}-${number(last)} of ${number(total)} contacts`;
+      },
+      ajaxURL: "/api/contacts/",
+      ajaxRequestFunc: (url, config, params) => loadPage(params),
       placeholder: "No contacts found",
-      initialSort: [{ column: "full_name", dir: "asc" }],
+      headerSortClickElement: "icon",
+      columnDefaults: { headerSort: false },
 
       columns: [
         {
@@ -462,26 +476,51 @@
     table.on("tableBuilt", load);
   }
 
-  function applyFilters() {
-    if (!table || loading) return;
+  function filterQuery() {
+    const query = new URLSearchParams();
+    const text = search.value.trim();
+    if (text) query.set("q", text);
+    if (companyFilter.value) query.set("company_id", companyFilter.value);
+    if (statusFilter.value) query.set("status", statusFilter.value);
+    return query;
+  }
 
-    const query = search.value.trim().toLowerCase();
-    const company = companyFilter.value;
-    const status = statusFilter.value;
+  async function fetchContacts(query) {
+    const response = await fetch("/api/contacts/?" + query);
+    if (!response.ok) throw new Error(`${response.status}: contacts`);
+    const total = Number(response.headers.get("X-Total-Count"));
+    const contacts = await response.json();
+    await nameCompanies(contacts);
+    const rows = contacts.map((contact) => ({
+      ...contact,
+      full_name: `${contact.first_name} ${contact.last_name}`,
+      company_name: companyName(contact.company_id),
+      owner_name: ownerName(contact.owner_id),
+      contact_status: contactStatus(contact),
+    }));
+    return { total, rows };
+  }
 
-    table.setFilter((row) => {
-      const text = [
-        row.full_name,
-        row.company_name,
-        row.email,
-        row.job_title,
-        row.owner_name,
-      ].join(" ").toLowerCase();
+  async function loadPage({ page, size }) {
+    const query = filterQuery();
+    query.set("skip", String((page - 1) * size));
+    query.set("limit", String(size));
+    const { total, rows } = await fetchContacts(query);
+    return {
+      last_page: Math.max(1, Math.ceil(total / size)),
+      last_row: total,
+      data: rows,
+    };
+  }
 
-      return text.includes(query)
-        && (!company || String(row.company_id) === company)
-        && (!status || row.contact_status === status);
-    });
+  async function filtersChanged() {
+    if (!table) return;
+    await table.setData();
+    try {
+      await loadStats();
+    } catch (error) {
+      notify(error.message, true);
+    }
   }
 
   async function loadStats() {
@@ -511,24 +550,8 @@
     find("#contacts-message").textContent = "Loading contacts...";
 
     try {
-      const [contacts, companyData, userData] = await Promise.all([
-        request("/contacts/"),
-        request("/companies/"),
-        request("/users/"),
-      ]);
-
-      companies = companyData;
-      users = userData;
-      fillCompanies();
-
-      await table.setData(contacts.map((contact) => ({
-        ...contact,
-        full_name: `${contact.first_name} ${contact.last_name}`,
-        company_name: companyName(contact.company_id),
-        owner_name: ownerName(contact.owner_id),
-        contact_status: contactStatus(contact),
-      })));
-
+      users = await request("/users/");
+      await table.setData();
       await loadStats();
 
       find("#contacts-message").textContent = "";
@@ -540,7 +563,6 @@
       root.setAttribute("aria-busy", "false");
       find("#contacts-refresh").disabled = false;
       find("#contacts-export").disabled = false;
-      applyFilters();
     }
   }
 
@@ -555,6 +577,12 @@
 
     const data = Object.fromEntries(new FormData(form));
     data.company_id = Number(data.company_id);
+    if (!data.company_id) {
+      find("#contact-form-error").textContent = "Choose a company from the list.";
+      saving = false;
+      saveButton.disabled = false;
+      return;
+    }
     data.owner_id = data.owner_id === "" ? null : Number(data.owner_id);
     data.email = data.email.trim() || null;
 
@@ -584,8 +612,27 @@
   });
 
   // Export filtered records and prevent spreadsheet formula injection.
-  function exportCSV() {
+  // Up to EXPORT_LIMIT rows, asked for in pages of 1,000.
+  const EXPORT_LIMIT = 5000;
+  async function exportCSV() {
     if (!table || loading) return;
+
+    const rows = [];
+    let total = 0;
+    try {
+      while (rows.length < EXPORT_LIMIT) {
+        const query = filterQuery();
+        query.set("skip", String(rows.length));
+        query.set("limit", "1000");
+        const page = await fetchContacts(query);
+        total = page.total;
+        rows.push(...page.rows);
+        if (!page.rows.length || rows.length >= total) break;
+      }
+    } catch (error) {
+      notify(error.message, true);
+      return;
+    }
 
     const columns = [
       ["Name", "full_name"],
@@ -608,7 +655,7 @@
 
     const lines = [
       columns.map(([label]) => csvCell(label)).join(","),
-      ...table.getData("active").map((row) =>
+      ...rows.map((row) =>
         columns.map(([, field]) => csvCell(row[field])).join(",")
       ),
     ];
@@ -629,7 +676,10 @@
 
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-    notify("Contacts exported.");
+    notify(total > rows.length
+      ? `Exported the first ${rows.length.toLocaleString("en-US")} of ` +
+        `${total.toLocaleString("en-US")} contacts. Add filters to export the rest.`
+      : "Contacts exported.");
   }
 
   find("#contacts-add").addEventListener("click", () => openDrawer());
@@ -638,31 +688,17 @@
   find("#contacts-refresh").addEventListener("click", load);
   find("#contacts-export").addEventListener("click", exportCSV);
 
-  search.addEventListener("input", applyFilters);
-  statusFilter.addEventListener("change", applyFilters);
-
-  companyFilter.addEventListener("change", async () => {
-    applyFilters();
-
-    try {
-      await loadStats();
-    } catch (error) {
-      notify(error.message, true);
-    }
+  search.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(filtersChanged, 250);
   });
+  statusFilter.addEventListener("change", filtersChanged);
 
-  find("#contacts-clear").addEventListener("click", async () => {
+  find("#contacts-clear").addEventListener("click", () => {
     search.value = "";
-    companyFilter.value = "";
     statusFilter.value = "";
-
-    applyFilters();
-
-    try {
-      await loadStats();
-    } catch (error) {
-      notify(error.message, true);
-    }
+    filterFinder.set(null);
+    filtersChanged();
   });
 
   window.addEventListener("recon:navigate", (event) => {

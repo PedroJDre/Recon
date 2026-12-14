@@ -1,4 +1,5 @@
-"""Loads fictional companies, offices and contacts from around the world.
+"""Loads the sample companies, and the real ones from Wikidata, with their
+offices and fictional contacts.
 
 Run it with: uv run python -m recon.territory.seed
 """
@@ -18,6 +19,7 @@ from recon.db import create_tables, engine
 from recon.territory import service
 from recon.territory.models import CompanyLocationRow
 from recon.territory.schemas import NewLocation
+from recon.territory.world import load_world
 
 FIXTURES = Path(__file__).resolve().parents[3] / "data" / "fixtures" / "territory"
 
@@ -91,7 +93,8 @@ def main() -> None:
     with Session(engine) as session:
         company_ids = load_companies(session)
         added = load_contacts(session, company_ids)
-    print(f"{len(company_ids)} companies on the map, {added} contacts added")
+        print(f"{len(company_ids)} sample companies, {added} contacts added")
+        print(f"{load_world(session):,} real companies added from Wikidata")
 
 
 if __name__ == "__main__":

@@ -6,8 +6,9 @@
 
   const API = "/api/companies";
   let editingId = null;
-  let allCompanies = [];
   let currentPage = 1;
+  let searchTimer = null;
+  let asked = 0;
   let pageSize = 10;
 
   function el(tag, text) {
@@ -30,21 +31,23 @@
     return "The request failed (" + status + ")";
   }
 
-  async function request(path, options) {
+  async function send(path, options) {
     let response;
     try {
       response = await fetch(API + path, options);
     } catch {
       throw new Error("Cannot reach the API at " + API);
     }
-    if (response.status === 204) {
-      return null;
-    }
-    const body = await response.json().catch(() => null);
+    const body = response.status === 204
+      ? null : await response.json().catch(() => null);
     if (!response.ok) {
       throw new Error(describeError(body, response.status));
     }
-    return body;
+    return { body, total: Number(response.headers.get("X-Total-Count")) };
+  }
+
+  async function request(path, options) {
+    return (await send(path, options)).body;
   }
 
   const title = el("div");
@@ -247,44 +250,50 @@
     title, summaryMessage, summary, form, error, directory
   );
 
-  function applyFilters() {
-    const query = search.value.trim().toLowerCase();
-
-    const filtered = allCompanies.filter((company) =>
-      ["name", "website", "industry", "country", "size_range"]
-        .some((key) =>
-          String(company[key] ?? "").toLowerCase().includes(query)
-        )
-    );
-
-    count.textContent =
-      `${filtered.length} of ${allCompanies.length} companies`;
-
-    const totalPages = Math.max(
-      1, Math.ceil(filtered.length / pageSize)
-    );
-
-    currentPage = Math.min(
-      Math.max(1, currentPage), totalPages
-    );
-
+  // The server keeps the companies: each page asks only for the rows it shows.
+  async function applyFilters() {
+    const ask = ++asked;
+    const query = new URLSearchParams({
+      skip: String((currentPage - 1) * pageSize),
+      limit: String(pageSize),
+    });
+    const text = search.value.trim();
+    if (text) query.set("q", text);
+    let page;
+    try {
+      page = await send("/?" + query);
+    } catch (problem) {
+      showError(problem.message);
+      return;
+    }
+    if (ask !== asked) return;
+    const total = page.total;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    if (currentPage > totalPages) {
+      currentPage = totalPages;
+      applyFilters();
+      return;
+    }
     const start = (currentPage - 1) * pageSize;
-    const end = Math.min(start + pageSize, filtered.length);
+    const end = start + page.body.length;
 
-    renderTable(filtered.slice(start, end));
+    renderTable(page.body);
 
-    pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+    pageInfo.textContent = `Page ${currentPage.toLocaleString("en-US")} of ` +
+      totalPages.toLocaleString("en-US");
     previous.disabled = currentPage <= 1;
     next.disabled = currentPage >= totalPages;
 
-    count.textContent = filtered.length
-      ? `Showing ${start + 1}-${end} of ${filtered.length} companies`
+    count.textContent = total
+      ? `Showing ${(start + 1).toLocaleString("en-US")}-` +
+        `${end.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} companies`
       : "No matching companies";
   }
 
   search.addEventListener("input", () => {
     currentPage = 1;
-    applyFilters();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilters, 250);
   });
 
   clear.addEventListener("click", () => {
@@ -422,10 +431,8 @@
 
   async function load() {
     try {
-      const companies = await request("/");
-      allCompanies = companies;
-      applyFilters();
       showError("");
+      await applyFilters();
 
       try {
         const data = await request("/summary");
